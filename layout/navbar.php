@@ -279,7 +279,7 @@
                     class="ti-dropdown-item flex items-center" href="#"><i
                         class="fe fe-help-circle p-1 rounded-full bg-primary/10 text-primary set me-2 text-[1rem]"></i>Help</a>
             </li>
-            <li><a class="ti-dropdown-item flex items-center" href="#" id="logout-btn"><i
+            <li><a class="ti-dropdown-item flex items-center" href="controller/logout.php" id="logout-btn"><i
                         class="fe fe-lock p-1 rounded-full bg-primary/10 text-primary ut me-2 text-[1rem]"></i>Log
                     Out</a></li>
         </ul>

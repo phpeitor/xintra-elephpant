@@ -3,6 +3,10 @@ var activeElement, curEmailIndex, screenCenter, svgCoords, emailCoords, emailScr
 var eyeLCoords, eyeRCoords, noseCoords, mouthCoords, eyeLAngle, eyeLX, eyeLY, eyeRAngle, eyeRX, eyeRY, noseAngle, noseX, noseY, mouthAngle, mouthX, mouthY, mouthR, chinX, chinY, chinS, faceX, faceY, faceSkew, eyebrowSkew, outerEarX, outerEarY, hairX, hairS;
 
 function calculateFaceMove(e) {
+	if (window.xintraLoginFlow) {
+		if (window.xintraTrackYetiCaret) window.xintraTrackYetiCaret();
+		return;
+	}
 	var 	
 		carPos = email.selectionEnd,
 		div = document.createElement('div'),
@@ -92,7 +96,7 @@ function onEmailInput(e) {
 			TweenMax.to([mouthBG, mouthOutline, mouthMaskPath], 1, {morphSVG: mouthMediumBG, shapeIndex: 8, ease: Expo.easeOut});
 			TweenMax.to(tooth, 1, {x: 0, y: 0, ease: Expo.easeOut});
 			TweenMax.to(tongue, 1, {x: 0, y: 1, ease: Expo.easeOut});
-			TweenMax.to([eyeL, eyeR], 1, {scaleX: .85, scaleY: .85, ease: Expo.easeOut});
+			if (!window.xintraLoginFlow) TweenMax.to([eyeL, eyeR], 1, {scaleX: .85, scaleY: .85, ease: Expo.easeOut});
 			eyeScale = .85;
 		}
 		if(value.includes("@")) {
@@ -100,14 +104,14 @@ function onEmailInput(e) {
 			TweenMax.to([mouthBG, mouthOutline, mouthMaskPath], 1, {morphSVG: mouthLargeBG, ease: Expo.easeOut});
 			TweenMax.to(tooth, 1, {x: 3, y: -2, ease: Expo.easeOut});
 			TweenMax.to(tongue, 1, {y: 2, ease: Expo.easeOut});
-			TweenMax.to([eyeL, eyeR], 1, {scaleX: .65, scaleY: .65, ease: Expo.easeOut, transformOrigin: "center center"});
+			if (!window.xintraLoginFlow) TweenMax.to([eyeL, eyeR], 1, {scaleX: .65, scaleY: .65, ease: Expo.easeOut, transformOrigin: "center center"});
 			eyeScale = .65;
 		} else {
 			mouthStatus = "medium";
 			TweenMax.to([mouthBG, mouthOutline, mouthMaskPath], 1, {morphSVG: mouthMediumBG, ease: Expo.easeOut});
 			TweenMax.to(tooth, 1, {x: 0, y: 0, ease: Expo.easeOut});
 			TweenMax.to(tongue, 1, {x: 0, y: 1, ease: Expo.easeOut});
-			TweenMax.to([eyeL, eyeR], 1, {scaleX: .85, scaleY: .85, ease: Expo.easeOut});
+			if (!window.xintraLoginFlow) TweenMax.to([eyeL, eyeR], 1, {scaleX: .85, scaleY: .85, ease: Expo.easeOut});
 			eyeScale = .85;
 		}
 	} else {
@@ -115,7 +119,7 @@ function onEmailInput(e) {
 		TweenMax.to([mouthBG, mouthOutline, mouthMaskPath], 1, {morphSVG: mouthSmallBG, shapeIndex: 9, ease: Expo.easeOut});
 		TweenMax.to(tooth, 1, {x: 0, y: 0, ease: Expo.easeOut});
 		TweenMax.to(tongue, 1, {y: 0, ease: Expo.easeOut});
-		TweenMax.to([eyeL, eyeR], 1, {scaleX: 1, scaleY: 1, ease: Expo.easeOut});
+		if (!window.xintraLoginFlow) TweenMax.to([eyeL, eyeR], 1, {scaleX: 1, scaleY: 1, ease: Expo.easeOut});
 		eyeScale = 1;
 	}
 }
@@ -219,6 +223,11 @@ function closeFingers() {
 }
 
 function coverEyes() {
+	if (window.xintraLoginFlow && window.xintraCoverYetiEyes) {
+		window.xintraCoverYetiEyes();
+		eyesCovered = true;
+		return;
+	}
 	TweenMax.killTweensOf([armL, armR]);
 	TweenMax.set([armL, armR], {visibility: "visible"});
 	TweenMax.to(armL, .45, {x: -93, y: 10, rotation: 0, ease: Quad.easeOut});
@@ -228,6 +237,11 @@ function coverEyes() {
 }
 
 function uncoverEyes() {
+	if (window.xintraLoginFlow && window.xintraUncoverYetiEyes) {
+		window.xintraUncoverYetiEyes();
+		eyesCovered = false;
+		return;
+	}
 	TweenMax.killTweensOf([armL, armR]);
 	TweenMax.to(armL, 1.35, {y: 220, ease: Quad.easeOut});
 	TweenMax.to(armL, 1.35, {rotation: 105, ease: Quad.easeOut, delay: .1});
@@ -418,11 +432,11 @@ function initLoginForm() {
 	TweenMax.set(mouth, {transformOrigin: "center center"});
 	
 	// activate blinking
-	startBlinking(5);
+	if (!window.xintraLoginFlow) startBlinking(5);
 	
 	emailScrollMax = email.scrollWidth;
 	
-	if(isMobileDevice()) {
+	if(isMobileDevice() && !window.xintraLoginFlow) {
 		password.type = "text";
 		showPasswordCheck.checked = true;
 		TweenMax.set(twoFingers, {transformOrigin: "bottom left", rotation: 30, x: -9, y: -2, ease: Power2.easeInOut});
@@ -431,7 +445,7 @@ function initLoginForm() {
 	console.clear();
 	
 	// Verificar si el login está bloqueado al cargar la página
-	if (isLoginBlocked()) {
+	if (isLoginBlocked() && !window.xintraLoginFlow) {
 		const btn = document.getElementById('login');
 		showBlockedLogin(btn);
 	}

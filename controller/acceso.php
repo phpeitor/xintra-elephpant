@@ -17,9 +17,21 @@ try {
     }
 
     $turnstileSecret = $_ENV['TURNSTILE_SECRET_KEY'] ?? '';
-    if ($turnstileSecret !== '') {
+    $failedLoginAttempts = max(0, (int)($_SESSION['login_failed_attempts'] ?? 0));
+    $verifiedUntil = (int)($_SESSION['login_turnstile_verified_until'] ?? 0);
+    $turnstileAlreadyVerified = $turnstileSecret !== ''
+        && $verifiedUntil > time()
+        && $failedLoginAttempts < 3;
+
+    if ($turnstileSecret !== '' && !$turnstileAlreadyVerified) {
         if ($turnstileToken === '') {
-            throw new Exception('Debe completar la verificación de seguridad.');
+            http_response_code(400);
+            echo json_encode([
+                'ok' => false,
+                'verification_required' => true,
+                'message' => 'Debe completar la verificación de seguridad.'
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
         }
 
         $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
@@ -57,8 +69,16 @@ try {
         $hostname = $turnstileData['hostname'] ?? '';
 
         if (empty($turnstileData['success']) || ($expectedHostname !== '' && $hostname !== $expectedHostname)) {
-            throw new Exception('Verificación de seguridad inválida.');
+            http_response_code(400);
+            echo json_encode([
+                'ok' => false,
+                'verification_required' => true,
+                'message' => 'La verificación de seguridad venció. Complétala nuevamente.'
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
         }
+        $_SESSION['login_turnstile_verified_until'] = time() + 900;
+        $_SESSION['login_failed_attempts'] = 0;
     }
 
     $password = md5($password);
@@ -82,6 +102,7 @@ try {
         $_SESSION['session_idsucursal'] = (int)$data['IDSUCURSAL'];
         $_SESSION['session_nombre'] = $data['NOMBRES'];
         $_SESSION['session_time'] = time(); 
+        unset($_SESSION['login_failed_attempts'], $_SESSION['login_turnstile_verified_until']);
 
         $ip = $_SERVER['REMOTE_ADDR'] ?? null;
 
@@ -122,7 +143,22 @@ try {
         
         echo json_encode(['ok' => true]);
     } else {
-        echo json_encode(['ok' => false, 'message' => '🚫 Usuario o contraseña incorrectos']);
+        $failedLoginAttempts = max(0, (int)($_SESSION['login_failed_attempts'] ?? 0)) + 1;
+        $verificationRequired = $failedLoginAttempts >= 3;
+        if ($verificationRequired) {
+            $_SESSION['login_failed_attempts'] = 0;
+            unset($_SESSION['login_turnstile_verified_until']);
+        } else {
+            $_SESSION['login_failed_attempts'] = $failedLoginAttempts;
+        }
+        echo json_encode([
+            'ok' => false,
+            'login_failure' => true,
+            'failed_attempts' => $failedLoginAttempts,
+            'remaining_attempts' => max(0, 3 - $failedLoginAttempts),
+            'verification_required' => $verificationRequired,
+            'message' => '🚫 Usuario o contraseña incorrectos'
+        ], JSON_UNESCAPED_UNICODE);
     }
 } catch (Throwable $e) {
     http_response_code(500);

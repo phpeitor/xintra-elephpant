@@ -36,3 +36,4 @@
         <?php include ROOT . '/layout/navbar.php'; ?>
     </div>
 </header>
+<script src="./assets/js/logout.js"></script>

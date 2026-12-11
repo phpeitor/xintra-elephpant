@@ -307,20 +307,6 @@
       });
     }
 
-    const logoutBtn = document.getElementById("logout-btn");
-    if (logoutBtn) {
-      logoutBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        alertify.confirm("Cerrar sesión", "¿Seguro que deseas salir?",
-          function() {
-            window.location.href = "controller/logout.php";
-          },
-          function() {
-            alertify.message("Cancelado");
-          }
-        );
-      });
-    }
   });
   /* Choices JS */
 

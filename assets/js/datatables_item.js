@@ -80,7 +80,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         `;
                     }
 
-                    if (filtroTipo.value === "PRODUCTO") {
+                    const tipoItem = String(row.tpo ?? "").trim().toUpperCase();
+                    if (tipoItem === "PRODUCTO") {
                         buttons += `
                             <button class="btn-stock ti-btn ti-btn-icon bg-info/10 text-info hover:bg-info hover:text-white !rounded-full" data-id="${idHash}">
                                 <i class="ri-box-3-line"></i>
@@ -146,6 +147,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     filtroTipo.addEventListener("change", (e) => {
         crearTabla(e.target.value);
+    });
+
+    // Al volver con Atrás el navegador puede restaurar el DOM desde BFCache,
+    // conservando filas dibujadas bajo el filtro anterior.
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) crearTabla(filtroTipo.value);
     });
 
     document.getElementById("download-csv").addEventListener("click", function () {
