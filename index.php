@@ -21,7 +21,7 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/login-xintra.css?v=3">
-  <link rel="stylesheet" href="./assets/css/login-yeti-ux.css?v=3">
+  <link rel="stylesheet" href="./assets/css/login-yeti-ux.css?v=4">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css">
   <?php if ($turnstileSiteKey !== ''): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
@@ -35,7 +35,7 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
   <section class="login-panel" aria-label="Ingreso a Xintra PHPeitor">
     <header class="login-header">
       <a class="brand" href="./index.php" aria-label="Xintra PHPeitor">
-        <img src="./assets/resources/phpeitor.svg" alt="Xintra PHPeitor" class="brand-logo" width="170" height="34">
+        <img src="./assets/resources/phpeitor.svg?v=2" alt="Xintra PHPeitor" class="brand-logo" width="170" height="34">
       </a>
       <ol class="login-steps" aria-label="Pasos para ingresar">
         <li id="step-verify" class="is-active" aria-current="step"><b>1</b> Verifica</li>
@@ -166,7 +166,7 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
 <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.3/TweenMax.min.js"></script>
 <script>window.xintraLoginFlow = true;</script>
-<script src="./assets/js/loginscript.js?v=3"></script>
-<script src="./assets/js/login-xintra.js?v=3" defer></script>
+<script src="./assets/js/loginscript.js?v=4"></script>
+<script src="./assets/js/login-xintra.js?v=4" defer></script>
 </body>
 </html>

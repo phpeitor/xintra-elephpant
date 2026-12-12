@@ -393,37 +393,6 @@
   if (myHeaderCart) new SimpleBar(myHeaderCart, { autoHide: true });
   /* header dropdowns scroll */
 
-  if (document.querySelector("#header-search")) {
-    const autoCompleteJS = new autoComplete({
-      selector: "#header-search",
-      data: {
-        src: [
-          "¿Cuántos tickets se crean en promedio por día y por usuario?",
-          "¿Cuál agente ha resuelto más tickets este mes?",
-          "¿Cuánto se vendió en total este mes?",
-          "¿Qué clientes realizaron más compras durante el mes?",
-          "Black and White",
-          "Barbería & Salón",
-          "¿Qué productos tuvieron mayor margen de ganancia?",
-          "¿Qué categorías mostraron mayor crecimiento?",
-          "¿Qué promociones funcionaron mejor este mes?",
-          "¿Qué se proyecta para las ventas del próximo mes?"
-        ],
-        cache: true,
-      },
-      resultItem: {
-        highlight: true
-      },
-      events: {
-        input: {
-          selection: (event) => {
-            const selection = event.detail.selection.value;
-            autoCompleteJS.input.value = selection;
-          }
-        }
-      }
-    });
-  }
 })();
 
 /* full screen */

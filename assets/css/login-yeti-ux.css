@@ -9,5 +9,12 @@
 .yeti-svg .armL,.yeti-svg .armR{transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .1s}
 #mascot-stage.is-verifying #yeti-mascot .armL,#mascot-stage.is-verifying #yeti-mascot .armR{visibility:hidden!important;transform:none!important}
 .mascot-stage.is-sale-success .yeti-badge{animation:yeti-celebrate .7s ease-in-out 2}
+.verify-step.is-pressing .flow-path{height:3px;background:#b8d4d9;box-shadow:0 0 0 1px #8bc4c533,0 0 13px #56a9b544}
+.verify-step.is-pressing .flow-path::after{z-index:1;height:100%;border-radius:99px;background:linear-gradient(90deg,#53a8b8,#77d3d2,#7cbfa0);box-shadow:0 0 8px #6ac5cb88}
+.verify-step.is-pressing .flow-path i{z-index:3;left:0;width:13px;height:13px;border:1px solid #d9ffff;border-radius:50%;background:radial-gradient(circle at 32% 27%,#fff 0 9%,#c9fcf4 14%,#72d0cd 45%,#318da0 100%);box-shadow:0 0 0 3px #74d5d329,0 0 12px #73e0d9a8;opacity:0;animation:xintra-line-bubble 1.05s cubic-bezier(.35,.05,.25,1) var(--bubble-delay,0s) infinite}
+.verify-step.is-pressing .flow-path i::after{position:absolute;top:2px;left:3px;width:3px;height:3px;border-radius:50%;background:#fff;content:"";opacity:.95}
+.verify-step.is-pressing .flow-path i:nth-child(1){--bubble-delay:0s}.verify-step.is-pressing .flow-path i:nth-child(2){--bubble-delay:.28s}.verify-step.is-pressing .flow-path i:nth-child(3){--bubble-delay:.56s}
+@keyframes xintra-line-bubble{0%{left:0;opacity:0;transform:translate(-50%,-50%) scale(.3)}12%{opacity:1;transform:translate(-50%,-50%) scale(.9)}68%{opacity:.95;transform:translate(-50%,-50%) scale(1.1)}100%{left:100%;opacity:0;transform:translate(-50%,-50%) scale(.55)}}
+@media(prefers-reduced-motion:reduce){.verify-step.is-pressing .flow-path i{animation:none;opacity:1}}
 @media(max-width:520px){.brand-logo{width:clamp(125px,39vw,160px);height:30px}}
 @media(prefers-reduced-motion:reduce){.yeti-badge{animation:none}.yeti-svg .armL,.yeti-svg .armR{transition:none}}

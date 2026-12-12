@@ -1,0 +1,47 @@
+.global-search-launcher{position:relative}
+.global-search-mobile-trigger,.header-search-icon{display:grid;place-items:center;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.global-search-mobile-trigger:focus-visible,.header-search-icon:focus-visible{outline:3px solid rgba(68,125,183,.3);outline-offset:3px}
+.global-search-launcher input[readonly]{padding-right:72px;cursor:pointer}
+.global-search-launcher-shortcut{position:absolute;top:50%;right:14px;z-index:2;transform:translateY(-50%);pointer-events:none}
+.global-search-mobile-trigger{border:0;background:transparent;cursor:pointer}
+.global-search-backdrop{position:fixed;z-index:100000;inset:0;display:grid;place-items:start center;padding:clamp(64px,15vh,150px) 18px 24px;background:rgba(14,23,39,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;animation:global-search-in .16s ease-out forwards}
+.global-search-backdrop[hidden]{display:none}
+@keyframes global-search-in{to{opacity:1}}
+.global-search-dialog{width:min(620px,100%);max-height:min(680px,calc(100dvh - 100px));display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.82);border-radius:20px;background:#fff;color:#202a3d;box-shadow:0 34px 100px rgba(5,19,39,.3);transform:translateY(-8px) scale(.985);animation:global-search-dialog-in .2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes global-search-dialog-in{to{transform:translateY(0) scale(1)}}
+.global-search-head{display:flex;align-items:center;gap:12px;padding:19px 22px 14px}
+.global-search-brand-mark{width:40px;height:40px;display:grid;place-items:center;flex:none;border:1px solid #dce8ee;border-radius:13px;background:linear-gradient(145deg,#f4fafc,#e8f3f6);color:#347c99;font-size:19px}
+.global-search-head-copy{flex:1;min-width:0}
+.global-search-head h2{margin:0;color:#1e2b3d;font:700 16px/1.3 Manrope,"DM Sans",sans-serif;letter-spacing:-.2px}
+.global-search-head p{margin:3px 0 0;color:#7c8998;font-size:11px}
+.global-search-close{width:32px;height:32px;display:grid;place-items:center;border:1px solid #e6ebef;border-radius:9px;background:#fff;color:#758394;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.global-search-close:hover{border-color:#cad8e1;background:#f4f8fa;color:#233b4d}
+.global-search-close i{font-size:17px}
+.global-search-field{height:54px;display:flex;align-items:center;gap:12px;margin:0 20px;padding:0 14px;border:1px solid #cfdde5;border-radius:12px;background:#fbfdfe;box-shadow:0 0 0 3px rgba(64,137,162,.07);color:#628095}
+.global-search-field>i{font-size:19px;color:#6793a5}
+.global-search-field input{width:100%;height:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#25364a;font:500 14px "DM Sans",sans-serif}
+.global-search-field input::placeholder{color:#9aa8b5}
+.global-search-field kbd,.global-search-footer kbd,.global-search-launcher-shortcut{padding:3px 6px;border:1px solid #dfe7ec;border-radius:6px;background:#fff;color:#83909d;font:500 10px "DM Sans",sans-serif;white-space:nowrap}
+.global-search-results-heading{display:flex;align-items:center;justify-content:space-between;margin:19px 22px 8px;color:#83909d;font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase}
+.global-search-results-heading span:last-child{color:#a6b0b9;font:500 10px "DM Sans",sans-serif;letter-spacing:0;text-transform:none}
+.global-search-results{max-height:min(405px,calc(100dvh - 300px));overflow-y:auto;margin:0 10px 10px;padding:0;list-style:none}
+.global-search-option{margin:2px 0}
+.global-search-option button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:inherit;text-align:left;cursor:pointer;transition:background .12s,border-color .12s,transform .12s}
+.global-search-option button:hover,.global-search-option.is-active button{border-color:#e4edf1;background:#f4f9fa}
+.global-search-option.is-active button{box-shadow:inset 3px 0 #4389a3}
+.global-search-option-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;border:1px solid #e4edf1;border-radius:10px;background:#fff;color:#397d96;font-size:17px}
+.global-search-option-copy{display:grid;gap:3px;flex:1;min-width:0}
+.global-search-option-title{overflow:hidden;color:#283649;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.global-search-option-description{overflow:hidden;color:#8794a1;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.global-search-option-category{padding:4px 7px;border-radius:999px;background:#edf4f6;color:#668090;font-size:9px;font-weight:600;white-space:nowrap}
+.global-search-empty{display:grid;justify-items:center;gap:6px;padding:28px 18px 34px;color:#81909d;text-align:center;font-size:11px}
+.global-search-empty[hidden]{display:none}
+.global-search-empty-icon{width:40px;height:40px;display:grid;place-items:center;margin-bottom:3px;border-radius:50%;background:#f1f6f8;color:#7195a6;font-size:20px}
+.global-search-empty strong{color:#3b4a5d;font-size:12px}
+.global-search-footer{display:flex;align-items:center;gap:16px;padding:12px 20px;border-top:1px solid #edf1f4;background:#fcfdfe;color:#8b98a5;font-size:9px}
+.global-search-footer span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.global-search-footer .global-search-shortcut-hint{margin-left:auto}
+.global-search-footer kbd{padding:2px 5px;font-size:9px}
+body.global-search-open{overflow:hidden}
+@media(max-width:600px){.global-search-backdrop{place-items:start center;padding:12px}.global-search-dialog{max-height:calc(100dvh - 24px);border-radius:16px}.global-search-head{padding:15px 15px 12px}.global-search-field{height:50px;margin:0 14px}.global-search-results-heading{margin:16px 16px 7px}.global-search-results{max-height:calc(100dvh - 260px);margin-right:6px;margin-left:6px}.global-search-option-category{display:none}.global-search-footer{gap:9px;padding:10px 12px;font-size:8px}.global-search-footer .global-search-shortcut-hint{display:none}}
+@media(prefers-reduced-motion:reduce){.global-search-backdrop,.global-search-dialog{animation:none;opacity:1;transform:none}.global-search-option button,.global-search-close{transition:none}}

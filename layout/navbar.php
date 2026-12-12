@@ -6,9 +6,9 @@
 
 <ul class="header-content-right">
     <li class="header-element md:!hidden block">
-        <a aria-label="anchor" href="javascript:void(0);" class="header-link" data-bs-toggle="modal"
-            data-hs-overlay="#header-responsive-search"><i class="bi bi-search header-link-icon"></i>
-        </a>
+        <button aria-label="Abrir búsqueda global" type="button" id="header-search-mobile-trigger" class="header-link global-search-mobile-trigger">
+            <i class="bi bi-search header-link-icon" aria-hidden="true"></i>
+        </button>
     </li>
     <li class="header-element header-theme-mode hidden !items-center sm:block md:!px-[0.5rem] px-2">
         <a aria-label="anchor"
