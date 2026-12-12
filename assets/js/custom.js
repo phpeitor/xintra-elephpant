@@ -397,6 +397,10 @@
 
 /* full screen */
 var elem = document.documentElement;
+var fullscreenToggle = document.getElementById("header-fullscreen-toggle");
+if (fullscreenToggle) {
+  fullscreenToggle.addEventListener("click", openFullscreen);
+}
 function openFullscreen() {
   if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.msFullscreenElement) {
     requestFullscreen();
@@ -428,6 +432,7 @@ function handleFullscreenChange() {
   
   let open = document.querySelector(".full-screen-open");
   let close = document.querySelector(".full-screen-close");
+  if (!open || !close) return;
 
   if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
     // Update icon for fullscreen mode

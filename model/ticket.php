@@ -231,11 +231,11 @@ class Ticket {
                 GROUP_CONCAT('• ',d.nombre SEPARATOR ' </br> ') as productos, 
                 GROUP_CONCAT('S/.',b.precio,' x ',b.cantidad SEPARATOR ' </br> ') as precioxcant,
                 case when dscto > 0 and pago='EFECTIVO' then concat('S/.',sum(b.subtotal),'<br/><code>',tipo_dscto,
-                '</code>','<br/><i style=color:#f00>S/.',dscto,'</i><br/><b>S/.',(sum(b.subtotal)-dscto),'<b>') 
+                '</code>','<br/><i class=discount-value>S/.',dscto,'</i><br/><b>S/.',(sum(b.subtotal)-dscto),'<b>')
                 when pago not in ('EFECTIVO','YAPE','PLIN') and dscto=0 then concat('S/.',sum(b.subtotal),'<br/><code>',pago,'</code>',
                 '<br/><b>S/.',round((sum(b.subtotal)*1.05),2),'<b>')
                 when dscto > 0 and pago not in ('EFECTIVO','YAPE','PLIN') then concat('S/.',sum(b.subtotal),'<br/><code>',
-                tipo_dscto,'</code><br/><i style=color:#f00>S/.',dscto,'</i><br/><code>',pago,
+                tipo_dscto,'</code><br/><i class=discount-value>S/.',dscto,'</i><br/><code>',pago,
                 ' 5%</code><br/><b>S/.',round((sum(b.subtotal)*1.05)-dscto,2),'<b>') 
                 when pago ='EFECTIVO' then concat('S/.',sum(b.subtotal),'<br/><i class=ri-currency-line></i>')
                 else concat('S/.',sum(b.subtotal),'<br/><code>', pago,'</code>') end as total,

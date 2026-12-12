@@ -115,7 +115,7 @@
     });
 
     const table = new Tabulator(tableElement, {
-      layout: "fitColumns",
+      layout: "fitDataFill",
       pagination: "local",
       paginationSize: 10,
       paginationSizeSelector: [5, 10, 15, 20, 25],
@@ -138,7 +138,7 @@
             : '<span class="badge bg-danger">Inactivo</span>',
           accessorDownload: (value) => Number(value) === 1 ? "Activo" : "Inactivo" },
         {
-          title: "Acciones", field: "acciones", width: 135, hozAlign: "center", headerSort: false,
+          title: "Acciones", field: "acciones", minWidth: 135, widthGrow: 1, hozAlign: "center", headerSort: false,
           formatter: (cell) => {
             const row = cell.getRow().getData();
             const active = Number(row.estado) === 1;

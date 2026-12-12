@@ -14,7 +14,7 @@
     if (!element) return;
 
     const table = new Tabulator(element, {
-      layout: "fitColumns",
+      layout: "fitDataFill",
       pagination: "local",
       paginationSize: 10,
       paginationSizeSelector: [5, 10, 15, 20, 25],
@@ -40,7 +40,7 @@
             : cell.getValue() === "ANULADA"
               ? '<span class="compra-status-pill is-cancelled"><i class="ri-close-circle-line" aria-hidden="true"></i>Anulada</span>'
               : '<span class="compra-status-pill is-pending"><i class="ri-time-line" aria-hidden="true"></i>Pendiente de recepción</span>' },
-        { title: "Acciones", field: "acciones", width: 210, hozAlign: "right", headerSort: false,
+        { title: "Acciones", field: "acciones", minWidth: 210, widthGrow: 1, hozAlign: "right", headerSort: false,
           formatter: (cell) => {
             const row = cell.getRow().getData();
             const receiveButton = row.estado === "PENDIENTE"

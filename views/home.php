@@ -171,7 +171,7 @@
                                         </div>
                                     </div>
                                     <div class="box-body">
-                                        <div id="sales-overview" class="chart-loading" style="min-height: 333px;" aria-busy="true" aria-label="Cargando ventas">
+                                        <div id="sales-overview" class="chart-loading chart-loading--sales" aria-busy="true" aria-label="Cargando ventas">
                                             <div class="chart-skeleton" role="status">
                                                 <span class="chart-spinner" aria-hidden="true"></span>
                                                 <span>Cargando datos de ventas...</span>
@@ -227,7 +227,7 @@
                                                     class="text-success text-xs decoration-solid">Earnings ?</a>
                                             </div>
                                         </div>
-                                        <div id="orders" class="my-2 chart-loading" style="min-height: 188.8px;" aria-busy="true" aria-label="Cargando estadisticas">
+                                        <div id="orders" class="my-2 chart-loading chart-loading--orders" aria-busy="true" aria-label="Cargando estadisticas">
                                             <div class="chart-skeleton" role="status">
                                                 <span class="chart-spinner" aria-hidden="true"></span>
                                                 <span>Cargando estadisticas...</span>

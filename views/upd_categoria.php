@@ -31,7 +31,7 @@ require_once ROOT . '/controller/check_session.php';
             <nav aria-label="nav"><ol class="breadcrumb mb-1"><li class="breadcrumb-item">Catálogo</li><li class="breadcrumb-item active" aria-current="page">Actualizar</li></ol></nav>
             <h1 class="page-title font-medium text-lg mb-0">Editar Categoría</h1>
           </div>
-          <div class="btn-list"><button type="button" class="ti-btn ti-btn-primary !border-0 btn-wave me-0 waves-effect waves-light" onclick="window.location.href='categorias.php'"><i class="ri-reply-line"></i></button></div>
+          <div class="btn-list"><a href="categorias.php" class="ti-btn ti-btn-primary !border-0 btn-wave me-0 waves-effect waves-light" aria-label="Volver a categorías"><i class="ri-reply-line"></i></a></div>
         </div>
 
         <div class="col-span-12">

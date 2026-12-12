@@ -2,7 +2,7 @@
   "use strict";
 
   const table = new Tabulator("#download-table", {
-    layout: "fitColumns",
+    layout: "fitDataFill",
     pagination: "local",
     paginationSize: 10,
     paginationSizeSelector: [5, 10, 15, 20, 25],
@@ -34,7 +34,8 @@
         field: "acciones",
         hozAlign: "center",
         headerSort: false,
-        width: 160,
+        minWidth: 160,
+        widthGrow: 1,
         formatter: (cell) => {
           const row = cell.getRow().getData();
           const id = row.id;

@@ -44,13 +44,13 @@ require_once ROOT . '/controller/check_session.php';
                      <div class="box-body sm:block items-center">
                          <div class="grid grid-cols-12 gap-6 items-center mb-4">
                             <div class="xl:col-span-4 md:col-span-4 col-span-12">
-                               <div id="referrals-chart" class="p-4 flex-shrink-0 px-0" style="min-height: 248.7px;"></div>
+                                <div id="referrals-chart" class="p-4 flex-shrink-0 px-0 report-chart-loading"></div>
                             </div>
                             <div class="xl:col-span-4 md:col-span-4 col-span-12">
-                               <div id="tickets-chart" class="p-4 flex-shrink-0 px-0" style="min-height: 248.7px;"></div>
+                                <div id="tickets-chart" class="p-4 flex-shrink-0 px-0 report-chart-loading"></div>
                             </div>
                             <div class="xl:col-span-4 md:col-span-4 col-span-12">
-                               <div id="items-chart" class="p-4 flex-shrink-0 px-0" style="min-height: 248.7px;"></div>
+                                <div id="items-chart" class="p-4 flex-shrink-0 px-0 report-chart-loading"></div>
                             </div>
                          </div>
 

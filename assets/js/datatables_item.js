@@ -59,7 +59,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 field: "acciones",
                 hozAlign: "center",
                 headerSort: false,
-                width: 160,
+                minWidth: 160,
+                widthGrow: 1,
                 formatter: (cell) => {
                     const row = cell.getRow().getData();
                     const id = row.id;
@@ -135,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         table = new Tabulator("#download-table", {
-            layout: "fitColumns",
+            layout: "fitDataFill",
             pagination: "local",
             paginationSize: 10,
             ajaxURL: `controller/table_item.php?tpo=${tpo}`,

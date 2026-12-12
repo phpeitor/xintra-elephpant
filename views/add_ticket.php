@@ -63,7 +63,7 @@ require_once ROOT . '/controller/check_session.php';
                      </nav>
                      <h1 class="page-title font-medium text-lg mb-0">Nuevo Ticket</h1>
                   </div>
-                  <div class="btn-list"> <button type="button" class="ti-btn bg-white dark:bg-bodybg border border-defaultborder dark:border-defaultborder/10 btn-wave !my-0 waves-effect waves-light"> <i class="ri-filter-3-line align-middle me-1 leading-none"></i> Filter </button> <button type="button" class="ti-btn ti-btn-primary !border-0 btn-wave me-0 waves-effect waves-light"  onclick="window.location.href='tickets.php'"> <i class="ri-reply-line"></i> </button> </div>
+                  <div class="btn-list"> <button type="button" class="ti-btn bg-white dark:bg-bodybg border border-defaultborder dark:border-defaultborder/10 btn-wave !my-0 waves-effect waves-light"> <i class="ri-filter-3-line align-middle me-1 leading-none"></i> Filter </button> <a href="tickets.php" class="ti-btn ti-btn-primary !border-0 btn-wave me-0 waves-effect waves-light" aria-label="Volver a tickets"> <i class="ri-reply-line"></i> </a> </div>
                </div>
             
                <div class="col-span-12">

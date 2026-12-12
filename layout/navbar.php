@@ -54,15 +54,15 @@
             </div>
             <hr class="dropdown-divider">
             <ul class="list-none mb-0" id="header-cart-items-scroll" data-simplebar="init">
-                <div class="simplebar-wrapper" style="margin: 0px;">
+                <div class="simplebar-wrapper">
                     <div class="simplebar-height-auto-observer-wrapper">
                         <div class="simplebar-height-auto-observer"></div>
                     </div>
                     <div class="simplebar-mask">
-                        <div class="simplebar-offset" style="right: 0px; bottom: 0px;">
+                        <div class="simplebar-offset">
                             <div class="simplebar-content-wrapper" tabindex="0" role="region"
-                                aria-label="scrollable content" style="height: auto; overflow: hidden;">
-                                <div class="simplebar-content" style="padding: 0px;">
+                                aria-label="scrollable content">
+                                <div class="simplebar-content">
                                     <li class="ti-dropdown-item block">
                                         <div class="flex items-center cart-dropdown-item gap-4">
                                             <div class="leading-none"> <span class="avatar avatar-xl bg-primary/10">
@@ -98,13 +98,13 @@
                             </div>
                         </div>
                     </div>
-                    <div class="simplebar-placeholder" style="width: 0px; height: 0px;"></div>
+                    <div class="simplebar-placeholder"></div>
                 </div>
-                <div class="simplebar-track simplebar-horizontal" style="visibility: hidden;">
-                    <div class="simplebar-scrollbar" style="width: 0px; display: none;"></div>
+                <div class="simplebar-track simplebar-horizontal">
+                    <div class="simplebar-scrollbar"></div>
                 </div>
-                <div class="simplebar-track simplebar-vertical" style="visibility: hidden;">
-                    <div class="simplebar-scrollbar" style="height: 0px; display: none;"></div>
+                <div class="simplebar-track simplebar-vertical">
+                    <div class="simplebar-scrollbar"></div>
                 </div>
             </ul>
             <div class="p-4 empty-header-item border-t grid items-center"> <a href="#"
@@ -152,7 +152,7 @@
             <div class="dropdown-divider"></div>
 
             <ul class="list-none mb-0" id="header-notification-scroll" data-simplebar="init">
-                <div class="simplebar-content" style="padding: 0px;">
+                <div class="simplebar-content">
 
                     <?php if (!empty($notificaciones)): ?>
                     <?php foreach ($notificaciones as $n): ?>
@@ -241,7 +241,7 @@
         </div>
     </li>
     <li class="header-element header-fullscreen">
-        <a onclick="openFullscreen();" href="javascript:void(0);" class="header-link" aria-label="anchor">
+        <button type="button" class="header-link fullscreen-toggle" id="header-fullscreen-toggle" aria-label="Alternar pantalla completa">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 full-screen-open header-link-icon" fill="none"
                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -254,7 +254,7 @@
                     d="M9 9V4.5M9 9H4.5M9 9 3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5 5.25 5.25">
                 </path>
             </svg>
-        </a>
+        </button>
     </li>
     <li class="header-element ti-dropdown hs-dropdown">
         <a aria-label="anchor" href="javascript:void(0);" class="header-link hs-dropdown-toggle ti-dropdown-toggle"

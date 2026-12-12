@@ -1,0 +1,16 @@
+/* Consistent 90% app scale requested for the whole workspace. */
+html{zoom:.9}
+
+/* Stable chart skeleton sizes without style attributes in the templates. */
+.chart-loading--sales{min-height:333px}
+.chart-loading--orders{min-height:188.8px}
+.report-chart-loading{min-height:248.7px}
+
+/* Tabulator should fill its card; constrained screens scroll instead of clipping columns. */
+#download-table,
+#tabla-compras,
+#tabla-proveedores{width:100%;min-width:100%}
+
+/* Original animated Yeti paths are toggled by the external GSAP script. */
+.svg-variant-hidden{display:none}
+.discount-value{color:#f00}

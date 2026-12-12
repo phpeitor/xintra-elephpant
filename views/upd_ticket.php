@@ -50,7 +50,7 @@ require_once ROOT . '/controller/check_session.php';
                          <span class="h-4 border-s border-defaultborder dark:border-defaultborder/10"></span>
                          <span class="text-textmuted dark:text-textmuted/50">FECHA <strong id="ticket-created-at" class="ms-1 text-defaulttextcolor dark:text-defaulttextcolor/80">-</strong></span>
                       </div>
-                      <div class="btn-list"> <button type="button" class="ti-btn bg-white dark:bg-bodybg border border-defaultborder dark:border-defaultborder/10 btn-wave !my-0 waves-effect waves-light"> <i class="ri-filter-3-line align-middle me-1 leading-none"></i> Filter </button> <button type="button" class="ti-btn ti-btn-primary !border-0 btn-wave me-0 waves-effect waves-light"  onclick="window.location.href='tickets.php'"> <i class="ri-reply-line"></i> </button> </div>
+                      <div class="btn-list"> <button type="button" class="ti-btn bg-white dark:bg-bodybg border border-defaultborder dark:border-defaultborder/10 btn-wave !my-0 waves-effect waves-light"> <i class="ri-filter-3-line align-middle me-1 leading-none"></i> Filter </button> <a href="tickets.php" class="ti-btn ti-btn-primary !border-0 btn-wave me-0 waves-effect waves-light" aria-label="Volver a tickets"> <i class="ri-reply-line"></i> </a> </div>
                    </div>
                </div>
             

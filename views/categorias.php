@@ -40,9 +40,9 @@ require_once ROOT . '/controller/check_session.php';
             <h1 class="page-title font-medium text-lg mb-0">Data Categorías</h1>
           </div>
           <div class="btn-list">
-            <button type="button" class="ti-btn ti-btn-primary !border-0 btn-wave me-0 waves-effect waves-light" onclick="window.location.href='add_categoria.php'">
+            <a href="add_categoria.php" class="ti-btn ti-btn-primary !border-0 btn-wave me-0 waves-effect waves-light">
               <i class="ri-share-forward-line me-1"></i> Registrar
-            </button>
+            </a>
           </div>
         </div>
 
@@ -55,8 +55,8 @@ require_once ROOT . '/controller/check_session.php';
                   <button type="button" class="ti-btn ti-btn-primary" id="download-xlsx">Download XLSX</button>
                   <button type="button" class="ti-btn ti-btn-primary" id="download-pdf">Download PDF</button>
                 </div>
-                <div class="overflow-hidden table-bordered">
-                  <div id="download-table" class="ti-custom-table ti-striped-table ti-custom-table-hover tabulator" role="grid" tabulator-layout="fitColumns"></div>
+                <div class="overflow-x-auto table-bordered">
+                  <div id="download-table" class="ti-custom-table ti-striped-table ti-custom-table-hover tabulator" role="grid" tabulator-layout="fitDataFill"></div>
                 </div>
               </div>
             </div>
@@ -87,7 +87,7 @@ require_once ROOT . '/controller/check_session.php';
     <script src="./assets/libs/jspdf/jspdf.umd.min.js"></script>
     <script src="./assets/libs/jspdf-autotable/jspdf.plugin.autotable.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js"></script>
-    <script src="./assets/js/datatables_categoria.js"></script>
+    <script src="./assets/js/datatables_categoria.js?v=2"></script>
     <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
     <script src="./assets/js/custom.js"></script>
 </body>

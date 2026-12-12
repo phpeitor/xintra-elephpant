@@ -352,9 +352,7 @@
                             name="menu-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Light Menu
                         </span>
                     </div>
@@ -363,9 +361,7 @@
                             id="switcher-menu-dark" name="menu-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Dark Menu
                         </span>
                     </div>
@@ -374,9 +370,7 @@
                             id="switcher-menu-primary" name="menu-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Color Menu
                         </span>
                     </div>
@@ -385,9 +379,7 @@
                             id="switcher-menu-gradient" name="menu-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Gradient Menu
                         </span>
                     </div>
@@ -396,9 +388,7 @@
                             id="switcher-menu-transparent" name="menu-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs !font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Transparent Menu
                         </span>
                     </div>
@@ -420,9 +410,7 @@
                             id="switcher-header-light" name="header-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Light Header
                         </span>
                     </div>
@@ -431,9 +419,7 @@
                             name="header-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Dark Header
                         </span>
                     </div>
@@ -442,9 +428,7 @@
                             id="switcher-header-primary" name="header-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Color Header
                         </span>
                     </div>
@@ -453,9 +437,7 @@
                             id="switcher-header-gradient" name="header-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Gradient Header
                         </span>
                     </div>
@@ -464,9 +446,7 @@
                             id="switcher-header-transparent" name="header-colors" type="radio" />
                         <span
                             class="hs-tooltip-content ti-main-tooltip-content !py-1 !px-2 !bg-black text-xs font-medium !text-white shadow-sm dark:!bg-black"
-                            data-popper-escaped="" data-popper-placement="bottom" data-popper-reference-hidden=""
-                            role="tooltip"
-                            style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(0px, 5px);">
+                            role="tooltip">
                             Transparent Header
                         </span>
                     </div>
@@ -512,7 +492,7 @@
                         <div class="pickr-container-primary">
                             <div class="pickr">
                                 <button aria-label="toggle color picker dialog" class="pcr-button" role="button"
-                                    style="--pcr-color: rgba(92, 103, 247, 1);" type="button">
+                                    type="button">
                                 </button>
                             </div>
                         </div>
@@ -553,7 +533,7 @@
                         <div class="pickr-container-background">
                             <div class="pickr">
                                 <button aria-label="toggle color picker dialog" class="pcr-button" role="button"
-                                    style="--pcr-color: rgba(92, 103, 247, 1);" type="button">
+                                    type="button">
                                 </button>
                             </div>
                         </div>

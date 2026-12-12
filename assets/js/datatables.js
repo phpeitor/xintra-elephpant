@@ -19,7 +19,7 @@
     }
 
     var table = new Tabulator("#download-table", {
-        layout: "fitColumns",
+        layout: "fitDataFill",
         pagination: "local",
         paginationSize: 10,
         paginationSizeSelector: [5, 10, 15, 20, 25],
@@ -87,7 +87,8 @@
                 field: "acciones",
                 hozAlign: "center",
                 headerSort: false,
-                width: 160,
+                minWidth: 160,
+                widthGrow: 1,
                 formatter: (cell) => {
                     const id = cell.getRow().getData().id;
                     const row = cell.getRow().getData();
