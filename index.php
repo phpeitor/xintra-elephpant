@@ -20,8 +20,8 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/login-xintra.css?v=2">
-  <link rel="stylesheet" href="./assets/css/login-yeti-ux.css?v=2">
+  <link rel="stylesheet" href="./assets/css/login-xintra.css?v=3">
+  <link rel="stylesheet" href="./assets/css/login-yeti-ux.css?v=3">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css">
   <?php if ($turnstileSiteKey !== ''): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
@@ -87,7 +87,7 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
 
       <form id="credentials-form" class="credentials-form" hidden novalidate>
         <p class="form-eyebrow">VERIFICACIÓN COMPLETADA</p>
-        <h1 id="form-title">Bienvenido a Xintra</h1>
+        <h1 id="form-title">Bienvenido</h1>
         <p class="form-copy">Ingresa tus credenciales para continuar a tu espacio de trabajo.</p>
         <label class="field" id="loginEmailLabel" for="loginEmail"><span>Usuario</span><div class="input-shell"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><input id="loginEmail" type="text" maxlength="25" placeholder="Tu usuario" autocomplete="username" autocapitalize="none" required></div></label>
         <div class="field"><label class="field-caption" id="loginPasswordLabel" for="loginPassword">Contraseña</label><div class="input-shell" id="showPasswordToggle"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><input id="loginPassword" type="password" maxlength="30" placeholder="Ingresa tu contraseña" autocomplete="current-password" required><label id="toggle-password" class="password-toggle" aria-label="Mostrar contraseña" aria-pressed="false"><input id="showPasswordCheck" type="checkbox" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></label></div></div>
@@ -105,6 +105,7 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
       <div class="stage-ring ring-back"></div><div class="stage-ring ring-front"></div>
       <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">✦</span>
       <span class="data-orbit orbit-a"><i></i></span><span class="data-orbit orbit-b"><i></i></span><span class="data-orbit orbit-c"><i></i></span>
+      <div class="yeti-badge">
       <svg class="yeti-svg mySVG svgContainer" id="yeti-mascot" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" role="img" aria-label="Yeti Xintra">
         <defs><circle id="armMaskPath" cx="100" cy="100" r="100"/></defs><clipPath id="armMask"><use xlink:href="#armMaskPath" overflow="visible"/></clipPath>
         <circle cx="100" cy="100" r="100" fill="#a9ddf3"/>
@@ -153,17 +154,8 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
             <path fill="#fff" stroke="#3A5E77" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M278.2 59.3l-18.6-10 2.5 11.9-10.7 6.5 9.9 8.7-13.9 6.4 9.1 5.9-13.2 9.2 23.1-.9M284.5 100.1c-.4 4 1.8 8.9 6.7 14.8 3.5-1.8 6.7-3.6 9.7-5.5 1.8 4.2 5.1 8.9 10.1 14.1 2.7-2.1 5.1-4.4 7.1-6.8 4.1 3.4 9 7 14.7 11 1.2-3.4 1.8-7 1.7-10.9M314 66.7s5.4-5.7 12.6-7.4c1.7 2.9 3.3 5.7 4.9 8.6 3.8-2.5 9.8-4.4 18.2-5.7.1 3.1.1 6.1 0 9.2 5.5-1 12.5-1.6 20.8-1.9-1.4 3.9-2.5 8.4-2.5 8.4"/>
           </g>
         </g>
-        <g class="cover-hand cover-hand-left" aria-hidden="true">
-          <path d="M27 81 42 73l9 2 8-6c3-2 7 1 5 4l-3 4 9-7c4-3 8 1 5 5l-3 4 8-6c4-2 8 2 5 6l-3 4 7-3c4-2 7 3 4 6L77 91c-7 7-18 9-27 5L37 89Z" fill="#fff" stroke="#3A5E77" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="m63 77 9-7m-5 12 11-8m-7 13 10-6" fill="none" stroke="#3A5E77" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="m27 81 13-7 7 13-12 7Z" fill="#DDF1FA" stroke="#3A5E77" stroke-width="2.2" stroke-linejoin="round"/>
-        </g>
-        <g class="cover-hand cover-hand-right" aria-hidden="true">
-          <path d="m173 81-15-8-9 2-8-6c-3-2-7 1-5 4l3 4-9-7c-4-3-8 1-5 5l3 4-8-6c-4-2-8 2-5 6l3 4-7-3c-4-2-7 3-4 6l10 7c7 7 18 9 27 5l13-7Z" fill="#fff" stroke="#3A5E77" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="m137 77-9-7m5 12-11-8m7 13-10-6" fill="none" stroke="#3A5E77" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="m173 81-13-7-7 13 12 7Z" fill="#DDF1FA" stroke="#3A5E77" stroke-width="2.2" stroke-linejoin="round"/>
-        </g>
       </svg>
+      </div>
       <span class="sr-only" id="mascot-status-text" role="status" aria-live="polite">Yeti Xintra preparado para ayudarte.</span>
     </div>
     <div class="yeti-copy"><span class="copy-kicker">TU NEGOCIO, EN MOVIMIENTO</span><h2>Hola, soy <span>Xintra.</span></h2><p>Ventas, clientes e inventario conectados para que cada día tu negocio llegue más lejos.</p></div>
@@ -174,7 +166,7 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
 <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.3/TweenMax.min.js"></script>
 <script>window.xintraLoginFlow = true;</script>
-<script src="./assets/js/loginscript.js?v=2"></script>
-<script src="./assets/js/login-xintra.js?v=2" defer></script>
+<script src="./assets/js/loginscript.js?v=3"></script>
+<script src="./assets/js/login-xintra.js?v=3" defer></script>
 </body>
 </html>

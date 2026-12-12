@@ -215,7 +215,8 @@ function onPasswordToggleClick(e) {
 }
 
 function spreadFingers() {
-	TweenMax.to(twoFingers, .35, {transformOrigin: "bottom left", rotation: 30, x: -9, y: -2, ease: Power2.easeInOut});
+	var scale = window.xintraLoginFlow && mySVG ? mySVG.getBoundingClientRect().width / 200 : 1;
+	TweenMax.to(twoFingers, .35, {transformOrigin: "bottom left", rotation: 30, x: -9 * scale, y: -2 * scale, ease: Power2.easeInOut});
 }
 
 function closeFingers() {
@@ -228,10 +229,11 @@ function coverEyes() {
 		eyesCovered = true;
 		return;
 	}
+	var scale = window.xintraLoginFlow && mySVG ? mySVG.getBoundingClientRect().width / 200 : 1;
 	TweenMax.killTweensOf([armL, armR]);
 	TweenMax.set([armL, armR], {visibility: "visible"});
-	TweenMax.to(armL, .45, {x: -93, y: 10, rotation: 0, ease: Quad.easeOut});
-	TweenMax.to(armR, .45, {x: -93, y: 10, rotation: 0, ease: Quad.easeOut, delay: .1});
+	TweenMax.to(armL, .45, {x: -93 * scale, y: 10 * scale, rotation: 0, ease: Quad.easeOut});
+	TweenMax.to(armR, .45, {x: -93 * scale, y: 10 * scale, rotation: 0, ease: Quad.easeOut, delay: .1});
 	TweenMax.to(bodyBG, .45, {morphSVG: bodyBGchanged, ease: Quad.easeOut});
 	eyesCovered = true;
 }
@@ -242,11 +244,12 @@ function uncoverEyes() {
 		eyesCovered = false;
 		return;
 	}
+	var scale = window.xintraLoginFlow && mySVG ? mySVG.getBoundingClientRect().width / 200 : 1;
 	TweenMax.killTweensOf([armL, armR]);
-	TweenMax.to(armL, 1.35, {y: 220, ease: Quad.easeOut});
-	TweenMax.to(armL, 1.35, {rotation: 105, ease: Quad.easeOut, delay: .1});
-	TweenMax.to(armR, 1.35, {y: 220, ease: Quad.easeOut});
-	TweenMax.to(armR, 1.35, {rotation: -105, ease: Quad.easeOut, delay: .1, onComplete: function() {
+	TweenMax.to(armL, 1.35, {y: 220 * scale, ease: Quad.easeOut});
+	TweenMax.to(armL, 1.35, {rotation: 105, transformOrigin: "top left", ease: Quad.easeOut, delay: .1});
+	TweenMax.to(armR, 1.35, {y: 220 * scale, ease: Quad.easeOut});
+	TweenMax.to(armR, 1.35, {rotation: -105, transformOrigin: "top right", ease: Quad.easeOut, delay: .1, onComplete: function() {
 		TweenMax.set([armL, armR], {visibility: "hidden"});
 	}});
 	TweenMax.to(bodyBG, .45, {morphSVG: bodyBG, ease: Quad.easeOut});
@@ -425,8 +428,9 @@ function initLoginForm() {
 	showPasswordToggle.addEventListener('mousedown', onPasswordToggleMouseDown);
 	
 	// move arms to initial positions
-	TweenMax.set(armL, {x: -93, y: 220, rotation: 105, transformOrigin: "top left"});
-	TweenMax.set(armR, {x: -93, y: 220, rotation: -105, transformOrigin: "top right"});
+	var yetiScale = window.xintraLoginFlow && mySVG ? mySVG.getBoundingClientRect().width / 200 : 1;
+	TweenMax.set(armL, {x: -93 * yetiScale, y: 220 * yetiScale, rotation: 105, transformOrigin: "top left"});
+	TweenMax.set(armR, {x: -93 * yetiScale, y: 220 * yetiScale, rotation: -105, transformOrigin: "top right"});
 	
 	// set initial mouth property (fixes positioning bug)
 	TweenMax.set(mouth, {transformOrigin: "center center"});

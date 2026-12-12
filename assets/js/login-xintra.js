@@ -21,9 +21,8 @@
   const errorBox = byId("login-error");
   const yetiEyeLeft = document.querySelector("#yeti-mascot .eyeL");
   const yetiEyeRight = document.querySelector("#yeti-mascot .eyeR");
-  const yetiSvg = byId("yeti-mascot");
-  const yetiArmLeft = yetiSvg.querySelector(".armL");
-  const yetiArmRight = yetiSvg.querySelector(".armR");
+  const yetiArmLeft = document.querySelector("#yeti-mascot .armL");
+  const yetiArmRight = document.querySelector("#yeti-mascot .armR");
   const passwordToggle = byId("toggle-password");
   const passwordVisibilityCheck = byId("showPasswordCheck");
   const hasTurnstile = app.dataset.hasTurnstile === "1";
@@ -36,48 +35,30 @@
   let isVerified = false;
   let submitting = false;
   let gazeCanvas = null;
-  let armHideTimer = 0;
-
-  function setYetiArmPose(arm, x, y, rotation, scaleY = 1) {
-    const scale = yetiSvg.getBoundingClientRect().width / 200;
-    arm.style.setProperty("--arm-x", `${x * scale}px`);
-    arm.style.setProperty("--arm-y", `${y * scale}px`);
-    arm.style.setProperty("--arm-rotation", `${rotation}deg`);
-    arm.style.setProperty("--arm-scale-y", scaleY);
-  }
-
-  function initializeYetiArms() {
-    setYetiArmPose(yetiArmLeft, -93, 220, 105);
-    setYetiArmPose(yetiArmRight, -93, 220, -105);
-    yetiArmLeft.style.visibility = "hidden";
-    yetiArmRight.style.visibility = "hidden";
-  }
+  let hideArmsTimer = 0;
 
   window.xintraCoverYetiEyes = () => {
-    window.clearTimeout(armHideTimer);
-    mascotStage.classList.add("is-protecting");
-    yetiArmLeft.style.visibility = "visible";
-    yetiArmRight.style.visibility = "visible";
-    window.requestAnimationFrame(() => {
-      setYetiArmPose(yetiArmLeft, -93, 15, 0, 0.38);
-      setYetiArmPose(yetiArmRight, -93, 15, 0, 0.38);
+    window.clearTimeout(hideArmsTimer);
+    [yetiArmLeft, yetiArmRight].forEach(arm => { arm.style.visibility = "visible"; });
+    yetiArmLeft.style.transformOrigin = "top left";
+    yetiArmRight.style.transformOrigin = "top right";
+    requestAnimationFrame(() => {
+      yetiArmLeft.style.transform = "translate(-93px, 10px) rotate(0deg)";
+      window.setTimeout(() => {
+        yetiArmRight.style.transform = "translate(-93px, 10px) rotate(0deg)";
+      }, 90);
     });
   };
-
   window.xintraUncoverYetiEyes = () => {
-    window.clearTimeout(armHideTimer);
-    mascotStage.classList.remove("is-protecting");
-    setYetiArmPose(yetiArmLeft, -93, 220, 105);
-    setYetiArmPose(yetiArmRight, -93, 220, -105);
-    armHideTimer = window.setTimeout(() => {
-      if (!mascotStage.classList.contains("is-protecting")) {
-        yetiArmLeft.style.visibility = "hidden";
-        yetiArmRight.style.visibility = "hidden";
-      }
-    }, reduceMotion ? 0 : 440);
+    window.clearTimeout(hideArmsTimer);
+    yetiArmLeft.style.transform = "translate(-93px, 220px) rotate(105deg)";
+    yetiArmRight.style.transform = "translate(-93px, 220px) rotate(-105deg)";
+    hideArmsTimer = window.setTimeout(() => {
+      yetiArmLeft.style.visibility = "hidden";
+      yetiArmRight.style.visibility = "hidden";
+    }, reduceMotion ? 0 : 500);
   };
-
-  initializeYetiArms();
+  window.xintraUncoverYetiEyes();
 
   window.xintraTrackYetiCaret = () => {
     if (!yetiEyeLeft || !yetiEyeRight) return;
@@ -288,14 +269,6 @@
     userInput.addEventListener(eventName, () => window.calculateFaceMove?.());
   });
   window.addEventListener("resize", refreshOriginalYetiCoordinates);
-  passwordInput.addEventListener("focus", () => {
-    if (passwordInput.type === "password") mascotStage.classList.add("is-protecting");
-  });
-  passwordInput.addEventListener("blur", () => {
-    window.setTimeout(() => {
-      if (document.activeElement !== passwordVisibilityCheck && passwordInput.type === "password") mascotStage.classList.remove("is-protecting");
-    }, 0);
-  });
   [userInput, passwordInput].forEach((input) => input.addEventListener("input", () => {
     input.removeAttribute("aria-invalid");
     input.classList.remove("is-invalid");
@@ -303,18 +276,11 @@
     errorBox.classList.remove("is-visible");
   }));
 
-  passwordVisibilityCheck.addEventListener("focus", () => {
-    if (!passwordVisibilityCheck.checked) mascotStage.classList.add("is-protecting");
-  });
-  passwordVisibilityCheck.addEventListener("blur", () => {
-    if (!passwordVisibilityCheck.checked && document.activeElement !== passwordInput) mascotStage.classList.remove("is-protecting");
-  });
   passwordVisibilityCheck.addEventListener("change", () => {
     const visible = passwordVisibilityCheck.checked;
     passwordInput.type = visible ? "text" : "password";
     passwordToggle.setAttribute("aria-pressed", String(visible));
     passwordToggle.setAttribute("aria-label", visible ? "Ocultar contraseña" : "Mostrar contraseña");
-    mascotStage.classList.toggle("is-protecting", !visible);
   });
 
   function returnToVerification(message) {
@@ -333,7 +299,6 @@
     verifyLabel.textContent = "Mantén presionado para verificar";
     verifyCopy.textContent = message;
     verifyHint.textContent = hasTurnstile && !turnstileToken ? "Completa el nuevo desafío de seguridad" : "Mantén presionado hasta completar la verificación";
-    mascotStage.classList.remove("is-protecting");
     mascotStatus.textContent = "VERIFICACIÓN REQUERIDA";
     setProgress(0);
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -369,7 +334,6 @@
     submitButton.disabled = true;
     submitLabel.textContent = "Ingresando…";
     if (window.uncoverEyes) window.uncoverEyes();
-    mascotStage.classList.remove("is-protecting");
     mascotStatus.textContent = "CONECTANDO A TU CUENTA";
     const formData = new FormData();
     formData.append("usuario", username);
