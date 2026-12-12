@@ -99,7 +99,7 @@ class Permisos
             'table_categoria.php' => 'categorias', 'get_categoria.php' => 'categorias', 'get_categoria_hash.php' => 'categorias', 'add_categoria.php' => 'categorias', 'upd_categoria.php' => 'categorias', 'delete_categoria.php' => 'categorias',
             'table_item.php' => 'items', 'get_item.php' => 'items', 'add_item.php' => 'items', 'upd_item.php' => 'items', 'delete_item.php' => 'items', 'add_stock.php' => 'items', 'stk_item.php' => 'items',
             'table_ticket.php' => 'tickets', 'get_ticket.php' => 'tickets', 'add_ticket.php' => 'tickets', 'upd_ticket.php' => 'tickets', 'validar_promocode.php' => 'tickets', 'emitir_comprobante.php' => 'tickets', 'tkt_pdf.php' => 'tickets',
-            'get_item_categoria.php' => 'items',
+            'get_item_categoria.php' => 'tickets',
             'api.php' => 'clientes', 'api_ruc.php' => 'clientes',
             'table_sucursal.php' => 'sucursales', 'add_sucursal.php' => 'sucursales', 'upd_sucursal.php' => 'sucursales', 'estado_sucursal.php' => 'sucursales', 'aumentar_cuota_sucursal.php' => 'sucursales', 'historial_cuota_sucursal.php' => 'sucursales', 'configurar_nubefact_sucursal.php' => 'sucursales',
             'table_proveedor.php' => 'compras', 'get_proveedor.php' => 'compras', 'add_proveedor.php' => 'compras', 'upd_proveedor.php' => 'compras', 'estado_proveedor.php' => 'compras', 'lookup_proveedor_ruc.php' => 'compras',

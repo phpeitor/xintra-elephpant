@@ -126,11 +126,11 @@ require_once ROOT . '/controller/check_session.php';
                                        </select>
                                     </div>
 
-                                    <div class="hs-tooltip ti-main-tooltip ltr:[--placement:left] rtl:[--placement:right]"> 
-                                       <a href="javascript:void(0);" id="btnAddToCart" class="ti-btn ti-btn-icon bg-primarytint2color text-white ti-btn-sm waves-effect waves-light">
-                                          <i class="ri-shopping-cart-line"></i> 
-                                          <span class="hs-tooltip-content ti-main-tooltip-content py-1 px-2 !bg-black !text-xs !font-medium !text-white shadow-sm hidden" role="tooltip"> Agregar carrito</span> 
-                                       </a> 
+                                     <div class="hs-tooltip ti-main-tooltip [--placement:top]">
+                                        <button type="button" id="btnAddToCart" aria-label="Agregar al carrito" class="ti-btn ti-btn-icon bg-primarytint2color text-white ti-btn-sm waves-effect waves-light">
+                                           <i class="ri-shopping-cart-line"></i>
+                                           <span class="hs-tooltip-content ti-main-tooltip-content py-1 px-2 !bg-black !text-xs !font-medium !text-white shadow-sm hidden" role="tooltip"> Agregar carrito</span>
+                                        </button>
                                     </div>
                                  </div>
 
@@ -274,13 +274,13 @@ require_once ROOT . '/controller/check_session.php';
       <script src="./assets/libs/@tarekraafat/autocomplete.js/autoComplete.min.js"></script>
       <script src="./assets/libs/@simonwep/pickr/pickr.es5.min.js"></script>
       <script src="./assets/libs/choices.js/public/assets/scripts/choices.min.js"></script>
-      <script src="./assets/js/choices_ticket.js?v=2"></script>
+       <script src="./assets/js/choices_ticket.js?v=5"></script>
       <script src="./assets/libs/flatpickr/flatpickr.min.js"></script>
       <script src="./assets/js/custom-switcher.min.js"></script>
       <script src="./assets/libs/tabulator-tables/js/tabulator.min.js"></script>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js"></script>
       <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
        <script src="./assets/js/custom.js?v=3"></script>
-       <script src="./assets/js/form-validation.js?v=2.2"></script>
+       <script src="./assets/js/form-validation.js?v=2.5"></script>
    </body>
 </html>

@@ -92,6 +92,9 @@ try {
     if (!is_array($items)) {
         throw new Exception('Formato inválido en los ítems.');
     }
+    if ($items === []) {
+        throw new InvalidArgumentException('Agrega al menos un ítem al ticket.');
+    }
 
     $totalItems = 0.0;
     foreach ($items as $it) {
@@ -114,6 +117,7 @@ try {
     $ticket = new Ticket();
     $ticket->beginTransaction();
     $ticket->validarCuotaDisponible();
+    $tiposItems = $ticket->validarStockDisponible($items);
     $ticket->validarReferencias($cliente, $usuario, $items);
     $id = $ticket->guardar([
         'cliente'       => $cliente,
@@ -132,7 +136,7 @@ try {
             $precio = $it['precio'];
             $subtotal = $it['subtotal'];
 
-            if (isset($it['tipo']) && strtoupper($it['tipo']) === 'PRODUCTO') {
+            if (($tiposItems[(string)$id_item] ?? '') === 'PRODUCTO') {
                 $ticket->guardar_stock([
                     'id_product' => $id_item,
                     'id_pedido' => $id,
@@ -154,6 +158,22 @@ try {
 
     $ticket->commit();
     echo json_encode(['ok' => true, 'id' => $id]);
+} catch (InsufficientProductStockException $e) {
+    if (isset($ticket)) {
+        $ticket->rollback();
+    }
+    http_response_code(409);
+    echo json_encode([
+        'ok' => false,
+        'code' => 'insufficient_stock',
+        'message' => $e->getMessage(),
+    ], JSON_UNESCAPED_UNICODE);
+} catch (InvalidArgumentException $e) {
+    if (isset($ticket)) {
+        $ticket->rollback();
+    }
+    http_response_code(422);
+    echo json_encode(['ok' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
 } catch (TicketQuotaExceededException $e) {
     if (isset($ticket)) {
         $ticket->rollback();

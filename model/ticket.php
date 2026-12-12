@@ -5,6 +5,10 @@ class TicketQuotaExceededException extends RuntimeException
 {
 }
 
+class InsufficientProductStockException extends RuntimeException
+{
+}
+
 class Ticket {
     private PDO $conn;
     private string $nowLima;
@@ -167,6 +171,140 @@ class Ticket {
                 throw new RuntimeException('Uno de los ítems no pertenece a la sucursal actual.');
             }
         }
+    }
+
+    public function validarStockDisponible(array $items, ?int $idPedidoAjustado = null): array {
+        if (!$this->conn->inTransaction()) {
+            throw new LogicException('La validación de stock requiere una transacción activa.');
+        }
+
+        $idSucursal = (int)($_SESSION['session_idsucursal'] ?? 0);
+        if ($idSucursal < 1) {
+            throw new RuntimeException('No se pudo determinar la sucursal activa.');
+        }
+
+        $itemsNormalizados = [];
+        $idsProducto = [];
+        foreach ($items as $item) {
+            if (!is_array($item)) {
+                throw new InvalidArgumentException('Uno de los ítems del ticket no es válido.');
+            }
+
+            $idOriginal = trim((string)($item['id'] ?? ''));
+            if ($idOriginal === '') {
+                throw new InvalidArgumentException('Uno de los ítems del ticket no tiene un identificador válido.');
+            }
+
+            $cantidadRaw = $item['cantidad'] ?? null;
+            if (!is_numeric($cantidadRaw) || !is_finite((float)$cantidadRaw) || (float)$cantidadRaw <= 0) {
+                throw new InvalidArgumentException('La cantidad de cada ítem debe ser mayor que cero.');
+            }
+
+            $idNumerico = ctype_digit($idOriginal) ? (int)$idOriginal : null;
+            $hash = $idNumerico === null && preg_match('/^[a-f0-9]{32}$/i', $idOriginal)
+                ? $idOriginal
+                : '';
+            if ($idNumerico === null && $hash === '') {
+                throw new InvalidArgumentException('Uno de los identificadores de ítem no es válido.');
+            }
+
+            $sql = 'SELECT ps.id
+                    FROM product_service ps
+                    WHERE ' . ($idNumerico !== null ? 'ps.id = :id' : 'MD5(ps.id) = :hash') . '
+                      AND ps.id_sucursal = :id_sucursal
+                    LIMIT 1';
+            $lookup = $this->conn->prepare($sql);
+            if ($idNumerico !== null) {
+                $lookup->bindValue(':id', $idNumerico, PDO::PARAM_INT);
+            } else {
+                $lookup->bindValue(':hash', $hash, PDO::PARAM_STR);
+            }
+            $lookup->bindValue(':id_sucursal', $idSucursal, PDO::PARAM_INT);
+            $lookup->execute();
+            $product = $lookup->fetch(PDO::FETCH_ASSOC);
+            if (!$product) {
+                throw new RuntimeException('Uno de los ítems no pertenece a la sucursal actual.');
+            }
+
+            $idProduct = (int)$product['id'];
+            $itemsNormalizados[] = [
+                'id_original' => $idOriginal,
+                'id_producto' => $idProduct,
+                'cantidad' => (float)$cantidadRaw,
+            ];
+            $idsProducto[$idProduct] = $idProduct;
+        }
+
+        // Lock products in a stable order so parallel tickets cannot oversell stock.
+        sort($idsProducto, SORT_NUMERIC);
+        $tiposPorProducto = [];
+        $lockProduct = $this->conn->prepare(
+            'SELECT ps.id, c.tpo
+             FROM product_service ps
+             INNER JOIN categoria c ON c.id = ps.categoria AND c.id_sucursal = ps.id_sucursal
+             WHERE ps.id = :id AND ps.id_sucursal = :id_sucursal
+             FOR UPDATE'
+        );
+        foreach ($idsProducto as $idProduct) {
+            $lockProduct->bindValue(':id', $idProduct, PDO::PARAM_INT);
+            $lockProduct->bindValue(':id_sucursal', $idSucursal, PDO::PARAM_INT);
+            $lockProduct->execute();
+            $product = $lockProduct->fetch(PDO::FETCH_ASSOC);
+            if (!$product) {
+                throw new RuntimeException('Uno de los ítems no pertenece a una categoría válida de la sucursal.');
+            }
+            $tiposPorProducto[$idProduct] = strtoupper(trim((string)$product['tpo']));
+        }
+
+        $cantidadesProducto = [];
+        $tiposPorIdOriginal = [];
+        foreach ($itemsNormalizados as $item) {
+            $idProduct = $item['id_producto'];
+            $tipo = $tiposPorProducto[$idProduct];
+            $tiposPorIdOriginal[$item['id_original']] = $tipo;
+            if ($tipo === 'PRODUCTO') {
+                $cantidadesProducto[$idProduct] = ($cantidadesProducto[$idProduct] ?? 0) + $item['cantidad'];
+            }
+        }
+
+        $stockStmt = $this->conn->prepare(
+            "SELECT COALESCE(SUM(CASE
+                        WHEN UPPER(tipo) = 'E' THEN stock
+                        WHEN UPPER(tipo) = 'S' THEN -stock
+                        ELSE 0
+                    END), 0)
+             FROM stock_black
+             WHERE id_product = :id_product"
+        );
+        $restoreStmt = $this->conn->prepare(
+            "SELECT COALESCE(SUM(stock), 0)
+             FROM stock_black
+             WHERE id_product = :id_product AND id_pedido = :id_pedido AND UPPER(tipo) = 'S'"
+        );
+
+        foreach ($cantidadesProducto as $idProduct => $cantidadSolicitada) {
+            $stockStmt->bindValue(':id_product', $idProduct, PDO::PARAM_INT);
+            $stockStmt->execute();
+            $stockDisponible = max(0, (float)$stockStmt->fetchColumn());
+
+            if ($idPedidoAjustado !== null) {
+                $restoreStmt->bindValue(':id_product', $idProduct, PDO::PARAM_INT);
+                $restoreStmt->bindValue(':id_pedido', $idPedidoAjustado, PDO::PARAM_INT);
+                $restoreStmt->execute();
+                $stockDisponible += (float)$restoreStmt->fetchColumn();
+            }
+
+            if ($cantidadSolicitada > $stockDisponible + 0.000001) {
+                throw new InsufficientProductStockException(sprintf(
+                    'Stock insuficiente para el producto #%d: disponible %.3f, solicitado %.3f.',
+                    $idProduct,
+                    $stockDisponible,
+                    $cantidadSolicitada
+                ));
+            }
+        }
+
+        return $tiposPorIdOriginal;
     }
 
     public function guardar_detalle(array $data): int {

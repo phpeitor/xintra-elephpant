@@ -6,32 +6,35 @@
   const personalSelect = document.getElementById("personal");
   const itemSelect = document.getElementById("item");
   const grupoSelect = document.getElementById("grupo");
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[character]));
 
   let categoria = new Choices(categoriaSelect, {
     searchPlaceholderValue: "Buscar categoría...",
     shouldSort: false,
-    allowHTML: true,
+    allowHTML: false,
     itemSelectText: "",
   });
 
   let item = new Choices(itemSelect, {
     searchPlaceholderValue: "Buscar item...",
     shouldSort: false,
-    allowHTML: true,
+    allowHTML: false,
     itemSelectText: "",
   });
 
   let cliente = new Choices(clienteSelect, {
     searchPlaceholderValue: "Buscar cliente...",
     shouldSort: false,
-    allowHTML: true,
+    allowHTML: false,
     itemSelectText: "",
   });
 
   let personal = new Choices(personalSelect, {
     searchPlaceholderValue: "Buscar personal...",
     shouldSort: false,
-    allowHTML: true,
+    allowHTML: false,
     itemSelectText: "",
   });
 
@@ -42,7 +45,7 @@
       item = new Choices(itemSelect, {
         searchPlaceholderValue: "Buscar item...",
         shouldSort: false,
-        allowHTML: true,
+        allowHTML: false,
         itemSelectText: "",
       });
 
@@ -60,15 +63,17 @@
       }
 
       item.setChoices(
-        data.map(cat => ({
-          value: String(cat.id),
-          label: cat.nombre,
-          customProperties: {
-            stock: cat.stock_final,
-            precio: cat.precio,
-            tipo: cat.tpo
-          }
-        })),
+        data.map((cat) => {
+          const tipo = String(cat.tpo || "").toUpperCase();
+          const stock = Number(cat.stock_final) || 0;
+          const sinStock = tipo === "PRODUCTO" && stock <= 0;
+          return {
+            value: String(cat.id),
+            label: sinStock ? `${cat.nombre} — Sin stock` : cat.nombre,
+            disabled: sinStock,
+            customProperties: { stock, precio: cat.precio, tipo },
+          };
+        }),
         "value",
         "label",
         false
@@ -84,7 +89,7 @@
       categoria = new Choices(categoriaSelect, {
         searchPlaceholderValue: "Buscar categoría...",
         shouldSort: false,
-        allowHTML: true,
+    allowHTML: false,
         itemSelectText: "",
       });
 
@@ -241,7 +246,7 @@
     item = new Choices(itemSelect, {
       searchPlaceholderValue: "Buscar item...",
       shouldSort: false,
-      allowHTML: true,
+        allowHTML: false,
       itemSelectText: "",
     });
 
@@ -446,7 +451,7 @@
 
     const { value: id, label: nombre, customProperties } = selected;
     const precio = parseFloat(customProperties?.precio) || 0;
-    const stock = parseInt(customProperties?.stock) || 0;
+    const stock = Number(customProperties?.stock) || 0;
     const tipo = customProperties?.tipo;
 
 
@@ -455,14 +460,8 @@
       return;
     }
 
-    if (tipo === "PRODUCTO" && stock <= 0 ) {
-      const hash = md5(id); 
-      const enlace = `<a href="stk_item.php?hash=${hash}" 
-                    target="_blank" 
-                    style="color:#fff; text-decoration:underline; font-weight:500;">
-                    Ver stock
-                  </a>`;
-      alertify.error(`🚨 El producto "${nombre}" no tiene stock disponible. ${enlace}`);
+    if (tipo === "PRODUCTO" && (!Number.isFinite(stock) || stock <= 0)) {
+      alertify.error(`🚨 El producto "${escapeHtml(nombre)}" no tiene stock disponible. Registra una entrada de stock antes de venderlo.`);
       return;
     }
 
@@ -474,7 +473,7 @@
         <div class="flex items-center">
           <div class="flex-auto">
             <div class="mb-1 text-[14px] font-semibold">
-              <a href="javascript:void(0);">${nombre}</a>
+                  <a href="javascript:void(0);">${escapeHtml(nombre)}</a>
             </div>
             ${
               tipo === "PRODUCTO"
@@ -498,7 +497,7 @@
           <button type="button" class="ti-btn ti-btn-icon ti-btn-sm !rounded-full bg-primary/10 text-primary border btn-minus">
             <i class="ri-subtract-line"></i>
           </button>
-          <input type="number" class="form-control form-control-sm !rounded-full text-center p-0 qty-input" value="1" min="0" max="${stock}" readonly>
+          <input type="number" class="form-control form-control-sm !rounded-full text-center p-0 qty-input" value="1" min="0" max="${tipo === "PRODUCTO" ? stock : 99}" readonly>
           <button type="button" class="ti-btn ti-btn-icon ti-btn-sm !rounded-full bg-primary/10 text-primary border btn-plus">
             <i class="ri-add-line"></i>
           </button>
@@ -561,7 +560,8 @@
 
     btnPlus.addEventListener("click", () => {
       let val = parseInt(qtyInput.value) || 1;
-      const max = parseInt(qtyInput.getAttribute("max")) || 99;
+      const rawMax = Number(qtyInput.getAttribute("max"));
+      const max = Number.isFinite(rawMax) ? rawMax : 99;
       if (val < max) {
         qtyInput.value = val + 1;
         updateTotal();

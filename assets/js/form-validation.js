@@ -1,6 +1,10 @@
 (function () {
   "use strict";
 
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[character]));
+
   const ruleDefs = {
     required: (el) => {
       if (el.type === "checkbox") return el.checked || "Este campo es obligatorio.";
@@ -412,7 +416,7 @@
             <div class="flex items-center">
               <div class="flex-auto">
                 <div class="mb-1 text-[14px] font-semibold">
-                  <a href="javascript:void(0);">${categoria}: ${nombre}</a>
+                  <a href="javascript:void(0);">${escapeHtml(categoria)}: ${escapeHtml(nombre)}</a>
                 </div>
                 ${
                   tipo === "PRODUCTO"
@@ -437,7 +441,7 @@
                 <i class="ri-subtract-line"></i>
               </button>
               <input type="number" class="form-control form-control-sm !rounded-full text-center p-0 qty-input"
-                value="${cantidad}" min="0" max="${stock_final || 0}" readonly>
+                value="${cantidad}" min="0" max="${tipo === "PRODUCTO" ? (Number(stock_final) || 0) + (Number(cantidad) || 0) : 99}" readonly>
               <button type="button" class="ti-btn ti-btn-icon ti-btn-sm !rounded-full bg-primary/10 text-primary border btn-plus">
                 <i class="ri-add-line"></i>
               </button>
