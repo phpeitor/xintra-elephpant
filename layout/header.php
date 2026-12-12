@@ -37,7 +37,7 @@
     </div>
 </header>
 <link rel="stylesheet" href="./assets/css/global-search.css?v=1">
-<link rel="stylesheet" href="./assets/css/app-base.css?v=2">
+<link rel="stylesheet" href="./assets/css/app-base.css?v=4">
 <div class="global-search-backdrop" id="global-search-backdrop" hidden>
     <section class="global-search-dialog" id="global-search-dialog" role="dialog" aria-modal="true" aria-labelledby="global-search-title" aria-describedby="global-search-description">
         <div class="global-search-head">

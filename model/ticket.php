@@ -1,6 +1,10 @@
 <?php
 require_once __DIR__ . '/../database/conexion.php';
 
+class TicketQuotaExceededException extends RuntimeException
+{
+}
+
 class Ticket {
     private PDO $conn;
     private string $nowLima;
@@ -61,7 +65,61 @@ class Ticket {
     }
 
     public function rollback(): void {
-        $this->conn->rollBack();
+        if ($this->conn->inTransaction()) {
+            $this->conn->rollBack();
+        }
+    }
+
+    public function validarCuotaDisponible(): array {
+        if (!$this->conn->inTransaction()) {
+            throw new LogicException('La validación de cuota requiere una transacción activa.');
+        }
+
+        $idSucursal = (int)($_SESSION['session_idsucursal'] ?? 0);
+        if ($idSucursal < 1) {
+            throw new RuntimeException('No se pudo determinar la sucursal activa.');
+        }
+
+        // Serializa los registros de tickets de esta sucursal y los aumentos de cuota.
+        $branch = $this->conn->prepare('SELECT IDSUCURSAL FROM sucursal WHERE IDSUCURSAL = :id FOR UPDATE');
+        $branch->bindValue(':id', $idSucursal, PDO::PARAM_INT);
+        $branch->execute();
+        if (!$branch->fetchColumn()) {
+            throw new RuntimeException('La sucursal activa no existe.');
+        }
+
+        $quotaStmt = $this->conn->prepare(
+            'SELECT cuota FROM sucursal_cuota WHERE id_sucursal = :id_sucursal LIMIT 1 FOR UPDATE'
+        );
+        $quotaStmt->bindValue(':id_sucursal', $idSucursal, PDO::PARAM_INT);
+        $quotaStmt->execute();
+        $quotaValue = $quotaStmt->fetchColumn();
+        $quota = $quotaValue === false ? 0 : max(0, (int)$quotaValue);
+
+        $usedStmt = $this->conn->prepare(
+            'SELECT COUNT(1)
+             FROM pedido ped
+             INNER JOIN personal per ON per.IDPERSONAL = ped.usuario
+             WHERE per.IDSUCURSAL = :id_sucursal'
+        );
+        $usedStmt->bindValue(':id_sucursal', $idSucursal, PDO::PARAM_INT);
+        $usedStmt->execute();
+        $used = (int)$usedStmt->fetchColumn();
+
+        if ($quota < 1) {
+            throw new TicketQuotaExceededException(
+                'La sucursal no tiene una cuota de tickets configurada. Solicita que se asigne una cuota.'
+            );
+        }
+        if ($used >= $quota) {
+            throw new TicketQuotaExceededException(sprintf(
+                'La sucursal alcanzó su cuota de tickets (%d/%d). Aumenta la cuota para registrar más.',
+                $used,
+                $quota
+            ));
+        }
+
+        return ['usados' => $used, 'cuota' => $quota];
     }
 
     public function guardar(array $data): int {

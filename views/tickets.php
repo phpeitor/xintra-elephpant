@@ -168,7 +168,7 @@ require_once ROOT . '/controller/check_session.php';
                            </div>
 
                            <div class="overflow-x-auto table-bordered">
-                               <div id="download-table" class="ti-custom-table ti-striped-table ti-custom-table-hover tabulator" role="grid" tabulator-layout="fitDataFill">
+                               <div id="download-table" class="ti-custom-table ti-striped-table ti-custom-table-hover tabulator" role="grid" tabulator-layout="fitColumns">
                               </div>
                            </div>
 
@@ -239,15 +239,16 @@ require_once ROOT . '/controller/check_session.php';
       <script src="./assets/libs/flatpickr/flatpickr.min.js"></script>
       <script src="./assets/js/custom-switcher.min.js"></script>
       <script src="./assets/libs/tabulator-tables/js/tabulator.min.js"></script>
+      <script src="./assets/js/tabulator-fill-width.js?v=2"></script>
       <script src="./assets/libs/xlsx/xlsx.full.min.js"></script>
       <script src="./assets/libs/jspdf/jspdf.umd.min.js"></script>
       <script src="./assets/libs/jspdf-autotable/jspdf.plugin.autotable.min.js"></script>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js"></script>
-      <script src="./assets/js/xintra-tooltip.js"></script>
-       <script src="./assets/js/datatables_ticket.js?v=3"></script>
+      <script src="./assets/js/xintra-tooltip.js?v=2"></script>
+       <script src="./assets/js/datatables_ticket.js?v=5"></script>
       <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
       <script src="./assets/js/facturacion_ticket.js?v=2"></script>
-      <script src="./assets/js/custom.js"></script>
+      <script src="./assets/js/custom.js?v=3"></script>
       <script src="./assets/libs/apexcharts/apexcharts.min.js"></script>
       <script src="./assets/js/analytics-dashboard.js?v=1.0"></script>
    </body>

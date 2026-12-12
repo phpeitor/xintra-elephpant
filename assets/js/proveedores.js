@@ -115,7 +115,7 @@
     });
 
     const table = new Tabulator(tableElement, {
-      layout: "fitDataFill",
+      layout: "fitColumns",
       pagination: "local",
       paginationSize: 10,
       paginationSizeSelector: [5, 10, 15, 20, 25],
@@ -187,6 +187,7 @@
         },
       ],
     });
+    window.XintraTabulatorFillWidth?.(table, tableElement);
     const initTooltips = () => window.XintraTooltip?.init(tableElement);
     table.on("tableBuilt", initTooltips);
     table.on("renderComplete", initTooltips);

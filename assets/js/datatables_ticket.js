@@ -26,7 +26,7 @@
 
 
     var table = new Tabulator("#download-table", {
-        layout: "fitDataFill",
+        layout: "fitColumns",
         pagination: "local",
         paginationSize: 10,
         paginationSizeSelector: [5, 10, 15, 20, 25],
@@ -148,6 +148,7 @@
             },
         ],
     });
+    window.XintraTabulatorFillWidth?.(table, document.querySelector("#download-table"));
 
     const inicializarTooltipsTabla = () => {
         const tableElement = document.getElementById("download-table");

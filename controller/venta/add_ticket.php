@@ -69,6 +69,13 @@ function promoValueFromCode(string $code, float $default): float {
 }
 
 try {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        header('Allow: POST');
+        http_response_code(405);
+        echo json_encode(['ok' => false, 'message' => 'Método no permitido.']);
+        exit;
+    }
+
     $cliente    = trim($_POST['cliente'] ?? '');
     $usuario    = trim($_POST['personal'] ?? '');
     $fecha      = trim($_POST['date'] ?? '');
@@ -105,6 +112,8 @@ try {
     }
 
     $ticket = new Ticket();
+    $ticket->beginTransaction();
+    $ticket->validarCuotaDisponible();
     $ticket->validarReferencias($cliente, $usuario, $items);
     $id = $ticket->guardar([
         'cliente'       => $cliente,
@@ -143,8 +152,22 @@ try {
         }
     }
 
+    $ticket->commit();
     echo json_encode(['ok' => true, 'id' => $id]);
+} catch (TicketQuotaExceededException $e) {
+    if (isset($ticket)) {
+        $ticket->rollback();
+    }
+    http_response_code(409);
+    echo json_encode([
+        'ok' => false,
+        'code' => 'ticket_quota_exceeded',
+        'message' => $e->getMessage(),
+    ], JSON_UNESCAPED_UNICODE);
 } catch (Throwable $e) {
+    if (isset($ticket)) {
+        $ticket->rollback();
+    }
     http_response_code(500);
     echo json_encode([
         'ok' => false,

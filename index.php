@@ -22,7 +22,7 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/login-xintra.css?v=3">
   <link rel="stylesheet" href="./assets/css/login-yeti-ux.css?v=4">
-  <link rel="stylesheet" href="./assets/css/app-base.css?v=2">
+  <link rel="stylesheet" href="./assets/css/app-base.css?v=4">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css">
   <?php if ($turnstileSiteKey !== ''): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>

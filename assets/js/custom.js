@@ -33,33 +33,51 @@
   
   function validarPedidoTotal() {
     fetch("controller/venta/apx_valida.php")
-    .then(response => response.json())
+    .then(async (response) => {
+      const data = await response.json();
+      if (!response.ok || data.error) {
+        throw new Error(data.message || "No se pudo verificar la cuota de tickets.");
+      }
+      return data;
+    })
     .then(data => {
-
-      const totalPedido = data.pedido?.[0]?.total_pedido || 0;
-      const cuota = data.pedido?.[0]?.cuota || 0;
+      const totalPedido = Number(data.pedido?.[0]?.total_pedido) || 0;
+      const cuota = Number(data.pedido?.[0]?.cuota) || 0;
       const upgradeDivs = document.querySelectorAll(".div_upgrade");
       const btnRegistrar = document.querySelector(".btn-registrar");
-      
-      if (totalPedido > cuota) {
-        upgradeDivs.forEach(div => div.classList.remove("!hidden"));
-
-        if (btnRegistrar) {
-          btnRegistrar.disabled = true;
-          btnRegistrar.classList.remove("ti-btn-primary");
-          btnRegistrar.classList.add("ti-btn-instagram", "opacity-90", "cursor-not-allowed");
-        }
-      } else {
-        upgradeDivs.forEach(div => div.classList.add("!hidden"));
-
-        if (btnRegistrar) {
-          btnRegistrar.disabled = false;
-          btnRegistrar.classList.remove("ti-btn-instagram", "opacity-90", "cursor-not-allowed");
-          btnRegistrar.classList.add("ti-btn-primary");
-        }
-      }
+      actualizarEstadoRegistroTicket(totalPedido >= cuota, btnRegistrar, upgradeDivs);
     })
-    .catch(err => console.error("Error cargando datos de clientes:", err));
+    .catch(err => {
+      console.error("Error verificando la cuota de tickets:", err);
+      actualizarEstadoRegistroTicket(true, document.querySelector(".btn-registrar"), document.querySelectorAll(".div_upgrade"));
+    });
+  }
+
+  function actualizarEstadoRegistroTicket(bloqueado, boton, avisos) {
+    avisos.forEach((div) => div.classList.toggle("!hidden", !bloqueado));
+    if (!boton) return;
+
+    boton.classList.toggle("ti-btn-primary", !bloqueado);
+    boton.classList.toggle("ti-btn-instagram", bloqueado);
+    boton.classList.toggle("opacity-90", bloqueado);
+    boton.classList.toggle("cursor-not-allowed", bloqueado);
+
+    if (boton.tagName === "A") {
+      boton.setAttribute("aria-disabled", String(bloqueado));
+      boton.tabIndex = bloqueado ? -1 : 0;
+      boton.classList.toggle("pointer-events-none", bloqueado);
+      if (!boton.dataset.quotaGuardBound) {
+        boton.dataset.quotaGuardBound = "true";
+        boton.addEventListener("click", (event) => {
+          if (boton.getAttribute("aria-disabled") === "true") {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        });
+      }
+    } else {
+      boton.disabled = bloqueado;
+    }
   }
   window.validarPedidoTotal = validarPedidoTotal;
 

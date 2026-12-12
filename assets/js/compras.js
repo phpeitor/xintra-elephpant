@@ -14,7 +14,7 @@
     if (!element) return;
 
     const table = new Tabulator(element, {
-      layout: "fitDataFill",
+      layout: "fitColumns",
       pagination: "local",
       paginationSize: 10,
       paginationSizeSelector: [5, 10, 15, 20, 25],
@@ -84,6 +84,7 @@
           } },
       ],
     });
+    window.XintraTabulatorFillWidth?.(table, element);
 
     const updateSummary = (rows) => {
       const pending = rows.filter((row) => row.estado === "PENDIENTE");

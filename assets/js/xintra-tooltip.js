@@ -54,14 +54,17 @@
 
     const rect = target.getBoundingClientRect();
     const tooltipRect = tooltip.getBoundingClientRect();
-    const top = Math.max(8, rect.top - tooltipRect.height - 8);
-    const left = Math.min(
+    const pageZoom = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const visualTop = Math.max(8, rect.top - tooltipRect.height - 8);
+    const visualLeft = Math.min(
       window.innerWidth - tooltipRect.width - 8,
       Math.max(8, rect.left + rect.width / 2 - tooltipRect.width / 2)
     );
 
-    tooltip.style.top = `${top}px`;
-    tooltip.style.left = `${left}px`;
+    // Fixed-position coordinates are expressed before the app-wide CSS zoom;
+    // convert viewport pixels back to CSS pixels so the tooltip tracks its trigger.
+    tooltip.style.top = `${visualTop / pageZoom}px`;
+    tooltip.style.left = `${visualLeft / pageZoom}px`;
   };
 
   const init = (container = document) => {

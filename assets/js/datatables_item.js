@@ -136,12 +136,13 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         table = new Tabulator("#download-table", {
-            layout: "fitDataFill",
+            layout: "fitColumns",
             pagination: "local",
             paginationSize: 10,
             ajaxURL: `controller/table_item.php?tpo=${tpo}`,
             columns: columnsBase,
         });
+        window.XintraTabulatorFillWidth?.(table, document.querySelector("#download-table"));
     }
 
     crearTabla(filtroTipo.value);

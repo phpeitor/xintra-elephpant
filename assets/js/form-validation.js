@@ -808,6 +808,7 @@
             redirectUrl = "tickets.php";
           }
 
+          let mantenerEnvioBloqueado = false;
           try {
             const formData = new FormData(form);
 
@@ -845,12 +846,17 @@
               window.location.href = redirectUrl;
             } else {
               alertify.error("Error: " + (json.message || "No se pudo guardar."));
+              if (json.code === "ticket_quota_exceeded") {
+                mantenerEnvioBloqueado = true;
+                if (submitBtn) submitBtn.disabled = true;
+                document.querySelectorAll(".div_upgrade").forEach((div) => div.classList.remove("!hidden"));
+              }
             }
           } catch (err) {
               console.error(err);
               alertify.error("Fallo de red o excepción, revisa la consola");
           } finally {
-              if (submitBtn) {
+              if (submitBtn && !mantenerEnvioBloqueado) {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
               }
