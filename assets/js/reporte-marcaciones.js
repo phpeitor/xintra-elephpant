@@ -6,7 +6,7 @@
   const exportButton = document.getElementById("marks-export");
   const table = document.getElementById("marks-table");
   const body = table.tBodies[0];
-  const endpoint = "controller/asistencia.php";
+  const endpoint = "controller/reporte_marcaciones.php";
   const panel = document.querySelector(".marks-page");
   const cards = [...panel.querySelectorAll(".marks-card")];
   const feedback = document.getElementById("marks-feedback");

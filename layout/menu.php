@@ -23,7 +23,7 @@ $puedeVerMenu = static fn(string $permiso): bool => $menuPermisos->tiene($menuUs
             </a>
         </li><?php endif; ?>
 
-        <?php if ($puedeVerMenu('usuarios') || $puedeVerMenu('asistencia')): ?>
+        <?php if ($puedeVerMenu('usuarios') || $puedeVerMenu('asistencia') || $puedeVerMenu('reporte_marcaciones')): ?>
         <li class="slide__category"><span class="category-name">Personal &amp; Clientes</span></li>
         <li class="slide has-sub">
             <a href="javascript:void(0);" class="side-menu__item">
@@ -39,7 +39,7 @@ $puedeVerMenu = static fn(string $permiso): bool => $menuPermisos->tiene($menuUs
             <ul class="slide-menu child1">
                 <?php if ($puedeVerMenu('usuarios')): ?><li class="slide"> <a href="usuarios.php" class="side-menu__item">Usuarios</a> </li><?php endif; ?>
                 <?php if ($puedeVerMenu('asistencia')): ?><li class="slide"> <a href="asistencia.php" class="side-menu__item">Asistencia</a> </li><?php endif; ?>
-                <?php if ($puedeVerMenu('asistencia')): ?><li class="slide"> <a href="reporte_marcaciones.php" class="side-menu__item">Reporte de marcaciones</a> </li><?php endif; ?>
+                <?php if ($puedeVerMenu('reporte_marcaciones')): ?><li class="slide"> <a href="reporte_marcaciones.php" class="side-menu__item">Reporte de marcaciones</a> </li><?php endif; ?>
             </ul>
         </li>
 

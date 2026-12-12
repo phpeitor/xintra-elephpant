@@ -33,7 +33,7 @@ $puedeElegirUsuario = Permisos::puedeElegirUsuarioAsistencia();
     <div class="container-fluid marks-page">
       <div class="page-header-breadcrumb flex items-center justify-between flex-wrap gap-2">
         <div>
-          <a href="asistencia.php" class="text-primary">Asistencia</a> <span aria-hidden="true"> / </span> Reportes
+          Personal <span aria-hidden="true"> / </span> Reportes
           <h1 class="page-title font-medium text-lg">Reporte de marcaciones</h1>
         </div>
         <button type="button" class="ti-btn ti-btn-success" id="marks-export" disabled>
@@ -115,6 +115,6 @@ $puedeElegirUsuario = Permisos::puedeElegirUsuarioAsistencia();
 <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
 <script src="./assets/js/custom.js"></script>
 <script src="./assets/libs/xlsx/xlsx.full.min.js"></script>
-<script src="./assets/js/reporte-marcaciones.js?v=2"></script>
+<script src="./assets/js/reporte-marcaciones.js?v=3"></script>
 </body>
 </html>

@@ -20,12 +20,6 @@ try {
 
     $asistencia = new Asistencia();
 
-    if ($action === 'report' && $_SERVER['REQUEST_METHOD'] === 'GET') {
-        $mes = $_GET['mes'] ?? '';
-        if (!is_string($mes)) throw new RuntimeException('Mes no válido.');
-        echo json_encode(['ok' => true, 'data' => $asistencia->reporteMensual($mes, $idUsuario)]);
-        exit;
-    }
     if ($action === 'users' && $_SERVER['REQUEST_METHOD'] === 'GET') {
         echo json_encode(['ok' => true, 'data' => $asistencia->usuarios()]);
         exit;

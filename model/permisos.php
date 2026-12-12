@@ -7,6 +7,7 @@ class Permisos
         'inicio' => 'Inicio',
         'usuarios' => 'Usuarios',
         'asistencia' => 'Asistencia',
+        'reporte_marcaciones' => 'Reporte de marcaciones',
         'clientes' => 'Clientes',
         'categorias' => 'Categoría',
         'items' => 'Items',
@@ -91,7 +92,7 @@ class Permisos
         $rutas = [
             'home.php' => 'inicio',
             'usuarios.php' => 'usuarios', 'add_usuario.php' => 'usuarios', 'upd_usuario.php' => 'usuarios', 'horario.php' => 'usuarios',
-            'reporte_marcaciones.php' => 'asistencia',
+            'reporte_marcaciones.php' => 'reporte_marcaciones',
             'asistencia.php' => 'asistencia',
             'clientes.php' => 'clientes', 'add_cliente.php' => 'clientes', 'upd_cliente.php' => 'clientes',
             'categorias.php' => 'categorias', 'add_categoria.php' => 'categorias', 'upd_categoria.php' => 'categorias',
