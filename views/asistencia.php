@@ -1,9 +1,10 @@
 <?php
 require_once __DIR__ . '/../config/bootstrap.php';
 require_once ROOT . '/controller/check_session.php';
+$puedeElegirUsuario = Permisos::puedeElegirUsuarioAsistencia();
 ?>
 <!doctype html>
-<html lang="en" dir="ltr" data-nav-layout="vertical" class="light" data-header-styles="light" data-menu-styles="dark" data-width="fullwidth" loader="disable" bg-img="bgimg5" data-vertical-style="overlay">
+<html lang="es" dir="ltr" data-nav-layout="vertical" class="light" data-header-styles="light" data-menu-styles="dark" data-width="fullwidth" loader="disable" bg-img="bgimg5" data-vertical-style="overlay">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,7 +21,7 @@ require_once ROOT . '/controller/check_session.php';
   <link href="./assets/libs/choices.js/public/assets/styles/choices.min.css" rel="stylesheet">
   <link href="./assets/libs/@simonwep/pickr/themes/nano.min.css" rel="stylesheet">
   <link href="./assets/libs/@tarekraafat/autocomplete.js/css/autoComplete.css" rel="stylesheet">
-  <link href="./assets/css/asistencia.css?v=4" rel="stylesheet">
+  <link href="./assets/css/asistencia.css?v=6" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css">
 </head>
@@ -49,11 +50,25 @@ require_once ROOT . '/controller/check_session.php';
             </div>
             <div class="box-body">
               <div class="attendance-filters mb-5">
+                <?php if ($puedeElegirUsuario): ?>
                 <div class="attendance-filter">
                   <label class="ti-form-label" for="attendance-user">Usuario</label>
                   <select id="attendance-user" class="ti-form-select rounded-sm !py-2 !px-3">
                     <option value="">Todos los usuarios</option>
                   </select>
+                </div>
+                <?php else: ?>
+                <strong id="attendance-self" data-user="<?= (int)$_SESSION['session_id'] ?>">
+                  <?= htmlspecialchars($_SESSION['session_usuario'], ENT_QUOTES, 'UTF-8') ?>
+                </strong>
+                <?php endif; ?>
+                <div class="attendance-clock" data-server-time="<?= (int)(microtime(true) * 1000) ?>">
+                  <i class="ri-time-line" aria-hidden="true"></i>
+                  <div>
+                    <span>Hora de Lima</span>
+                    <time id="attendance-time" role="timer" aria-live="off">--:--:--</time>
+                    <span id="attendance-date"></span>
+                  </div>
                 </div>
                 <div class="attendance-actions">
                   <button type="button" id="mark-entry" class="ti-btn ti-btn-success" disabled><i class="ti ti-login me-1"></i>Entrada</button>
@@ -68,11 +83,16 @@ require_once ROOT . '/controller/check_session.php';
         </div>
         <div class="col-span-12 xl:col-span-3">
           <div class="box">
-            <div class="box-header flex items-center justify-between"><h5 class="box-title">All events</h5><span class="badge bg-primary/10 text-primary">Entrada / Salida</span></div>
-            <div class="box-body"><div class="attendance-event-card entry-card"><i class="ti ti-login"></i><span>Registrar entrada</span></div><div class="attendance-event-card exit-card"><i class="ti ti-logout"></i><span>Registrar salida</span></div><p class="text-textmuted dark:text-textmuted/50 text-xs mt-4 mb-0">Selecciona un usuario para habilitar las acciones.</p></div>
+            <div class="box-header flex items-center justify-between"><h5 class="box-title">Marcaciones</h5><span class="badge bg-primary/10 text-primary">Entrada / Salida</span></div>
+            <div class="box-body"><div class="attendance-event-card entry-card"><i class="ti ti-login"></i><span>Registrar entrada</span></div><div class="attendance-event-card exit-card"><i class="ti ti-logout"></i><span>Registrar salida</span></div><p class="text-textmuted dark:text-textmuted/50 text-xs mt-4 mb-0"><?php if ($puedeElegirUsuario): ?>Selecciona un usuario para habilitar las acciones.<?php else: ?>La acción disponible depende de tu última marcación.<?php endif; ?></p></div>
           </div>
           <div class="box">
-            <div class="box-header"><h5 class="box-title">Activity</h5></div>
+            <div class="box-header">
+              <div>
+                <h5 class="box-title mb-1">Actividad reciente</h5>
+                <p class="text-textmuted text-xs mb-0">Últimas 10 marcaciones de cualquier mes</p>
+              </div>
+            </div>
             <div class="box-body"><ul id="attendance-activity" class="attendance-activity"></ul></div>
           </div>
         </div>
@@ -96,6 +116,6 @@ require_once ROOT . '/controller/check_session.php';
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/locales-all.global.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
 <script src="./assets/js/custom.js"></script>
-<script src="./assets/js/asistencia.js?v=5"></script>
+<script src="./assets/js/asistencia.js?v=7"></script>
 </body>
 </html>

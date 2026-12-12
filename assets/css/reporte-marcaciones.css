@@ -1,0 +1,92 @@
+.marks-page {
+  --line: rgba(127,140,170,.2);
+  --muted: #63718b;
+  --tint: #f6f8fc;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 1rem;
+}
+.dark .marks-page { --muted: #b1bdd2; --tint: #273149; }
+.marks-page h1 { font-size: 1.45rem; font-weight: 600; margin-top: .25rem; }
+.marks-page .box { border-radius: 14px; border: 1px solid var(--line); margin-bottom: 1.15rem; }
+.marks-page .ti-btn { margin: 0; min-height: 40px; border-radius: 9px; }
+#marks-form label { flex: 1 1 165px; min-width: 0; font-weight: 500; }
+#marks-form :is(input,select) { display: block; width: 100%; min-height: 40px; margin-top: .4rem; border-radius: 8px; }
+.marks-summary { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+.marks-page .marks-card {
+  --tone: var(--primary-rgb);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 .8rem;
+  padding: 1.15rem 1.1rem 3rem;
+  text-align: left;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.marks-card[data-kind="ENTRADA"] { --tone: 12,174,134; }
+.marks-card[data-kind="SALIDA"] { --tone: 229,80,143; }
+.marks-card[data-kind="TARDE"] { --tone: 241,143,32; }
+.marks-icon {
+  grid-row: span 2;
+  background: rgba(var(--tone),.13);
+  border-radius: 16px;
+  font-size: 1.55rem;
+  padding: .65rem;
+  line-height: 1;
+}
+.marks-label, #marks-period, .marks-note { color: var(--muted); font-size: .82rem; }
+.marks-card strong { font-size: 1.75rem; line-height: 1.25; }
+.marks-card svg { position: absolute; bottom: 0; width: 100%; left: 0; height: 36px; }
+.marks-card path { fill: rgba(var(--tone),.12); stroke: rgb(var(--tone)); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.marks-page .marks-card[aria-pressed=true] { border-color: rgb(var(--tone)); box-shadow: 0 0 0 2px rgba(var(--tone),.14); }
+.marks-card[aria-pressed=true]::after { content: "✓"; position: absolute; top: 6px; right: 10px; color: rgb(var(--tone)); font-weight: 700; }
+.marks-card:focus-visible { outline: 3px solid rgb(var(--tone)); outline-offset: 3px; }
+#marks-status { background: rgba(var(--primary-rgb),.1); color: rgb(var(--primary-rgb)); border-radius: 2rem; padding: .32rem .85rem; }
+#marks-period { margin: .25rem 0 0; }
+#marks-period::first-letter { text-transform: uppercase; }
+.marks-scroll { overflow: auto; max-height: 62vh; }
+#marks-table { width: 100%; text-align: left; border-collapse: separate; border-spacing: 0; }
+#marks-table :is(th,td) { padding: .9rem 1.1rem; border-bottom: 1px solid var(--line); }
+#marks-table th { position: sticky; top: 0; background: var(--tint); color: var(--muted); font-weight: 600; }
+#marks-table tbody tr:hover { background: rgba(var(--primary-rgb),.045); }
+#marks-table td:nth-child(3) { font-weight: 600; white-space: nowrap; }
+.marks-badge { padding: .28rem .7rem; border-radius: 1rem; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.marks-in { background: #dcf9ed; color: #087150; }
+.marks-out { background: #ffe6f2; color: #ae2861; }
+.marks-in::before { content: "↘ "; }
+.marks-out::before { content: "↗ "; }
+.marks-late { color: #a65604; font-weight: 500; }
+.dark .marks-late { color: #ffc476; }
+.marks-late::before { content: "⏰ "; }
+.marks-note { margin: 0; padding: 1rem 1.2rem; }
+#marks-feedback { padding: 2rem; text-align: center; }
+#marks-feedback:not([hidden]) + .marks-scroll { display: none; }
+.marks-page[aria-busy=true] #marks-feedback {
+  height: 155px;
+  margin: 1rem;
+  background: repeating-linear-gradient(var(--line) 0 20px, transparent 20px 44px);
+}
+@media (max-width: 1100px) {
+  .marks-summary { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-bottom: 1rem; }
+  .marks-page .marks-card { margin: 0; padding: 1rem .75rem 2.6rem; }
+}
+@media (max-width: 650px) {
+  .marks-page .marks-card { gap: .25rem; grid-template-columns: 1fr; }
+  .marks-icon { grid-row: auto; width: fit-content; font-size: 1.1rem; padding: .45rem; }
+  .marks-card strong { font-size: 1.45rem; }
+  #marks-table thead { position: absolute; clip-path: inset(100%); }
+  #marks-table tr { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: .85rem; gap: .4rem; border-bottom: 1px solid var(--line); }
+  #marks-table td { padding: 0; border: none; overflow-wrap: anywhere; }
+  #marks-table td:nth-child(2) { grid-area: 1 / 1; font-weight: 600; }
+  #marks-table td:nth-child(4) { grid-area: 1 / 2; }
+  #marks-table td:last-child { grid-column: span 2; }
+  #marks-table td:last-child:not(.marks-late) { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marks-card:enabled:hover { transform: translateY(-3px); }
+  .marks-page[aria-busy=true] #marks-feedback { animation: marks-pulse .8s ease-in-out alternate infinite; }
+  #marks-table tbody { animation: marks-in .25s ease-out; }
+}
+@keyframes marks-pulse { to { opacity: .35; } }
+@keyframes marks-in { from { opacity: .3; } }

@@ -38,12 +38,19 @@ require_once ROOT . '/controller/check_session.php';
         </div>
 
         <section class="box" aria-labelledby="sucursales-heading">
-          <div class="box-header flex items-center justify-between">
+          <div class="box-header flex items-center justify-between flex-wrap gap-2">
             <h2 id="sucursales-heading" class="box-title">Listado de sucursales</h2>
-            <button id="btnRecargarSucursales" type="button" class="ti-btn ti-btn-light ti-btn-sm" aria-label="Recargar listado de sucursales">
-              <i id="iconRecargarSucursales" class="ri-refresh-line me-1" aria-hidden="true"></i>
-              <span id="textoRecargarSucursales">Recargar listado</span>
-            </button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="sucursal-status-filter" class="ti-form-select rounded-sm !py-2 !px-3 w-auto" aria-label="Filtrar sucursales por estado">
+                <option value="1" selected>Sucursales activas</option>
+                <option value="0">Sucursales inactivas</option>
+                <option value="">Todas las sucursales</option>
+              </select>
+              <button id="btnRecargarSucursales" type="button" class="ti-btn ti-btn-light ti-btn-sm" aria-label="Recargar listado de sucursales">
+                <i id="iconRecargarSucursales" class="ri-refresh-line me-1" aria-hidden="true"></i>
+                <span id="textoRecargarSucursales">Recargar listado</span>
+              </button>
+            </div>
           </div>
           <div class="box-body">
             <div id="sucursales-error" class="hidden text-danger mb-3" role="alert"></div>
@@ -286,6 +293,6 @@ require_once ROOT . '/controller/check_session.php';
   <script src="./assets/libs/tabulator-tables/js/tabulator.min.js"></script>
   <script src="./assets/js/xintra-tooltip.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
-  <script src="./assets/js/sucursal.js?v=5"></script>
+  <script src="./assets/js/sucursal.js?v=6"></script>
 </body>
 </html>

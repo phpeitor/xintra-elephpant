@@ -46,6 +46,12 @@ class Permisos
         return in_array($permiso, $this->permitidos($idUsuario), true);
     }
 
+    public static function puedeElegirUsuarioAsistencia(): bool
+    {
+        $idUsuario = (int)($_SESSION['session_id'] ?? 0);
+        return $idUsuario > 0 && (new self())->esAdminOCargoUno($idUsuario);
+    }
+
     public function esAdminOCargoUno(int $idUsuario): bool
     {
         if ($idUsuario === 1) return true;
@@ -85,6 +91,7 @@ class Permisos
         $rutas = [
             'home.php' => 'inicio',
             'usuarios.php' => 'usuarios', 'add_usuario.php' => 'usuarios', 'upd_usuario.php' => 'usuarios', 'horario.php' => 'usuarios',
+            'reporte_marcaciones.php' => 'asistencia',
             'asistencia.php' => 'asistencia',
             'clientes.php' => 'clientes', 'add_cliente.php' => 'clientes', 'upd_cliente.php' => 'clientes',
             'categorias.php' => 'categorias', 'add_categoria.php' => 'categorias', 'upd_categoria.php' => 'categorias',

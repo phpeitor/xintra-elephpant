@@ -48,8 +48,15 @@ class Asistencia
             $insert->bindValue(':tipo', $tipo);
             $insert->bindValue(':fecha', $now->format('Y-m-d H:i:s'));
             $insert->execute();
+            $aviso = null;
+            if ($tipo === 'ENTRADA') {
+                $id = $this->conn->lastInsertId();
+                $registro = $this->conn->prepare($this->consultaMarcaciones() . ' AND a.id = :id');
+                $registro->execute([':id' => $id]);
+                $aviso = $this->tardanza($registro->fetch(PDO::FETCH_ASSOC) ?: []);
+            }
             $this->conn->commit();
-            return ['nombre' => $nombre, 'tipo' => $tipo, 'fecha' => $now->format('Y-m-d H:i:s')];
+            return ['aviso' => $aviso, 'nombre' => $nombre, 'tipo' => $tipo, 'fecha' => $now->format('Y-m-d H:i:s')];
         } catch (Throwable $e) {
             $this->conn->rollBack();
             throw $e;
@@ -110,8 +117,6 @@ class Asistencia
                     $salidaHora = substr($salida['fecha'], 11, 5);
                     if ($entradaHora < $inicioHorario) {
                         $labels[] = 'Entrada anticipada ' . $this->minutesBetween($entradaHora, $inicioHorario) . ' min';
-                    } elseif ($entradaHora > $inicioHorario) {
-                        $labels[] = 'Tardanza ' . $this->minutesBetween($inicioHorario, $entradaHora) . ' min';
                     }
                     if ($salidaHora < $finHorario) {
                         $labels[] = 'Salida anticipada ' . $this->minutesBetween($salidaHora, $finHorario) . ' min';
@@ -126,9 +131,38 @@ class Asistencia
         return $events;
     }
 
+    private function consultaMarcaciones(): string
+    {
+        // Solo la primera entrada del día se compara con el inicio del turno.
+        return "SELECT a.id, a.tipo, a.fecha, a.id_personal AS usuario_id,
+                       CONCAT(p.NOMBRES, ' ', p.APELLIDOS) AS usuario, h.hora_inicio
+                FROM asistencia_personal a
+                INNER JOIN personal p ON p.IDPERSONAL = a.id_personal
+                LEFT JOIN horario_personal h ON h.id_personal = a.id_personal
+                    AND h.dia_semana = WEEKDAY(a.fecha) + 1 AND h.activo = 1
+                    AND a.tipo = 'ENTRADA'
+                    AND NOT EXISTS (
+                        SELECT 1 FROM asistencia_personal previa
+                        WHERE previa.id_personal = a.id_personal AND previa.tipo = 'ENTRADA'
+                          AND previa.fecha >= DATE(a.fecha)
+                          AND (previa.fecha < a.fecha OR (previa.fecha = a.fecha AND previa.id < a.id))
+                    )
+                WHERE p.IDSUCURSAL = @id_sucursal";
+    }
+
+    private function tardanza(array $row): ?string
+    {
+        if (empty($row['hora_inicio'])) return null;
+        $inicio = substr($row['hora_inicio'], 0, 5);
+        $minutos = $this->minutesBetween($inicio, substr($row['fecha'], 11, 5));
+        if (!$minutos) return null;
+        $duracion = $minutos < 60 ? "$minutos min" : sprintf('%d h %02d min', intdiv($minutos, 60), $minutos % 60);
+        return "Tardanza $duracion · Ingreso previsto $inicio";
+    }
+
     private function obtenerFilas(string $inicio, string $fin, ?int $idUsuario): array
     {
-        $sql = "SELECT a.id, a.tipo, a.fecha, a.id_personal AS usuario_id, CONCAT(p.NOMBRES, ' ', p.APELLIDOS) AS usuario FROM asistencia_personal a INNER JOIN personal p ON p.IDPERSONAL = a.id_personal WHERE p.IDSUCURSAL = @id_sucursal AND a.fecha >= :inicio AND a.fecha < :fin";
+        $sql = $this->consultaMarcaciones() . " AND a.fecha >= :inicio AND a.fecha < :fin";
         if ($idUsuario !== null) $sql .= ' AND a.id_personal = :id_usuario';
         $sql .= ' ORDER BY a.fecha ASC, a.id ASC';
         $stmt = $this->conn->prepare($sql);
@@ -149,9 +183,23 @@ class Asistencia
         return ['id' => $class . '-' . $date . '-' . md5($label), 'title' => $label, 'start' => $date, 'allDay' => true, 'tipo' => 'ESTADO', 'fecha' => $date, 'className' => [$class]];
     }
 
+    public function reporteMensual(string $mes, ?int $idUsuario): array
+    {
+        $inicio = DateTimeImmutable::createFromFormat('!Y-m', $mes, new DateTimeZone('America/Lima'));
+        if (!$inicio || $inicio->format('Y-m') !== $mes) {
+            throw new RuntimeException('Mes no válido.');
+        }
+        $rows = $this->obtenerFilas(
+            $inicio->format('Y-m-d H:i:s'),
+            $inicio->modify('+1 month')->format('Y-m-d H:i:s'),
+            $idUsuario
+        );
+        return $this->formatRows(array_reverse($rows));
+    }
+
     public function recientes(?int $idUsuario = null): array
     {
-        $sql = "SELECT a.id, a.tipo, a.fecha, a.id_personal AS usuario_id, CONCAT(p.NOMBRES, ' ', p.APELLIDOS) AS usuario FROM asistencia_personal a INNER JOIN personal p ON p.IDPERSONAL = a.id_personal WHERE p.IDSUCURSAL = @id_sucursal";
+        $sql = $this->consultaMarcaciones();
         if ($idUsuario !== null) $sql .= ' AND a.id_personal = :id_usuario';
         $sql .= ' ORDER BY a.fecha DESC, a.id DESC LIMIT 10';
         $stmt = $this->conn->prepare($sql);
@@ -162,10 +210,19 @@ class Asistencia
 
     private function formatRows(array $rows): array
     {
-        return array_map(static function (array $row): array {
+        return array_map(function (array $row): array {
             $entrada = $row['tipo'] === 'ENTRADA';
             $hora = substr($row['fecha'], 11, 8);
-            return ['id' => 'asistencia-' . $row['id'], 'title' => $hora . ' · ' . ($entrada ? 'Entrada' : 'Salida') . ' · ' . $row['usuario'], 'start' => substr($row['fecha'], 0, 10), 'tipo' => $row['tipo'], 'usuario' => $row['usuario'], 'usuarioId' => (int)$row['usuario_id'], 'fecha' => $row['fecha'], 'allDay' => true, 'className' => [$entrada ? 'attendance-entry' : 'attendance-exit']];
+            $aviso = $this->tardanza($row);
+            $titulo = ($aviso ? $aviso . ' · ' : '') . $hora . ' · ' . ($entrada ? 'Entrada' : 'Salida') . ' · ' . $row['usuario'];
+            $clase = $aviso ? 'attendance-warning' : ($entrada ? 'attendance-entry' : 'attendance-exit');
+            return [
+                'id' => 'asistencia-' . $row['id'], 'title' => $titulo,
+                'start' => substr($row['fecha'], 0, 10), 'tipo' => $row['tipo'],
+                'usuario' => $row['usuario'], 'usuarioId' => (int)$row['usuario_id'],
+                'fecha' => $row['fecha'], 'allDay' => true, 'className' => [$clase],
+                'aviso' => $aviso, 'prioridad' => $aviso ? 0 : 1,
+            ];
         }, $rows);
     }
 }

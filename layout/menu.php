@@ -39,6 +39,7 @@ $puedeVerMenu = static fn(string $permiso): bool => $menuPermisos->tiene($menuUs
             <ul class="slide-menu child1">
                 <?php if ($puedeVerMenu('usuarios')): ?><li class="slide"> <a href="usuarios.php" class="side-menu__item">Usuarios</a> </li><?php endif; ?>
                 <?php if ($puedeVerMenu('asistencia')): ?><li class="slide"> <a href="asistencia.php" class="side-menu__item">Asistencia</a> </li><?php endif; ?>
+                <?php if ($puedeVerMenu('asistencia')): ?><li class="slide"> <a href="reporte_marcaciones.php" class="side-menu__item">Reporte de marcaciones</a> </li><?php endif; ?>
             </ul>
         </li>
 

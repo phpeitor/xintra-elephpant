@@ -279,3 +279,31 @@
     gap: 0.75rem;
   }
 }
+
+.attendance-filters { align-items: center; }
+.attendance-clock {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .65rem 1rem;
+  border-radius: .75rem;
+  background: rgba(var(--primary-rgb), .08);
+}
+.attendance-clock i { font-size: 1.65rem; color: rgb(var(--primary-rgb)); }
+.attendance-clock span { display: block; font-size: .78rem; }
+.attendance-clock time {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+#attendance-self { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .attendance-clock { width: 100%; justify-content: center; }
+}
+
+#attendance-calendar .fc-toolbar-title::first-letter {
+  text-transform: uppercase;
+}

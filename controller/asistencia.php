@@ -5,25 +5,41 @@ require_once __DIR__ . '/../model/asistencia.php';
 
 try {
     $action = $_GET['action'] ?? $_POST['action'] ?? 'events';
+    $actor = (int)($_SESSION['session_id'] ?? 0);
+    $admin = Permisos::puedeElegirUsuarioAsistencia();
+    $params = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET;
+    $requested = $params['usuario'] ?? '';
+    $idUsuario = $requested === '' ? null : filter_var($requested, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    if ($actor <= 0 || (!$admin && ($action === 'users' || ($idUsuario !== null && $idUsuario !== $actor)))) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'message' => 'Solo puedes consultar y registrar tu propia asistencia.']);
+        exit;
+    }
+    if ($idUsuario === false) throw new RuntimeException('Usuario no válido.');
+    if (!$admin) $idUsuario = $actor;
+
     $asistencia = new Asistencia();
 
+    if ($action === 'report' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+        $mes = $_GET['mes'] ?? '';
+        if (!is_string($mes)) throw new RuntimeException('Mes no válido.');
+        echo json_encode(['ok' => true, 'data' => $asistencia->reporteMensual($mes, $idUsuario)]);
+        exit;
+    }
     if ($action === 'users' && $_SERVER['REQUEST_METHOD'] === 'GET') {
         echo json_encode(['ok' => true, 'data' => $asistencia->usuarios()]);
         exit;
     }
     if ($action === 'status' && $_SERVER['REQUEST_METHOD'] === 'GET') {
-        $idUsuario = filter_var($_GET['usuario'] ?? null, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
         if (!$idUsuario) throw new RuntimeException('Selecciona un usuario.');
         echo json_encode(['ok' => true, 'estado' => $asistencia->estado($idUsuario)]);
         exit;
     }
     if ($action === 'activity' && $_SERVER['REQUEST_METHOD'] === 'GET') {
-        $idUsuario = filter_var($_GET['usuario'] ?? null, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
         echo json_encode(['ok' => true, 'data' => $asistencia->recientes($idUsuario)]);
         exit;
     }
     if ($action === 'mark' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-        $idUsuario = filter_var($_POST['usuario'] ?? null, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
         if (!$idUsuario) throw new RuntimeException('Selecciona un usuario.');
         $data = $asistencia->registrar($idUsuario, strtoupper(trim($_POST['tipo'] ?? '')));
         echo json_encode(['ok' => true, 'message' => $data['tipo'] === 'ENTRADA' ? 'Entrada registrada correctamente.' : 'Salida registrada correctamente.', 'data' => $data]);
@@ -40,7 +56,6 @@ try {
     if ($finDate <= $inicioDate || $finDate->diff($inicioDate)->days > 62) {
         throw new RuntimeException('El rango de consulta no puede superar los dos meses.');
     }
-    $idUsuario = filter_var($_GET['usuario'] ?? null, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
     echo json_encode(['ok' => true, 'data' => $asistencia->eventos($inicioDate->format('Y-m-d H:i:s'), $finDate->format('Y-m-d H:i:s'), $idUsuario)]);
 } catch (Throwable $e) {
     http_response_code(400);

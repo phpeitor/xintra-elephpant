@@ -127,7 +127,14 @@
       ? window.XintraTooltip.attr(text)
       : `aria-label="${escapeAttribute(text)}"`;
 
+    const statusFilter = document.getElementById("sucursal-status-filter");
+    const statusFilters = () => statusFilter.value === ""
+      ? []
+      : [{ field: "estado", type: "=", value: Number(statusFilter.value) }];
+
     const table = new Tabulator(tableElement, {
+      initialFilter: statusFilters(),
+      placeholder: "No hay sucursales que coincidan con los filtros.",
       layout: "fitColumns",
       pagination: "local",
       paginationSize: 10,
@@ -256,6 +263,7 @@
       ],
     });
 
+    statusFilter.addEventListener("change", () => table.setFilter(statusFilters()));
     const initTooltips = () => window.XintraTooltip?.init(tableElement);
     table.on("tableBuilt", initTooltips);
     table.on("renderComplete", initTooltips);

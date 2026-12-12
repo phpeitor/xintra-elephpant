@@ -4,7 +4,7 @@
 ?>
 
 <html bg-img="bgimg5" class="light" data-header-styles="light" data-menu-styles="dark" data-nav-layout="vertical"
-    data-vertical-style="default" data-width="fullwidth" dir="ltr" lang="en" loader="disable">
+    data-vertical-style="default" data-width="fullwidth" dir="ltr" lang="es" loader="disable">
 
 <head>
     <meta charset="utf-8" />
@@ -12,7 +12,7 @@
     <meta content="IE=edge" http-equiv="X-UA-Compatible" />
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75'>🐘</text></svg>" />
-    <title>Xintra Elephant</title>
+    <title>Inicio | Xintra Elephant</title>
     <meta content="Tailwind Responsive Admin Web Dashboard HTML5 Template" name="Description" />
     <meta content="amvsoft.tech Technologies Private Limited" name="Author" />
     <meta
@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css" />
     <link href="./assets/css/xintra-ux.css" rel="stylesheet" />
+    <link href="./assets/css/home.css?v=6" rel="stylesheet" />
     <meta content="no" http-equiv="imagetoolbar" />
 </head>
 
@@ -40,315 +41,91 @@
         <?php include ROOT . '/layout/sidebar.php'; ?>
 
         <div class="main-content app-content">
-            <div class="container-fluid">
-
-                <div class="flex items-center justify-between page-header-breadcrumb flex-wrap gap-2">
+            <main class="container-fluid home-panel">
+                <header class="home-head">
                     <div>
-                        <ol class="breadcrumb mb-0">
-                            <li class="breadcrumb-item">
-                                <a href="javascript:void(0);"> Dashboards </a>
-                            </li>
-                            <li class="breadcrumb-item active" aria-current="page">Sales</li>
-                        </ol>
-                        <h1 class="page-title font-medium text-lg mb-0">Sales Dashboard</h1>
+                        <h1>Panel de ventas</h1>
+                        <p id="home-status" role="status">Cargando indicadores…</p>
                     </div>
-                    <div class="flex gap-2 flex-wrap">
-                        <div class="form-group">
-                            <div class="input-group">
-                                <div class="input-group-text bg-white dark:bg-bodybg border">
-                                    <i class="ri-calendar-line"></i>
-                                </div>
-                                <input type="text" class="form-control breadcrumb-input flatpickr-input" id="daterange"
-                                    placeholder="Search By Date Range" readonly="readonly">
+                    <button type="button" id="home-refresh" class="ti-btn ti-btn-primary">
+                        <i class="ri-refresh-line" aria-hidden="true"></i> Actualizar
+                    </button>
+                </header>
+                <section class="home-metrics" aria-label="Indicadores de la sucursal">
+                    <?php foreach ([
+                        ['producto', 'Productos', 'shopping-cart'],
+                        ['usuario', 'Usuarios', 'group'],
+                        ['ticket', 'Tickets', 'money-dollar-circle'],
+                        ['servicio', 'Servicios', 'bar-chart'],
+                    ] as [$key, $label, $icon]): ?>
+                        <div class="box main-content-card home-metric">
+                            <i class="ri-<?= $icon ?>-line" aria-hidden="true"></i>
+                            <div><?= $label ?><strong id="total_<?= $key ?>">—</strong></div>
+                        </div>
+                    <?php endforeach; ?>
+                </section>
+                <div class="home-charts">
+                    <section class="box">
+                        <div class="home-head">
+                            <div>
+                                <h2>Ventas mensuales</h2>
+                                <strong id="sales-sum">—</strong>
                             </div>
+                            <select id="sales-period" aria-label="Período de ventas" disabled>
+                                <option value="3">Últimos 3 meses</option>
+                                <option value="6">Últimos 6 meses</option>
+                                <option value="12" selected>Últimos 12 meses</option>
+                            </select>
                         </div>
-                        <div class="ti-btn-list">
-                            <button
-                                class="ti-btn bg-white dark:bg-bodybg border border-defaultborder dark:border-defaultborder/10 btn-wave !my-0 !m-0 !me-[0.35rem] waves-effect waves-light">
-                                <i class="ri-filter-3-line align-middle leading-none"></i> Filter </button>
-                            <button class="ti-btn ti-btn-primary btn-wave !border-0 me-0 !m-0 waves-effect waves-light">
-                                <i class="ri-share-forward-line"></i> Share </button>
-                        </div>
-                    </div>
+                        <div id="sales-overview" aria-busy="true">Cargando ventas…</div>
+                    </section>
+                    <section class="box">
+                        <h2>Ítems por usuario</h2>
+                        <p>Último mes con actividad de cada usuario</p>
+                        <div id="orders" aria-busy="true">Cargando distribución…</div>
+                        <div class="home-change">Variación de ítems <span id="item-change">—</span></div>
+                    </section>
                 </div>
-                <!-- ROW-1 -->
-                <div class="grid grid-cols-12 gap-x-6">
-                    <div class="xl:col-span-8 col-span-12">
-                        <div class="grid grid-cols-12 gap-x-6">
-                            <div class="xxl:col-span-3 xl:col-span-6 col-span-12">
-                                <div class="box overflow-hidden main-content-card">
-                                    <div class="box-body">
-                                        <div class="flex items-start justify-between mb-2">
-                                            <div>
-                                                <span class="text-textmuted dark:text-textmuted/50 block mb-1">Productos</span>
-                                                <h4 class="font-medium mb-0" id="total_producto">0</h4>
-                                            </div>
-                                            <div class="leading-none">
-                                                <span class="avatar avatar-md avatar-rounded bg-primary">
-                                                    <i class="ti ti-shopping-cart text-[1.25rem]"></i>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="xxl:col-span-3 xl:col-span-6 col-span-12">
-                                <div class="box overflow-hidden main-content-card">
-                                    <div class="box-body">
-                                        <div class="flex items-start justify-between mb-2">
-                                            <div>
-                                                <span class="block text-textmuted dark:text-textmuted/50 mb-1">Usuarios</span>
-                                                <h4 class="font-medium mb-0" id="total_usuario">0</h4>
-                                            </div>
-                                            <div class="leading-none">
-                                                <span class="avatar avatar-md avatar-rounded bg-primarytint1color">
-                                                    <i class="ti ti-users text-[1.25rem]"></i>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="xxl:col-span-3 xl:col-span-6 col-span-12">
-                                <div class="box overflow-hidden main-content-card">
-                                    <div class="box-body">
-                                        <div class="flex items-start justify-between mb-2">
-                                            <div>
-                                                <span class="text-textmuted dark:text-textmuted/50 block mb-1">Tickets</span>
-                                                <h4 class="font-medium mb-0" id="total_ticket">0</h4>
-                                            </div>
-                                            <div class="leading-none">
-                                                <span class="avatar avatar-md avatar-rounded bg-primarytint2color">
-                                                    <i class="ti ti-currency-dollar text-[1.25rem]"></i>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="xxl:col-span-3 xl:col-span-6 col-span-12">
-                                <div class="box overflow-hidden main-content-card">
-                                    <div class="box-body">
-                                        <div class="flex items-start justify-between mb-2">
-                                            <div>
-                                                <span class="text-textmuted dark:text-textmuted/50 block mb-1">Servicios</span>
-                                                <h4 class="font-medium mb-0" id="total_servicio">0</h4>
-                                            </div>
-                                            <div class="leading-none">
-                                                <span class="avatar avatar-md avatar-rounded bg-primarytint3color">
-                                                    <i class="ti ti-chart-bar text-[1.25rem]"></i>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="xxl:col-span-8 xl:col-span-6 col-span-12">
-                                <div class="box">
-                                    <div class="box-header justify-between">
-                                        <div class="box-title"> Sales </div>
-                                        <div class="ti-dropdown hs-dropdown">
-                                            <a href="javascript:void(0);"
-                                                class="ti-btn ti-btn-light ti-btn-sm text-textmuted dark:text-textmuted/50 ti-dropdown-toggle hs-dropdown-toggle"
-                                                data-bs-toggle="dropdown" aria-expanded="false"> Sort By <i
-                                                    class="ri-arrow-down-s-line align-middle fs-13 d-inline-block"></i>
-                                            </a>
-                                            <ul class="ti-dropdown-menu hs-dropdown-menu hidden" role="menu"
-                                                data-popper-placement="bottom-end">
-                                                <li>
-                                                    <a class="ti-dropdown-item" href="javascript:void(0);">This Week</a>
-                                                </li>
-                                                <li>
-                                                    <a class="ti-dropdown-item" href="javascript:void(0);">Last Week</a>
-                                                </li>
-                                                <li>
-                                                    <a class="ti-dropdown-item" href="javascript:void(0);">This
-                                                        Month</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="box-body">
-                                        <div id="sales-overview" class="chart-loading chart-loading--sales" aria-busy="true" aria-label="Cargando ventas">
-                                            <div class="chart-skeleton" role="status">
-                                                <span class="chart-spinner" aria-hidden="true"></span>
-                                                <span>Cargando datos de ventas...</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="xxl:col-span-4 xl:col-span-6 col-span-12">
-                                <div class="box overflow-hidden">
-                                    <div class="box-header pb-0 justify-between">
-                                        <div class="box-title">  Statistics </div>
-                                        <div class="ti-dropdown hs-dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);"
-                                                class="ti-btn ti-btn-light ti-btn-sm ti-btn-icon text-textmuted dark:text-textmuted/50 hs-dropdown-toggle ti-dropdown-toggle"
-                                                data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i class="fe fe-more-vertical"></i>
-                                            </a>
-                                            <ul class="ti-dropdown-menu hs-dropdown-menu hidden" role="menu">
-                                                <li class="ti-dropdown-item">
-                                                    <a href="javascript:void(0);">Today</a>
-                                                </li>
-                                                <li class="ti-dropdown-item">
-                                                    <a href="javascript:void(0);">This Week</a>
-                                                </li>
-                                                <li class="ti-dropdown-item">
-                                                    <a href="javascript:void(0);">Last Week</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="box-body py-4 px-3">
-                                        <div class="flex gap-4 mb-3">
-                                            <div class="avatar avatar-md bg-primary/10 !w-[3rem]">
-                                                <i class="ti ti-trending-up text-[1.25rem] text-primary"></i>
-                                            </div>
-                                            <div class="flex-auto flex items-start justify-between w-full flex-wrap">
-                                                <div>
-                                                    <span class="text-[11px] mb-1 block font-medium">Productividad
-                                                        Usuarios</span>
-                                                    <div class="flex items-center justify-between">
-                                                        <h4 class="mb-0 flex items-center" id="total_item">0
-                                                            <span
-                                                                class="text-success text-xs ms-2 inline-flex items-center"
-                                                                id="porcentaje_item">
-                                                                <i class="ti ti-trending-up align-middle me-1"></i>0%
-                                                            </span>
-                                                        </h4>
-                                                    </div>
-                                                </div>
-                                                <a href="javascript:void(0);"
-                                                    class="text-success text-xs decoration-solid">Earnings ?</a>
-                                            </div>
-                                        </div>
-                                        <div id="orders" class="my-2 chart-loading chart-loading--orders" aria-busy="true" aria-label="Cargando estadisticas">
-                                            <div class="chart-skeleton" role="status">
-                                                <span class="chart-spinner" aria-hidden="true"></span>
-                                                <span>Cargando estadisticas...</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="box-footer border-t border-dashed">
-                                        <div class="grid">
-                                            <button
-                                                class="ti-btn ti-btn-outline-primary ti-btn-wave btn-wave font-medium waves-effect waves-light table-icon">Complete
-                                                Statistics <i
-                                                    class="ti ti-arrow-narrow-right ms-2 text-[16px] inline-block"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                <section class="box home-leaders">
+                    <h2>🏆 Mayores ventas</h2>
+                    <p>Último mes activo de cada usuario</p>
+                    <ol id="home-ranking"><li>Cargando…</li></ol>
+                </section>
+                <aside class="box main-dashboard-banner home-pro">
+                    <h2>Actualizar a Pro</h2>
+                    <p>Conoce el plan Profesional y consulta precios para tu sucursal.</p>
+                    <?php
+                        $proUrl = trim($_ENV['PRO_PLAN_URL'] ?? '');
+                        if (!filter_var($proUrl, FILTER_VALIDATE_URL) || parse_url($proUrl, PHP_URL_SCHEME) !== 'https') {
+                            $proUrl = 'https://www.instagram.com/amvsoft.tech/';
+                        }
+                    ?>
+                    <a href="<?= htmlspecialchars($proUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">
+                        Consultar plan <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                    </a>
+                    <img src="./assets/images/media/media-86.png" alt="">
+                </aside>
+                <section class="box home-detail">
+                    <div class="home-head">
+                        <div>
+                            <h2>Ventas por usuario</h2>
+                            <p>Los emojis indican el puesto por variación porcentual entre los dos últimos meses con actividad.</p>
                         </div>
+                        <div class="home-change"><strong id="team-sum">—</strong> <span id="team-change">—</span></div>
                     </div>
-
-                    <div class="xl:col-span-4 col-span-12">
-                        <div class="grid grid-cols-12 gap-x-6">
-                            <div class="xl:col-span12 col-span-12">
-                                <div class="box main-dashboard-banner overflow-hidden">
-                                    <div class="box-body p-6">
-                                        <div class="grid grid-cols-12 justify-between">
-                                            <div
-                                                class="xxl:col-span-7 xl:col-span-5 lg:col-span-5 md:col-span-5 sm:col-span-5 col-span-12">
-                                                <h4 class="mb-4 font-medium text-white">Actualizar Profesional</h4>
-                                                <p class="mb-6 text-white">Maximiza la información sobre ventas.
-                                                    Optimiza el rendimiento.</p>
-                                                <a href="javascript:void(0);"
-                                                    class="font-medium text-white decoration-solid underline">Obtener
-                                                    más información <i class="ti ti-arrow-narrow-right"></i>
-                                                </a>
-                                            </div>
-                                            <div
-                                                class="xxl:col-span-4 xl:col-span-7 lg:col-span-7 md:col-span-7 sm:col-span-7 sm:block hidden text-end my-auto col-span-12">
-                                                <img src="./assets/images/media/media-86.png" alt="" class="img-fluid">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="xl:col-span12 col-span-12">
-                                <div class="box overflow-hidden">
-                                    <div class="box-header justify-between pb-1">
-                                        <div class="box-title"> Top Selling </div>
-                                        <div class="ti-dropdown hs-dropdown">
-                                            <a href="javascript:void(0);"
-                                                class="ti-btn ti-btn-light text-textmuted dark:text-textmuted/50 ti-dropdown-toggle hs-dropdown-toggle ti-btn-sm gap-0"
-                                                data-bs-toggle="dropdown" aria-expanded="false"> Sort By <i
-                                                    class="ri-arrow-down-s-line align-middle ms-1 inline-block"></i>
-                                            </a>
-                                            <ul class="ti-dropdown-menu hs-dropdown-menu hidden" role="menu"
-                                                data-popper-placement="bottom-end">
-                                                <li>
-                                                    <a class="ti-dropdown-item" href="javascript:void(0);">This Week</a>
-                                                </li>
-                                                <li>
-                                                    <a class="ti-dropdown-item" href="javascript:void(0);">Last Week</a>
-                                                </li>
-                                                <li>
-                                                    <a class="ti-dropdown-item" href="javascript:void(0);">This
-                                                        Month</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="box-body p-0">
-                                        <div class="p-4 pb-0">
-                                            <div class="progress-stacked progress-sm mb-3 flex gap-1">
-                                                <div class="progress-bar w-[25%]" role="progressbar" aria-valuenow="25"
-                                                    aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar bg-primarytint1color w-[15%] !rounded-none"
-                                                    role="progressbar" aria-valuenow="15" aria-valuemin="0"
-                                                    aria-valuemax="100"></div>
-                                                <div class="progress-bar bg-primarytint2color !rounded-none w-[15%]"
-                                                    role="progressbar" aria-valuenow="25" aria-valuemin="0"
-                                                    aria-valuemax="100"></div>
-                                                <div class="progress-bar bg-primarytint3color !rounded-none w-[20%]"
-                                                    role="progressbar" aria-valuenow="35" aria-valuemin="0"
-                                                    aria-valuemax="100"></div>
-                                                <div class="progress-bar !rounded-none !rounded-tr-md !rounded-br-md bg-secondary w-[25%]"
-                                                    role="progressbar" aria-valuenow="35" aria-valuemin="0"
-                                                    aria-valuemax="100"></div>
-                                            </div>
-                                            <div class="flex items-center justify-between mb-2">
-                                                <div>Overall Sales</div>
-                                                <div class="h6 mb-0">
-                                                    <span class="text-success me-2 text-[11px]"
-                                                        id="porcentaje_actual">0% <i class="ti ti-arrow-narrow-up"></i>
-                                                    </span><span id="total_actual">0</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="table-responsive top-categories">
-                                            <table class="table text-nowrap">
-                                                <thead>
-                                                    <tr>
-                                                        <th class="border-top-0">Usuario</th>
-                                                        <th class="border-top-0"></th>
-                                                        <th class="border-top-0">Ultimo</th>
-                                                        <th class="border-top-0">Anterior</th>
-                                                        <th class="border-top-0 !text-end">%</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="home-scroll" tabindex="0" role="region" aria-label="Detalle de ventas por usuario">
+                        <table>
+                            <thead><tr>
+                                <th>Usuario</th><th>Tickets</th><th>Ítems</th>
+                                <th>Último mes activo</th><th>Mes activo anterior</th><th>Variación</th>
+                            </tr></thead>
+                            <tbody id="home-users"><tr><td colspan="6">Cargando usuarios…</td></tr></tbody>
+                        </table>
                     </div>
-                </div>
-            </div>
+                </section>
+            </main>
         </div>
+
 
         <?php include ROOT . '/layout/footer.php'; ?>
     </div>
@@ -368,7 +145,7 @@
     <script src="./assets/libs/flatpickr/flatpickr.min.js"></script>
     <script src="./assets/libs/apexcharts/apexcharts.min.js"></script>
     <script src="./assets/js/xintra-tooltip.js?v=1.3"></script>
-    <script src="./assets/js/sales-dashboard.js?v=2.3"></script>
+    <script src="./assets/js/sales-dashboard.js?v=3.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
     <script src="./assets/js/custom.js?v=2"></script>
     <script src="./assets/js/custom-switcher.min.js"></script>
