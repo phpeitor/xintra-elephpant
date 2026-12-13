@@ -70,7 +70,8 @@
     byId('sales-sum').textContent = money(sum(rows.filter(Boolean), 'total'));
     const values = key => rows.map(row => Number(row?.[key] || 0));
     draw('sales-overview', rows.some(Boolean) && {
-      chart: { type: 'line', height: 322 },
+      // La barra define el área de cada mes para el tooltip compartido.
+      chart: { type: 'bar', height: 322 },
       colors: [primary, '#12be98', '#e354d4'],
       series: [
         { name: 'Total', type: 'column', data: values('total') },

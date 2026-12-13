@@ -145,7 +145,7 @@
     <script src="./assets/libs/flatpickr/flatpickr.min.js"></script>
     <script src="./assets/libs/apexcharts/apexcharts.min.js"></script>
     <script src="./assets/js/xintra-tooltip.js?v=1.3"></script>
-    <script src="./assets/js/sales-dashboard.js?v=3.3"></script>
+    <script src="./assets/js/sales-dashboard.js?v=3.4"></script>
     <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
     <script src="./assets/js/custom.js?v=2"></script>
     <script src="./assets/js/custom-switcher.min.js"></script>
