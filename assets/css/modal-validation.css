@@ -1,0 +1,24 @@
+.hs-overlay form :is(input, select, textarea)[aria-invalid="true"] {
+  border: 1px solid #e11d48 !important;
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, .08) !important;
+  scroll-margin-block: 1.5rem;
+}
+.hs-overlay form :is(input, select, textarea)[aria-invalid="true"]:focus {
+  outline: 2px solid rgba(225, 29, 72, .25);
+  outline-offset: 1px;
+}
+.hs-overlay form .modal-field-error {
+  display: block;
+  margin-top: .3rem;
+  color: #be123c;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+.dark .hs-overlay form .modal-field-error { color: #fda4af; }
+.dark .hs-overlay form [aria-invalid="true"] { border-color: #fb7185 !important; }
+
+.hs-overlay form label:has(+ :required)::after {
+  content: " *";
+  color: #e11d48;
+}
+.dark .hs-overlay form label:has(+ :required)::after { color: #fb7185; }

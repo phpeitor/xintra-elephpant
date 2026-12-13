@@ -26,7 +26,8 @@ require_once ROOT . '/controller/check_session.php';
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css"/>
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css"/>
       <meta http-equiv="imagetoolbar" content="no">
-   </head>
+     <link href="./assets/css/modal-validation.css?v=2" rel="stylesheet">
+</head>
    <body>
    <?php include ROOT . '/layout/init.php'; ?>
 
@@ -204,8 +205,8 @@ require_once ROOT . '/controller/check_session.php';
                                           <input id="facturacion-direccion" name="direccion" class="ti-form-input rounded-sm" type="text" maxlength="100">
                                        </div>
                                        <div class="space-y-2">
-                                          <label for="facturacion-email" class="ti-form-label">Correo del cliente (opcional)</label>
-                                          <input id="facturacion-email" name="email" class="ti-form-input rounded-sm" type="email" maxlength="250">
+                                          <label for="facturacion-email" class="ti-form-label">Correo del cliente</label>
+                                          <input id="facturacion-email" name="email" class="ti-form-input rounded-sm" type="email" maxlength="250" required>
                                        </div>
                                        <p id="facturacion-ticket-mensaje" class="text-sm text-danger hidden" role="alert"></p>
                                        <div class="flex justify-end gap-2 pt-2">
@@ -247,7 +248,8 @@ require_once ROOT . '/controller/check_session.php';
       <script src="./assets/js/xintra-tooltip.js?v=2"></script>
        <script src="./assets/js/datatables_ticket.js?v=5"></script>
       <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
-      <script src="./assets/js/facturacion_ticket.js?v=2"></script>
+      <script src="./assets/js/modal-validation.js?v=2"></script>
+      <script src="./assets/js/facturacion_ticket.js?v=8"></script>
       <script src="./assets/js/custom.js?v=3"></script>
       <script src="./assets/libs/apexcharts/apexcharts.min.js"></script>
       <script src="./assets/js/analytics-dashboard.js?v=1.0"></script>

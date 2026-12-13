@@ -18,13 +18,19 @@ try {
         exit;
     }
     if ($id === false) throw new InvalidArgumentException('Usuario no válido.');
+    $idUsuario = $admin ? $id : $actor;
     $asistencia = new Asistencia();
+    if ($idUsuario !== null && !$asistencia->perteneceASucursal($idUsuario)) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'message' => 'Usuario no disponible en esta sucursal.']);
+        exit;
+    }
     if ($action === 'users') {
         $data = $asistencia->usuarios();
     } else {
         $mes = $_GET['mes'] ?? '';
         if (!is_string($mes)) throw new InvalidArgumentException('Mes no válido.');
-        $data = $asistencia->reporteMensual($mes, $admin ? $id : $actor);
+        $data = $asistencia->reporteMensual($mes, $idUsuario);
     }
     echo json_encode(['ok' => true, 'data' => $data]);
 } catch (Throwable $e) {

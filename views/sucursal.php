@@ -18,6 +18,7 @@ require_once ROOT . '/controller/check_session.php';
   <link rel="stylesheet" href="./assets/libs/tabulator-tables/css/tabulator.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css">
+  <link href="./assets/css/modal-validation.css?v=2" rel="stylesheet">
 </head>
 <body>
   <?php include ROOT . '/layout/init.php'; ?>
@@ -75,34 +76,34 @@ require_once ROOT . '/controller/check_session.php';
             <input type="hidden" id="sucursal-id" name="id">
             <div class="grid sm:grid-cols-2 gap-4">
               <div class="space-y-2 sm:col-span-2">
-                <label for="sucursal-nombre" class="ti-form-label">Nombre <span aria-hidden="true">*</span></label>
+                <label for="sucursal-nombre" class="ti-form-label">Nombre</label>
                 <input id="sucursal-nombre" name="nombre" class="ti-form-input rounded-sm" type="text" maxlength="100" required autocomplete="organization">
               </div>
                <div class="space-y-2">
                  <label for="sucursal-departamento" class="ti-form-label">Departamento</label>
-                 <select id="sucursal-departamento" name="departamento" class="ti-form-select rounded-sm">
+                 <select id="sucursal-departamento" name="departamento" class="ti-form-select rounded-sm" required>
                    <option value="">Seleccione departamento</option>
                  </select>
                </div>
                <div class="space-y-2">
                  <label for="sucursal-provincia" class="ti-form-label">Provincia</label>
-                 <select id="sucursal-provincia" name="provincia" class="ti-form-select rounded-sm" disabled>
+                 <select id="sucursal-provincia" name="provincia" class="ti-form-select rounded-sm" disabled required>
                    <option value="">Seleccione provincia</option>
                  </select>
                </div>
                <div class="space-y-2">
                  <label for="sucursal-distrito" class="ti-form-label">Distrito</label>
-                 <select id="sucursal-distrito" name="distrito" class="ti-form-select rounded-sm" disabled>
+                 <select id="sucursal-distrito" name="distrito" class="ti-form-select rounded-sm" disabled required>
                    <option value="">Seleccione distrito</option>
                  </select>
               </div>
               <div class="space-y-2">
                 <label for="sucursal-telefono" class="ti-form-label">Teléfono</label>
-                <input id="sucursal-telefono" name="telefono" class="ti-form-input rounded-sm" type="tel" maxlength="20" autocomplete="tel">
+                <input id="sucursal-telefono" name="telefono" class="ti-form-input rounded-sm" type="tel" maxlength="20" autocomplete="tel" required>
               </div>
               <div class="space-y-2 sm:col-span-2">
                 <label for="sucursal-direccion" class="ti-form-label">Dirección</label>
-                <input id="sucursal-direccion" name="direccion" class="ti-form-input rounded-sm" type="text" maxlength="200" autocomplete="street-address">
+                <input id="sucursal-direccion" name="direccion" class="ti-form-input rounded-sm" type="text" maxlength="200" autocomplete="street-address" required>
               </div>
               <div class="space-y-2">
                  <label for="sucursal-estado-toggle" class="ti-form-label">Estado</label>
@@ -146,7 +147,7 @@ require_once ROOT . '/controller/check_session.php';
               </div>
             </div>
             <div class="space-y-2">
-              <label for="cuota-incremento" class="ti-form-label">Tickets adicionales <span aria-hidden="true">*</span></label>
+              <label for="cuota-incremento" class="ti-form-label">Tickets adicionales</label>
               <input id="cuota-incremento" name="incremento" class="ti-form-input rounded-sm" type="number" min="1" step="1" required inputmode="numeric" placeholder="Ej. 500">
               <p class="text-xs text-textmuted">La cantidad se sumará a la cuota vigente.</p>
             </div>
@@ -155,8 +156,8 @@ require_once ROOT . '/controller/check_session.php';
               <input id="cuota-nueva" class="ti-form-input rounded-sm bg-light" type="text" readonly value="0">
             </div>
             <div class="space-y-2">
-              <label for="cuota-motivo" class="ti-form-label">Motivo (opcional)</label>
-              <input id="cuota-motivo" name="motivo" class="ti-form-input rounded-sm" type="text" maxlength="250" placeholder="Ej. ampliación de tickets">
+              <label for="cuota-motivo" class="ti-form-label">Motivo</label>
+              <input id="cuota-motivo" name="motivo" class="ti-form-input rounded-sm" type="text" maxlength="250" placeholder="Ej. ampliación de tickets" required>
             </div>
             <div class="border-t border-defaultborder pt-4">
               <div class="flex items-center justify-between mb-2">
@@ -198,11 +199,11 @@ require_once ROOT . '/controller/check_session.php';
             </div>
             <div class="space-y-2">
               <label for="nubefact-entorno-activo" class="ti-form-label">Entorno que se usará al emitir</label>
-              <select id="nubefact-entorno-activo" name="entorno_activo" class="ti-form-select rounded-sm">
+              <select id="nubefact-entorno-activo" name="entorno_activo" class="ti-form-select rounded-sm" required>
                 <option value="demo">Pruebas (Demo)</option>
                 <option value="production">Producción (SUNAT)</option>
               </select>
-              <p class="text-xs text-textmuted">Demo y Producción tienen rutas, tokens, series y correlativos independientes.</p>
+              <p class="text-xs text-textmuted">Completa ambos entornos. Los tokens guardados se conservan si no los cambias.</p>
             </div>
 
             <details class="rounded-lg border border-defaultborder p-4" open>
@@ -210,28 +211,28 @@ require_once ROOT . '/controller/check_session.php';
               <div class="grid sm:grid-cols-2 gap-4 mt-4">
                 <div class="space-y-2 sm:col-span-2">
                   <label for="nubefact-demo-url" class="ti-form-label">Ruta Demo</label>
-                  <input id="nubefact-demo-url" name="demo_url" type="url" class="ti-form-input rounded-sm" placeholder="https://api.nubefact.com/api/v1/...">
+                  <input id="nubefact-demo-url" name="demo_url" type="url" class="ti-form-input rounded-sm" placeholder="https://api.nubefact.com/api/v1/..." required>
                 </div>
                 <div class="space-y-2 sm:col-span-2">
                   <label for="nubefact-demo-token" class="ti-form-label">Token Demo</label>
-                  <input id="nubefact-demo-token" name="demo_token" type="password" class="ti-form-input rounded-sm" autocomplete="new-password" placeholder="Token guardado: deja vacío para conservarlo">
+                  <input id="nubefact-demo-token" name="demo_token" type="password" class="ti-form-input rounded-sm" autocomplete="new-password" placeholder="Ingresa el token" required>
                   <span id="nubefact-demo-token-status" class="text-xs text-textmuted" aria-live="polite"></span>
                 </div>
                 <div class="space-y-2">
                   <label for="nubefact-demo-serie-boleta" class="ti-form-label">Serie boleta Demo</label>
-                  <input id="nubefact-demo-serie-boleta" name="demo_serie_boleta" class="ti-form-input rounded-sm" maxlength="4" placeholder="BBB1">
+                  <input id="nubefact-demo-serie-boleta" name="demo_serie_boleta" class="ti-form-input rounded-sm" maxlength="4" placeholder="BBB1" required>
                 </div>
                 <div class="space-y-2">
                   <label for="nubefact-demo-serie-factura" class="ti-form-label">Serie factura Demo</label>
-                  <input id="nubefact-demo-serie-factura" name="demo_serie_factura" class="ti-form-input rounded-sm" maxlength="4" placeholder="FFF1">
+                  <input id="nubefact-demo-serie-factura" name="demo_serie_factura" class="ti-form-input rounded-sm" maxlength="4" placeholder="FFF1" required>
                 </div>
                 <div class="space-y-2">
                   <label for="nubefact-demo-num-boleta" class="ti-form-label">Próximo N.º boleta</label>
-                  <input id="nubefact-demo-num-boleta" name="demo_numero_inicial_boleta" type="number" min="1" max="99999999" step="1" class="ti-form-input rounded-sm">
+                  <input id="nubefact-demo-num-boleta" name="demo_numero_inicial_boleta" type="number" min="1" max="99999999" step="1" class="ti-form-input rounded-sm" required>
                 </div>
                 <div class="space-y-2">
                   <label for="nubefact-demo-num-factura" class="ti-form-label">Próximo N.º factura</label>
-                  <input id="nubefact-demo-num-factura" name="demo_numero_inicial_factura" type="number" min="1" max="99999999" step="1" class="ti-form-input rounded-sm">
+                  <input id="nubefact-demo-num-factura" name="demo_numero_inicial_factura" type="number" min="1" max="99999999" step="1" class="ti-form-input rounded-sm" required>
                 </div>
               </div>
             </details>
@@ -241,28 +242,28 @@ require_once ROOT . '/controller/check_session.php';
               <div class="grid sm:grid-cols-2 gap-4 mt-4">
                 <div class="space-y-2 sm:col-span-2">
                   <label for="nubefact-production-url" class="ti-form-label">Ruta Producción</label>
-                  <input id="nubefact-production-url" name="production_url" type="url" class="ti-form-input rounded-sm" placeholder="https://api.nubefact.com/api/v1/...">
+                  <input id="nubefact-production-url" name="production_url" type="url" class="ti-form-input rounded-sm" placeholder="https://api.nubefact.com/api/v1/..." required>
                 </div>
                 <div class="space-y-2 sm:col-span-2">
                   <label for="nubefact-production-token" class="ti-form-label">Token Producción</label>
-                  <input id="nubefact-production-token" name="production_token" type="password" class="ti-form-input rounded-sm" autocomplete="new-password" placeholder="Token guardado: deja vacío para conservarlo">
+                  <input id="nubefact-production-token" name="production_token" type="password" class="ti-form-input rounded-sm" autocomplete="new-password" placeholder="Ingresa el token" required>
                   <span id="nubefact-production-token-status" class="text-xs text-textmuted" aria-live="polite"></span>
                 </div>
                 <div class="space-y-2">
                   <label for="nubefact-production-serie-boleta" class="ti-form-label">Serie boleta Producción</label>
-                  <input id="nubefact-production-serie-boleta" name="production_serie_boleta" class="ti-form-input rounded-sm" maxlength="4" placeholder="B001">
+                  <input id="nubefact-production-serie-boleta" name="production_serie_boleta" class="ti-form-input rounded-sm" maxlength="4" placeholder="B001" required>
                 </div>
                 <div class="space-y-2">
                   <label for="nubefact-production-serie-factura" class="ti-form-label">Serie factura Producción</label>
-                  <input id="nubefact-production-serie-factura" name="production_serie_factura" class="ti-form-input rounded-sm" maxlength="4" placeholder="F001">
+                  <input id="nubefact-production-serie-factura" name="production_serie_factura" class="ti-form-input rounded-sm" maxlength="4" placeholder="F001" required>
                 </div>
                 <div class="space-y-2">
                   <label for="nubefact-production-num-boleta" class="ti-form-label">Próximo N.º boleta</label>
-                  <input id="nubefact-production-num-boleta" name="production_numero_inicial_boleta" type="number" min="1" max="99999999" step="1" class="ti-form-input rounded-sm">
+                  <input id="nubefact-production-num-boleta" name="production_numero_inicial_boleta" type="number" min="1" max="99999999" step="1" class="ti-form-input rounded-sm" required>
                 </div>
                 <div class="space-y-2">
                   <label for="nubefact-production-num-factura" class="ti-form-label">Próximo N.º factura</label>
-                  <input id="nubefact-production-num-factura" name="production_numero_inicial_factura" type="number" min="1" max="99999999" step="1" class="ti-form-input rounded-sm">
+                  <input id="nubefact-production-num-factura" name="production_numero_inicial_factura" type="number" min="1" max="99999999" step="1" class="ti-form-input rounded-sm" required>
                 </div>
               </div>
             </details>
@@ -293,6 +294,7 @@ require_once ROOT . '/controller/check_session.php';
   <script src="./assets/libs/tabulator-tables/js/tabulator.min.js"></script>
   <script src="./assets/js/xintra-tooltip.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
-  <script src="./assets/js/sucursal.js?v=6"></script>
+  <script src="./assets/js/modal-validation.js?v=2"></script>
+  <script src="./assets/js/sucursal.js?v=9"></script>
 </body>
 </html>

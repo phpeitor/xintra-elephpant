@@ -18,6 +18,7 @@ require_once ROOT . '/controller/check_session.php';
   <link rel="stylesheet" href="./assets/libs/tabulator-tables/css/tabulator.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css">
+  <link href="./assets/css/modal-validation.css?v=2" rel="stylesheet">
 </head>
 <body>
   <?php include ROOT . '/layout/init.php'; ?>
@@ -65,7 +66,7 @@ require_once ROOT . '/controller/check_session.php';
             <div class="grid sm:grid-cols-2 gap-4">
               <div class="space-y-2">
                 <label for="proveedor-tipo-documento" class="ti-form-label">Tipo de documento</label>
-                <select id="proveedor-tipo-documento" name="tipo_documento" class="ti-form-select rounded-sm">
+                <select id="proveedor-tipo-documento" name="tipo_documento" class="ti-form-select rounded-sm" required>
                   <option value="RUC">RUC</option>
                   <option value="DNI">DNI</option>
                 </select>
@@ -81,15 +82,15 @@ require_once ROOT . '/controller/check_session.php';
               </div>
               <div class="space-y-2">
                 <label for="proveedor-email" class="ti-form-label">Correo electrónico</label>
-                <input id="proveedor-email" name="email" type="email" maxlength="150" class="ti-form-input rounded-sm" autocomplete="email" placeholder="proveedor@empresa.pe">
+                <input id="proveedor-email" name="email" type="email" maxlength="150" class="ti-form-input rounded-sm" autocomplete="email" placeholder="proveedor@empresa.pe" required>
               </div>
               <div class="space-y-2">
                 <label for="proveedor-telefono" class="ti-form-label">Teléfono</label>
-                <input id="proveedor-telefono" name="telefono" type="tel" maxlength="20" class="ti-form-input rounded-sm" autocomplete="tel" placeholder="Teléfono de contacto">
+                <input id="proveedor-telefono" name="telefono" type="tel" maxlength="20" class="ti-form-input rounded-sm" autocomplete="tel" placeholder="Teléfono de contacto" required>
               </div>
               <div class="space-y-2 sm:col-span-2">
                 <label for="proveedor-direccion" class="ti-form-label">Dirección</label>
-                <input id="proveedor-direccion" name="direccion" type="text" maxlength="200" class="ti-form-input rounded-sm" autocomplete="street-address" placeholder="Dirección fiscal o comercial">
+                <input id="proveedor-direccion" name="direccion" type="text" maxlength="200" class="ti-form-input rounded-sm" autocomplete="street-address" placeholder="Dirección fiscal o comercial" required>
               </div>
               <div class="space-y-2">
                 <label for="proveedor-estado-toggle" class="ti-form-label">Estado</label>
@@ -123,6 +124,7 @@ require_once ROOT . '/controller/check_session.php';
   <script src="./assets/js/tabulator-fill-width.js?v=2"></script>
   <script src="./assets/js/xintra-tooltip.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
-  <script src="./assets/js/proveedores.js?v=6"></script>
+  <script src="./assets/js/modal-validation.js?v=2"></script>
+  <script src="./assets/js/proveedores.js?v=8"></script>
 </body>
 </html>

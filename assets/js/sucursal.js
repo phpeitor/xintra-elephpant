@@ -361,7 +361,6 @@
       event.preventDefault();
       cuotaError.textContent = "";
       cuotaError.classList.add("hidden");
-      if (!cuotaForm.reportValidity()) return;
 
       const id = cuotaForm.dataset.idSucursal;
       const incremento = Number.parseInt(cuotaIncrementInput.value, 10);
@@ -406,7 +405,10 @@
       document.getElementById(`nubefact-${environment}-serie-factura`).value = config.serie_factura || "";
       document.getElementById(`nubefact-${environment}-num-boleta`).value = config.numero_inicial_boleta || 1;
       document.getElementById(`nubefact-${environment}-num-factura`).value = config.numero_inicial_factura || 1;
-      document.getElementById(`nubefact-${environment}-token`).value = "";
+      const token = document.getElementById(`nubefact-${environment}-token`);
+      token.value = "";
+      token.required = !config.token_configurado;
+      token.placeholder = config.token_configurado ? "Deja vacío para conservarlo" : "Ingresa el token";
       document.getElementById(`nubefact-${environment}-token-status`).textContent = config.token_configurado
         ? `Token ${capitalized} guardado; déjalo vacío para conservarlo.`
         : `Token ${capitalized} aún no configurado.`;
@@ -418,8 +420,10 @@
     });
     rucEmisorInput.addEventListener("blur", async () => {
       const ruc = rucEmisorInput.value.replace(/\D/g, "");
-      if (!ruc) return;
+      if (ruc.length !== 11) return;
       rucEmisorInput.value = ruc;
+      const currentId = document.getElementById("nubefact-id-sucursal").value;
+      const isCurrent = () => rucEmisorInput.value === ruc && document.getElementById("nubefact-id-sucursal").value === currentId;
       setRucEmisorStatus("loading", "Consultando RUC y comparando razón social…");
       try {
         const query = new URLSearchParams({
@@ -429,6 +433,7 @@
         const response = await fetch(`controller/validar_ruc_emisor_sucursal.php?${query}`);
         const result = await response.json();
         if (!response.ok || !result.ok) throw new Error(result.message || "No se pudo validar el RUC.");
+        if (!isCurrent()) return;
         const detail = result.data;
         if (!detail.coincide) {
           const message = `La razón social «${detail.nombre_ruc}» coincide ${Number(detail.similitud).toFixed(2)}%; se requiere al menos 90%.`;
@@ -439,14 +444,19 @@
         rucEmisorInput.setCustomValidity("");
         setRucEmisorStatus("valid", `Verificado: ${detail.nombre_ruc} · similitud ${Number(detail.similitud).toFixed(2)}%.`);
       } catch (error) {
+        if (!isCurrent()) return;
         rucEmisorInput.setCustomValidity(error.message || "No se pudo validar el RUC.");
         setRucEmisorStatus("invalid", error.message || "No se pudo validar el RUC.");
+      } finally {
+        if (isCurrent()) rucEmisorInput.dispatchEvent(new Event("validationchange", { bubbles: true }));
       }
     });
 
     window.sucursalNubefact = {
       async abrir(row) {
         nubefactForm.reset();
+        rellenarEntornoNubefact("demo", {});
+        rellenarEntornoNubefact("production", {});
         nubefactError.textContent = "";
         nubefactError.classList.add("hidden");
         document.getElementById("nubefact-id-sucursal").value = row.id;
@@ -523,7 +533,6 @@
       event.preventDefault();
       formError.textContent = "";
       formError.classList.add("hidden");
-      if (!form.reportValidity()) return;
 
       const id = document.getElementById("sucursal-id").value.trim();
       const endpoint = id ? "controller/upd_sucursal.php" : "controller/add_sucursal.php";

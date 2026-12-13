@@ -10,6 +10,13 @@ class Asistencia
         $this->conn = (new Conexion())->conectar();
     }
 
+    public function perteneceASucursal(int $idUsuario): bool
+    {
+        $stmt = $this->conn->prepare('SELECT 1 FROM personal WHERE IDPERSONAL = :id AND IDSUCURSAL = @id_sucursal LIMIT 1');
+        $stmt->execute([':id' => $idUsuario]);
+        return (bool)$stmt->fetchColumn();
+    }
+
     public function usuarios(): array
     {
         $stmt = $this->conn->query("SELECT IDPERSONAL AS id, CONCAT(NOMBRES, ' ', APELLIDOS) AS nombre FROM personal WHERE IDSUCURSAL = @id_sucursal AND APELLIDOS <> 'ERROR' AND IDPERSONAL > 1 AND IDESTADO = 1 ORDER BY NOMBRES, APELLIDOS");
@@ -29,7 +36,7 @@ class Asistencia
         if (!in_array($tipo, ['ENTRADA', 'SALIDA'], true)) throw new RuntimeException('Tipo de marcación no válido.');
         $this->conn->beginTransaction();
         try {
-            $usuario = $this->conn->prepare("SELECT CONCAT(NOMBRES, ' ', APELLIDOS) FROM personal WHERE IDPERSONAL = :id AND IDSUCURSAL = @id_sucursal AND IDESTADO = 1 LIMIT 1");
+            $usuario = $this->conn->prepare("SELECT CONCAT(NOMBRES, ' ', APELLIDOS) FROM personal WHERE IDPERSONAL = :id AND IDSUCURSAL = @id_sucursal AND IDESTADO = 1 LIMIT 1 FOR UPDATE");
             $usuario->bindValue(':id', $idUsuario, PDO::PARAM_INT);
             $usuario->execute();
             $nombre = $usuario->fetchColumn();
@@ -69,7 +76,10 @@ class Asistencia
         $events = $this->formatRows($rows);
         if ($idUsuario === null) return $events;
 
-        $scheduleStmt = $this->conn->prepare('SELECT dia_semana, hora_inicio, hora_fin, activo FROM horario_personal WHERE id_personal = :id');
+        $scheduleStmt = $this->conn->prepare('SELECT h.dia_semana, h.hora_inicio, h.hora_fin, h.activo
+            FROM horario_personal h
+            INNER JOIN personal p ON p.IDPERSONAL = h.id_personal
+            WHERE h.id_personal = :id AND p.IDSUCURSAL = @id_sucursal');
         $scheduleStmt->bindValue(':id', $idUsuario, PDO::PARAM_INT);
         $scheduleStmt->execute();
         $schedule = [];

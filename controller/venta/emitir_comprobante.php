@@ -23,6 +23,13 @@ try {
         if ($tipo === false || !in_array((int)$tipo, [1, 2], true)) {
             throw new InvalidArgumentException('Selecciona factura o boleta.');
         }
+        if (!filter_var(trim((string)($_POST['email'] ?? '')), FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException('Ingresa un correo válido para el cliente.');
+        }
+        if (trim((string)($_POST['denominacion'] ?? '')) === '' ||
+            ($tipo === 1 && trim((string)($_POST['direccion'] ?? '')) === '')) {
+            throw new InvalidArgumentException('Completa los datos del cliente.');
+        }
         $result = $comprobante->emitir($hash, (int)$tipo, [
             'denominacion' => trim((string)($_POST['denominacion'] ?? '')),
             'direccion' => trim((string)($_POST['direccion'] ?? '')),

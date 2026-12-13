@@ -172,6 +172,7 @@
                         const assignmentButton = e.target.closest(".btn-sucursal-cargo");
                         const assignmentModal = document.getElementById("abrir-modal-asignacion-usuario");
                         const assignmentError = document.getElementById("asignacion-usuario-error");
+                        document.getElementById("form-asignacion-usuario").reset();
                         document.getElementById("asignacion-usuario-id").value = String(id);
                         document.getElementById("asignacion-usuario-nombre").textContent = cell.getRow().getData().nombre_completo || "";
                         assignmentError.textContent = "";
@@ -225,7 +226,6 @@
         const assignmentError = document.getElementById("asignacion-usuario-error");
         assignmentError.textContent = "";
         assignmentError.classList.add("hidden");
-        if (!assignmentForm.reportValidity()) return;
 
         const payload = Object.fromEntries(new FormData(assignmentForm).entries());
         alertify.confirm(

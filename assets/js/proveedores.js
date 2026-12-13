@@ -87,6 +87,7 @@
           : [data.NOMBRES, data.PATERNO, data.MATERNO].filter(Boolean).join(" ").trim();
         if (!nombre) throw new Error(`La consulta no devolvió el nombre asociado al ${tipo}.`);
         nameInput.value = nombre.slice(0, 150);
+        nameInput.dispatchEvent(new Event("input", { bubbles: true }));
         autoFilledDocument = documento;
         setDocumentStatus(`${tipo} encontrado: nombre completado automáticamente.`, "success");
       } catch (error) {
@@ -240,7 +241,6 @@
       event.preventDefault();
       errorBox.textContent = "";
       errorBox.classList.add("hidden");
-      if (!form.reportValidity()) return;
       saveButton.disabled = true;
       saveButton.classList.add("opacity-50", "cursor-not-allowed");
       const id = document.getElementById("proveedor-id").value;

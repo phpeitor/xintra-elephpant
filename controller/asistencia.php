@@ -19,6 +19,11 @@ try {
     if (!$admin) $idUsuario = $actor;
 
     $asistencia = new Asistencia();
+    if ($idUsuario !== null && !$asistencia->perteneceASucursal($idUsuario)) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'message' => 'Usuario no disponible en esta sucursal.']);
+        exit;
+    }
 
     if ($action === 'users' && $_SERVER['REQUEST_METHOD'] === 'GET') {
         echo json_encode(['ok' => true, 'data' => $asistencia->usuarios()]);

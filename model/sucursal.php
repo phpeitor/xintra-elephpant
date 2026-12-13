@@ -102,6 +102,9 @@ class Sucursal
             throw new InvalidArgumentException('Indica la sucursal y un incremento de cuota mayor que cero.');
         }
         $motivo = trim($motivo);
+        if ($motivo === '') {
+            throw new InvalidArgumentException('Ingresa el motivo del aumento de cuota.');
+        }
         if (mb_strlen($motivo) > 250) {
             throw new InvalidArgumentException('El motivo no puede superar 250 caracteres.');
         }
@@ -215,7 +218,7 @@ class Sucursal
 
     public function guardarConfiguracionNubefact(int $idSucursal, int $idUsuario, array $data): void
     {
-        $activeEnvironment = strtolower(trim((string)($data['entorno_activo'] ?? 'demo')));
+        $activeEnvironment = strtolower(trim((string)($data['entorno_activo'] ?? '')));
         if (!in_array($activeEnvironment, ['demo', 'production'], true)) {
             throw new InvalidArgumentException('Selecciona el entorno DEMO o PRODUCCIÓN.');
         }
@@ -253,39 +256,26 @@ class Sucursal
             $token = $tokenInput !== '' ? $tokenInput : (string)($current[$prefix . 'token'] ?? '');
             $seriesBoleta = strtoupper(trim((string)($data[$prefix . 'serie_boleta'] ?? '')));
             $seriesFactura = strtoupper(trim((string)($data[$prefix . 'serie_factura'] ?? '')));
-            $numberBoleta = filter_var($data[$prefix . 'numero_inicial_boleta'] ?? 1, FILTER_VALIDATE_INT);
-            $numberFactura = filter_var($data[$prefix . 'numero_inicial_factura'] ?? 1, FILTER_VALIDATE_INT);
+            $numberBoleta = filter_var($data[$prefix . 'numero_inicial_boleta'] ?? null, FILTER_VALIDATE_INT);
+            $numberFactura = filter_var($data[$prefix . 'numero_inicial_factura'] ?? null, FILTER_VALIDATE_INT);
 
-            $isConfigured = $url !== '' || $token !== '' || $seriesBoleta !== '' || $seriesFactura !== '';
-            if ($environment === $activeEnvironment && !$isConfigured) {
-                throw new InvalidArgumentException('Completa la configuración del entorno activo.');
+            $host = strtolower((string)parse_url($url, PHP_URL_HOST));
+            $allowedHosts = $environment === 'demo'
+                ? ['demo.nubefact.com', 'api.nubefact.com']
+                : ['api.nubefact.com'];
+            if (!filter_var($url, FILTER_VALIDATE_URL) || parse_url($url, PHP_URL_SCHEME) !== 'https'
+                || !in_array($host, $allowedHosts, true)) {
+                throw new InvalidArgumentException('La URL de ' . strtoupper($environment) . ' debe ser HTTPS y corresponder a NubeFact.');
             }
-            if ($isConfigured) {
-                $host = strtolower((string)parse_url($url, PHP_URL_HOST));
-                $allowedHosts = $environment === 'demo'
-                    ? ['demo.nubefact.com', 'api.nubefact.com']
-                    : ['api.nubefact.com'];
-                if (!filter_var($url, FILTER_VALIDATE_URL) || parse_url($url, PHP_URL_SCHEME) !== 'https'
-                    || !in_array($host, $allowedHosts, true)) {
-                    throw new InvalidArgumentException('La URL de ' . strtoupper($environment) . ' debe ser HTTPS y corresponder a NubeFact.');
-                }
-                if ($token === '') {
-                    throw new InvalidArgumentException('Ingresa el token de ' . strtoupper($environment) . ' o deja el token guardado sin cambios.');
-                }
-                if (!preg_match('/^B[A-Z0-9]{3}$/', $seriesBoleta) || !preg_match('/^F[A-Z0-9]{3}$/', $seriesFactura)) {
-                    throw new InvalidArgumentException('Las series deben tener 4 caracteres: boleta inicia con B y factura con F.');
-                }
-                if ($numberBoleta === false || $numberBoleta < 1 || $numberBoleta > 99999999
-                    || $numberFactura === false || $numberFactura < 1 || $numberFactura > 99999999) {
-                    throw new InvalidArgumentException('Los correlativos iniciales deben ser enteros entre 1 y 99,999,999.');
-                }
-            } else {
-                $url = '';
-                $token = '';
-                $seriesBoleta = '';
-                $seriesFactura = '';
-                $numberBoleta = $numberBoleta === false ? 1 : max(1, (int)$numberBoleta);
-                $numberFactura = $numberFactura === false ? 1 : max(1, (int)$numberFactura);
+            if ($token === '') {
+                throw new InvalidArgumentException('Ingresa el token de ' . strtoupper($environment) . ' o deja el token guardado sin cambios.');
+            }
+            if (!preg_match('/^B[A-Z0-9]{3}$/', $seriesBoleta) || !preg_match('/^F[A-Z0-9]{3}$/', $seriesFactura)) {
+                throw new InvalidArgumentException('Las series deben tener 4 caracteres: boleta inicia con B y factura con F.');
+            }
+            if ($numberBoleta === false || $numberBoleta < 1 || $numberBoleta > 99999999
+                || $numberFactura === false || $numberFactura < 1 || $numberFactura > 99999999) {
+                throw new InvalidArgumentException('Los correlativos iniciales deben ser enteros entre 1 y 99,999,999.');
             }
 
             $values[$prefix . 'url'] = $url !== '' ? $url : null;
@@ -345,6 +335,9 @@ class Sucursal
 
         if ($result['nombre'] === '') {
             throw new InvalidArgumentException('El nombre de la sucursal es obligatorio.');
+        }
+        if (in_array('', $result, true)) {
+            throw new InvalidArgumentException('Completa la ubicación, el teléfono y la dirección de la sucursal.');
         }
         if (mb_strlen($result['nombre']) > 100 || mb_strlen($result['distrito']) > 200
             || mb_strlen($result['provincia']) > 200

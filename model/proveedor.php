@@ -88,7 +88,7 @@ class Proveedor
 
     private function normalizar(array $input): array
     {
-        $tipo = strtoupper(trim((string)($input['tipo_documento'] ?? 'RUC')));
+        $tipo = strtoupper(trim((string)($input['tipo_documento'] ?? '')));
         $documento = preg_replace('/\D+/', '', (string)($input['documento'] ?? ''));
         $razonSocial = trim((string)($input['razon_social'] ?? ''));
         $email = trim((string)($input['email'] ?? ''));
@@ -106,7 +106,10 @@ class Proveedor
         if (mb_strlen($razonSocial) < 2 || mb_strlen($razonSocial) > 150) {
             throw new InvalidArgumentException('Ingresa un nombre o razón social de 2 a 150 caracteres.');
         }
-        if ($email !== '' && (mb_strlen($email) > 150 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+        if ($telefono === '' || $direccion === '') {
+            throw new InvalidArgumentException('Completa el teléfono y la dirección del proveedor.');
+        }
+        if (mb_strlen($email) > 150 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             throw new InvalidArgumentException('Ingresa un correo válido de hasta 150 caracteres.');
         }
         if (mb_strlen($telefono) > 20 || mb_strlen($direccion) > 200) {

@@ -28,7 +28,7 @@ class Horario
     {
         $this->conn->beginTransaction();
         try {
-            $find = $this->conn->prepare('SELECT IDPERSONAL FROM personal WHERE MD5(IDPERSONAL) = :hash AND IDSUCURSAL = @id_sucursal LIMIT 1');
+            $find = $this->conn->prepare('SELECT IDPERSONAL FROM personal WHERE MD5(IDPERSONAL) = :hash AND IDSUCURSAL = @id_sucursal LIMIT 1 FOR UPDATE');
             $find->bindValue(':hash', $hash);
             $find->execute();
             $idPersonal = $find->fetchColumn();

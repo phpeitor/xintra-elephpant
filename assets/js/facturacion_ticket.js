@@ -95,7 +95,6 @@
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
 
       const data = Object.fromEntries(new FormData(form).entries());
       const tipoNombre = tipoInput.value === "1" ? "FACTURA" : "BOLETA";
