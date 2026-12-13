@@ -15,7 +15,7 @@ class Usuario {
     public function baja(int $id): bool {
         $sql = "UPDATE personal 
                 SET IDESTADO = 0, fecha_baja = :fecha_baja 
-                WHERE IDPERSONAL = :id AND IDSUCURSAL = @id_sucursal";
+                WHERE IDPERSONAL = :id AND IDSUCURSAL = @id_sucursal AND es_superadmin = 0";
         $stmt = $this->conn->prepare($sql);
         $stmt->bindValue(':fecha_baja', $this->nowLima);
         $stmt->bindValue(':id', $id, PDO::PARAM_INT);
@@ -32,7 +32,7 @@ class Usuario {
                     TLF = :TLF,
                     SEXO = :SEXO,
                     IDESTADO = :IDESTADO
-                WHERE MD5(IDPERSONAL) = :hash AND IDSUCURSAL = @id_sucursal";
+                WHERE MD5(IDPERSONAL) = :hash AND IDSUCURSAL = @id_sucursal AND es_superadmin = 0";
         $stmt = $this->conn->prepare($sql);
 
         $stmt->bindValue(':APELLIDOS', $data['apellidos']);
@@ -106,7 +106,7 @@ class Usuario {
                 FROM personal p
                 LEFT JOIN cargo c ON c.id = p.CARGO
                 LEFT JOIN sucursal s ON s.IDSUCURSAL = p.IDSUCURSAL
-                WHERE p.IDSUCURSAL = @id_sucursal AND p.APELLIDOS <>'ERROR' AND p.IDPERSONAL > 1
+                WHERE p.IDSUCURSAL = @id_sucursal AND p.APELLIDOS <>'ERROR' AND p.IDPERSONAL > 1 AND p.es_superadmin = 0
                 ";
          if ($estado === 'ACTIVOS') {
              $sql .= ' AND p.IDESTADO = 1';
@@ -139,7 +139,7 @@ class Usuario {
         $this->conn->beginTransaction();
         try {
             $personal = $this->conn->prepare(
-                'SELECT IDSUCURSAL FROM personal WHERE IDPERSONAL = :id AND IDSUCURSAL = @id_sucursal LIMIT 1 FOR UPDATE'
+                'SELECT IDSUCURSAL FROM personal WHERE IDPERSONAL = :id AND IDSUCURSAL = @id_sucursal AND es_superadmin = 0 LIMIT 1 FOR UPDATE'
             );
             $personal->bindValue(':id', $idPersonal, PDO::PARAM_INT);
             $personal->execute();

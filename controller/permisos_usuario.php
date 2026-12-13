@@ -12,7 +12,6 @@ try {
         http_response_code(403);
         throw new RuntimeException('No tienes permiso para administrar usuarios.');
     }
-    $puedeAdministrarSucursal = $permisos->esAdminOCargoUno($actorId);
 
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT) ?: filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
     if (!$id || $id === $actorId) {
@@ -20,7 +19,7 @@ try {
         throw new InvalidArgumentException('Selecciona otro usuario válido.');
     }
     $conexion = (new Conexion())->conectar();
-    $stmt = $conexion->prepare('SELECT 1 FROM personal WHERE IDPERSONAL = :id AND IDSUCURSAL = @id_sucursal LIMIT 1');
+    $stmt = $conexion->prepare('SELECT 1 FROM personal WHERE IDPERSONAL = :id AND IDSUCURSAL = @id_sucursal AND es_superadmin = 0 LIMIT 1');
     $stmt->execute([':id' => $id]);
     if (!$stmt->fetchColumn()) {
         http_response_code(404);
@@ -30,21 +29,19 @@ try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $seleccionados = $_POST['permisos'] ?? [];
         if (!is_array($seleccionados)) throw new InvalidArgumentException('La lista de permisos no es válida.');
-        if (!$puedeAdministrarSucursal && $permisos->tiene((int)$id, 'sucursales')) {
-            $seleccionados[] = 'sucursales';
+        if (in_array('sucursales', $seleccionados, true)) {
+            http_response_code(403);
+            throw new InvalidArgumentException('Sucursales es exclusivo del superadministrador.');
         }
         $permisos->asignar((int)$id, $seleccionados);
         echo json_encode(['ok' => true, 'message' => 'Permisos actualizados.']);
         exit;
     }
 
-    $catalogo = Permisos::CATALOGO;
-    if (!$puedeAdministrarSucursal) unset($catalogo['sucursales']);
-
     echo json_encode([
         'ok' => true,
         'data' => [
-            'catalogo' => $catalogo,
+            'catalogo' => Permisos::CATALOGO,
             'permisos' => $permisos->permitidos((int)$id),
         ],
     ]);

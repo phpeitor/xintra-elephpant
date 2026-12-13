@@ -14,7 +14,6 @@ class Permisos
         'tickets' => 'Tickets',
         'reporte' => 'Reporte',
         'compras' => 'Proveedores',
-        'sucursales' => 'Sucursales',
     ];
 
     private PDO $conn;
@@ -26,20 +25,36 @@ class Permisos
         $this->conn = (new Conexion())->conectar();
     }
 
+    public function esSuperadmin(int $idUsuario): bool
+    {
+        $stmt = $this->conn->prepare(
+            'SELECT 1 FROM personal WHERE IDPERSONAL = :id AND es_superadmin = 1 AND IDESTADO = 1'
+        );
+        $stmt->execute([':id' => $idUsuario]);
+        return (bool)$stmt->fetchColumn();
+    }
+
     public function permitidos(int $idUsuario): array
     {
-        if ($this->permisosCache !== null && $this->permisosCacheUsuario === $idUsuario) return $this->permisosCache;
-        $stmt = $this->conn->prepare('SELECT 1 FROM usuario_permisos_configurados WHERE id_usuario = :id LIMIT 1');
-        $stmt->execute([':id' => $idUsuario]);
-        if (!$stmt->fetchColumn()) {
-            $this->permisosCacheUsuario = $idUsuario;
-            return $this->permisosCache = array_keys(self::CATALOGO);
+        if ($this->permisosCache !== null && $this->permisosCacheUsuario === $idUsuario) {
+            return $this->permisosCache;
         }
 
-        $stmt = $this->conn->prepare('SELECT permiso FROM usuario_permisos WHERE id_usuario = :id');
-        $stmt->execute([':id' => $idUsuario]);
+        // Sucursales nunca se concede por defecto ni por permisos guardados.
+        $permitidos = array_keys(self::CATALOGO);
+        if ($this->esSuperadmin($idUsuario)) {
+            $permitidos[] = 'sucursales';
+        } else {
+            $stmt = $this->conn->prepare('SELECT 1 FROM usuario_permisos_configurados WHERE id_usuario = :id LIMIT 1');
+            $stmt->execute([':id' => $idUsuario]);
+            if ($stmt->fetchColumn()) {
+                $stmt = $this->conn->prepare('SELECT permiso FROM usuario_permisos WHERE id_usuario = :id');
+                $stmt->execute([':id' => $idUsuario]);
+                $permitidos = array_values(array_intersect($permitidos, $stmt->fetchAll(PDO::FETCH_COLUMN)));
+            }
+        }
         $this->permisosCacheUsuario = $idUsuario;
-        return $this->permisosCache = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        return $this->permisosCache = $permitidos;
     }
 
     public function tiene(int $idUsuario, string $permiso): bool
@@ -55,7 +70,7 @@ class Permisos
 
     public function esAdminOCargoUno(int $idUsuario): bool
     {
-        if ($idUsuario === 1) return true;
+        if ($this->esSuperadmin($idUsuario)) return true;
 
         $stmt = $this->conn->prepare('SELECT USUARIO, CARGO FROM personal WHERE IDPERSONAL = :id LIMIT 1');
         $stmt->execute([':id' => $idUsuario]);
@@ -66,6 +81,9 @@ class Permisos
 
     public function asignar(int $idUsuario, array $permisos): void
     {
+        if ($this->esSuperadmin($idUsuario) || in_array('sucursales', $permisos, true)) {
+            throw new InvalidArgumentException('No se puede asignar ni modificar el acceso de superadministrador.');
+        }
         $permisos = array_values(array_intersect(array_keys(self::CATALOGO), $permisos));
         $this->conn->beginTransaction();
         try {
@@ -110,6 +128,7 @@ class Permisos
             'get_item_categoria.php' => 'tickets',
             'api.php' => 'clientes', 'api_ruc.php' => 'clientes',
             'table_sucursal.php' => 'sucursales', 'add_sucursal.php' => 'sucursales', 'upd_sucursal.php' => 'sucursales', 'estado_sucursal.php' => 'sucursales', 'aumentar_cuota_sucursal.php' => 'sucursales', 'historial_cuota_sucursal.php' => 'sucursales', 'configurar_nubefact_sucursal.php' => 'sucursales',
+            'validar_ruc_emisor_sucursal.php' => 'sucursales',
             'table_proveedor.php' => 'compras', 'get_proveedor.php' => 'compras', 'add_proveedor.php' => 'compras', 'upd_proveedor.php' => 'compras', 'estado_proveedor.php' => 'compras', 'lookup_proveedor_ruc.php' => 'compras',
             'table_compra.php' => 'compras', 'catalogos_compra.php' => 'compras', 'get_compra.php' => 'compras', 'add_compra.php' => 'compras', 'recibir_compra.php' => 'compras',
             'apx_contadores.php' => 'inicio', 'apx_diario.php' => 'reporte', 'apx_mensual.php' => 'reporte', 'apx_cliente.php' => 'reporte', 'apx_item.php' => 'reporte', 'apx_usuario.php' => 'reporte', 'apx_valida.php' => 'tickets', 'excel.php' => 'reporte',

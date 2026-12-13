@@ -15,6 +15,7 @@ async function cargarUsuarios() {
     const formatMonth = window.XintraTooltip.formatMonth;
 
     const tooltipCell = (content, month, color, className = "") => {
+      if (!month) return `<td>${content}</td>`;
       const cellClass = className ? ` class="${className}"` : "";
       return `<td${cellClass} ${window.XintraTooltip.attr(formatMonth(month), color)}>${content}</td>`;
     };
@@ -34,34 +35,7 @@ async function cargarUsuarios() {
     const maxTotal = Math.max(...currentTotals);
     const minTotal = Math.min(...currentTotals);
 
-    const getVariation = (u) => {
-      const totalActual = parseFloat(u.total_actual || 0);
-      const totalAnterior = parseFloat(u.total_anteriores || 0);
-
-      if (totalAnterior === 0 && totalActual > 0) return 100;
-      if (totalAnterior > 0) return ((totalActual - totalAnterior) / totalAnterior) * 100;
-      return 0;
-    };
-
-    const emojiByUser = new Map(
-      [...data]
-        .sort((a, b) => getVariation(b) - getVariation(a))
-        .map((u, rank, list) => {
-          let emoji = "😐";
-
-          if (rank === 0) {
-            emoji = "👑";
-          } else if (rank === list.length - 1) {
-            emoji = "😢";
-          } else {
-            const emojis = ["😊", "😐", "😡"];
-            emoji = emojis[Math.min(rank - 1, emojis.length - 1)];
-          }
-
-          return [u.usuario, { emoji, rank: rank + 1 }];
-        })
-    );
-
+    const positions = window.rankSalesGrowth(data);
     // === Llenar tabla ===
     const tbody = document.querySelector(".ti-custom-table tbody");
     tbody.innerHTML = "";
@@ -79,23 +53,22 @@ async function cargarUsuarios() {
       if (totalActual === maxTotal) totalClass = "font-semibold text-success";
       else if (totalActual === minTotal) totalClass = "text-danger font-semibold";
 
-      const variation = getVariation(u);
-      const userEmoji = emojiByUser.get(u.usuario) || { emoji: "😐", rank: i + 1 };
-
-      const tendenciaUp = variation >= 0;
-      const badgeClass = tendenciaUp ? "bg-success" : "bg-danger";
-      const iconClass = tendenciaUp ? "ti ti-arrow-narrow-up" : "ti ti-arrow-narrow-down";
-
+      const position = positions.get(u);
+      const trend = position?.rate >= 0 ? "up" : "down";
+      const badge = position
+        ? `<span class="badge ${trend === "up" ? "bg-success" : "bg-danger"}">${position.rate.toFixed(1)}% <i class="ti ti-arrow-narrow-${trend}"></i></span>`
+        : window.salesGrowthIcon(null, true).outerHTML;
+      const emoji = window.salesGrowthIcon(position).outerHTML;
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td>
           <div class="font-medium">${u.usuario}</div>
           <div class="text-[11px] text-textmuted dark:text-textmuted/50">
-            ${formatMonth(u.mes_actual)} vs ${formatMonth(u.mes_anterior)}
+            ${formatMonth(u.mes_actual)}${u.mes_anterior ? " vs " + formatMonth(u.mes_anterior) : ""}
           </div>
         </td>
         <td class="text-center text-lg leading-none">
-          <span class="performance-emoji" data-rank="${userEmoji.rank}">${userEmoji.emoji}</span>
+          ${emoji}
         </td>
         ${tooltipCell(formatCurrency(totalActual), u.mes_actual, userColor, totalClass)}
         ${tooltipCell(formatCurrency(totalAnterior), u.mes_anterior, userColor)}
@@ -103,7 +76,7 @@ async function cargarUsuarios() {
         ${tooltipCell(ticketsAnteriores, u.mes_anterior, userColor)}
         ${tooltipCell(itemsActuales, u.mes_actual, userColor)}
         ${tooltipCell(itemsAnteriores, u.mes_anterior, userColor)}
-        <td><span class="badge ${badgeClass}">${variation.toFixed(1)}% <i class="${iconClass}"></i></span></td>
+        <td>${badge}</td>
       `;
       tbody.appendChild(tr);
     });

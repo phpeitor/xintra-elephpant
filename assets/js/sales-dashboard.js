@@ -20,13 +20,7 @@
   let sales = [];
   let currentMonth;
 
-  // Misma convención de variación que analytics-reporte.js.
-  function variation(current, previous) {
-    if (previous > 0) return (current - previous) / previous * 100;
-    return current > 0 ? 100 : 0;
-  }
-
-  function change(element, current, previous, rate = previous > 0 ? variation(current, previous) : null) {
+  function change(element, current, previous, rate = previous > 0 ? (current - previous) / previous * 100 : null) {
     element.dataset.trend = rate > 0 ? 'up' : rate < 0 ? 'down' : 'flat';
     element.textContent = rate === null ? 'Sin base' :
       (rate > 0 ? '+' : '') + rate.toFixed(1) + '%';
@@ -97,7 +91,7 @@
 
   function amount(row, value, date) {
     const cell = row.insertCell();
-    cell.textContent = date ? money(value) : '—';
+    cell.textContent = money(date ? value || 0 : 0);
     if (date) {
       const label = document.createElement('small');
       label.textContent = month(date);
@@ -126,42 +120,27 @@
     showRanking(rows);
     users.replaceChildren();
     if (!rows.length) message('No hay usuarios con actividad.');
-    const ranked = rows.map(user => ({
-      user,
-      rate: variation(Number(user.total_actual || 0), Number(user.total_anteriores || 0))
-    })).sort((a, b) => b.rate - a.rate);
-    const positions = new Map(ranked.map(({ user, rate }, index) => {
-      const emoji = index === 0 ? '👑' : index === ranked.length - 1 ? '😢'
-        : ['😊', '😐', '😡'][Math.min(index - 1, 2)];
-      return [user, { rate, emoji, rank: index + 1 }];
-    }));
+    const positions = window.rankSalesGrowth(rows);
     for (const user of rows) {
-      const { rate, emoji, rank } = positions.get(user);
+      const position = positions.get(user);
       const row = users.insertRow();
       const name = row.insertCell();
-      const mood = document.createElement('span');
-      mood.className = 'performance-emoji';
-      mood.dataset.rank = rank;
-      mood.title = 'Puesto ' + rank + ' por variación porcentual';
-      mood.setAttribute('role', 'img');
-      mood.setAttribute('aria-label', mood.title);
-      mood.textContent = emoji;
-      name.append(mood, ' ', String(user.usuario));
+      name.append(window.salesGrowthIcon(position), ' ', String(user.usuario));
       row.insertCell().textContent = number(user.tickets_actuales);
       row.insertCell().textContent = number(user.items_actuales);
       amount(row, user.total_actual, user.mes_actual);
       amount(row, user.total_anteriores, user.mes_anterior);
       const badge = document.createElement('span');
-      change(badge, user.total_actual, user.total_anteriores, rate);
+      if (position) change(badge, user.total_actual, user.total_anteriores, position.rate);
+      else badge.append(window.salesGrowthIcon(null, true));
       row.insertCell().append(badge);
     }
 
     const total = sum(rows, 'total_actual');
     const items = sum(rows, 'items_actuales');
-    const comparable = rows.every(user => user.mes_anterior);
     byId('team-sum').textContent = money(total);
-    change(byId('team-change'), total, comparable && sum(rows, 'total_anteriores'));
-    change(byId('item-change'), items, comparable && sum(rows, 'items_anteriores'));
+    change(byId('team-change'), total, sum(rows, 'total_anteriores'));
+    change(byId('item-change'), items, sum(rows, 'items_anteriores'));
 
     const active = rows.filter(user => user.items_actuales > 0);
     const labels = active.slice(0, 5).map(user => String(user.usuario));
