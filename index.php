@@ -10,7 +10,7 @@ $turnstileSiteKey = $_ENV['TURNSTILE_SITE_KEY'] ?? '';
 $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
 ?>
 <!doctype html>
-<html lang="es">
+<html lang="es" class="login-page">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,12 +20,11 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/login-xintra.css?v=3">
-  <link rel="stylesheet" href="./assets/css/login-yeti-ux.css?v=4">
-  <link rel="stylesheet" href="./assets/css/app-base.css?v=4">
+  <link rel="stylesheet" href="./assets/css/login-xintra.css?v=6">
+  <link rel="stylesheet" href="./assets/css/login-yeti-ux.css?v=10">
+  <link rel="stylesheet" href="./assets/css/app-base.css?v=5">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css">
-  <?php if ($turnstileSiteKey !== ''): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
 </head>
 <body>
 <video class="page-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
@@ -57,7 +56,24 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
           <div class="verify-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="visual-topline"><span class="signal-dot"></span> RESUMEN DE VENTAS <span class="visual-lock">HOY · EN VIVO</span></div>
           <div class="flow-graphic">
-            <div class="sales-card"><div class="sales-card-head"><span>VENTAS</span><b>+12.8%</b></div><strong>S/ 4,280</strong><small>vs. ayer</small><div class="sales-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="sales-card">
+              <div class="sales-card-head"><span>VENTAS</span><b>+12.8%</b></div>
+              <strong>S/ 4,280</strong><small>vs. ayer</small>
+              <svg class="sales-trend" viewBox="0 0 112 30" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <path id="sales-curve" d="M2 25 C10 25 10 19 17 19 S23 24 30 22 S38 10 45 13 S54 22 62 15 S70 6 77 9 S86 15 93 8 S102 5 110 3"/>
+                  <linearGradient id="sales-shade" x2="0" y2="1">
+                    <stop stop-color="#32a582" stop-opacity=".32"/>
+                    <stop offset="1" stop-color="#32a582" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <use href="#sales-curve" fill="none" stroke="#cadae2" stroke-width="2"/>
+                <g class="sales-trace">
+                  <path d="M2 25 C10 25 10 19 17 19 S23 24 30 22 S38 10 45 13 S54 22 62 15 S70 6 77 9 S86 15 93 8 S102 5 110 3 V30 H2Z" fill="url(#sales-shade)"/>
+                  <use href="#sales-curve" fill="none" stroke="#16836d" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
             <div class="flow-path"><i></i><i></i><i></i></div>
             <div class="sales-order"><span class="order-icon"><svg viewBox="0 0 24 24"><path d="M4 5h2l2 10h9l2-7H7M10 19h.01M17 19h.01"/><path d="M9 9h8M10 12h6"/></svg></span><b>Venta registrada</b><small>Pedido #0248 · S/ 320</small><span class="order-check">✓</span></div>
           </div>
@@ -78,11 +94,11 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
           <span class="progress-step" data-progress="1"><i></i>Seguridad</span><span class="progress-line"></span>
           <span class="progress-step" data-progress="2"><i></i>Acceso</span>
         </div>
-        <button class="verify-button" id="verify-button" type="button" aria-describedby="verify-hint">
+        <button class="verify-button" id="verify-button" type="button" aria-describedby="verify-hint" <?= $turnstileSiteKey !== '' ? 'disabled data-waiting' : '' ?>>
           <span class="verify-fill" id="verify-fill"></span>
-          <span class="verify-label"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg><span id="verify-label">Mantén presionado para verificar</span></span>
+          <span class="verify-label"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg><span id="verify-label"><?= $turnstileSiteKey !== '' ? 'Esperando a Cloudflare' : 'Mantén presionado para verificar' ?></span></span>
         </button>
-        <p class="verify-hint" id="verify-hint">Mantén presionado hasta completar la verificación</p>
+        <p class="verify-hint" id="verify-hint" role="status"><?= $turnstileSiteKey !== '' ? 'El botón se habilitará al completar el control de seguridad.' : 'Mantén presionado hasta completar la verificación' ?></p>
         <p class="sr-only" id="verify-live" aria-live="polite"></p>
       </section>
 
@@ -106,7 +122,7 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
       <div class="stage-ring ring-back"></div><div class="stage-ring ring-front"></div>
       <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">✦</span>
       <span class="data-orbit orbit-a"><i></i></span><span class="data-orbit orbit-b"><i></i></span><span class="data-orbit orbit-c"><i></i></span>
-      <div class="yeti-badge">
+      <button type="button" class="yeti-badge" id="play-yeti" aria-label="Jugar con el Yeti" title="Jugar con el Yeti">
       <svg class="yeti-svg mySVG svgContainer" id="yeti-mascot" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" role="img" aria-label="Yeti Xintra">
         <defs><circle id="armMaskPath" cx="100" cy="100" r="100"/></defs><clipPath id="armMask"><use xlink:href="#armMaskPath" overflow="visible"/></clipPath>
         <circle cx="100" cy="100" r="100" fill="#a9ddf3"/>
@@ -129,6 +145,47 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
           <path class="mouthOutline" fill="none" stroke="#3A5E77" stroke-width="2.5" stroke-linejoin="round" d="M100.2,101c-0.4,0-1.4,0-1.8,0c-2.7-0.3-5.3-1.1-8-2.5c-0.7-0.3-0.9-1.2-0.6-1.8c0.2-0.5,0.7-0.7,1.2-0.7c0.2,0,0.5,0.1,0.6,0.2c3,1.5,5.8,2.3,8.6,2.3s5.7-0.7,8.6-2.3c0.2-0.1,0.4-0.2,0.6-0.2c0.5,0,1,0.3,1.2,0.7c0.4,0.7,0.1,1.5-0.6,1.9c-2.6,1.4-5.3,2.2-7.9,2.5C101.7,101,100.5,101,100.2,101z"/>
         </g>
         <path class="nose" d="M97.7 79.9h4.7c1.9 0 3 2.2 1.9 3.7l-2.3 3.3c-.9 1.3-2.9 1.3-3.8 0l-2.3-3.3c-1.3-1.6-.2-3.7 1.8-3.7z" fill="#3a5e77"/>
+        <g class="result-face face-failure" fill="none" stroke="#39596d" stroke-width="2.8" stroke-linecap="round">
+          <path d="M79 75q5 1 10-4m22 0q5 5 10 4"/>
+          <circle cx="86" cy="81" r="2.6" fill="#39596d"/><circle cx="114" cy="81" r="2.6" fill="#39596d"/>
+          <path d="M90 101q9-12 20-2"/>
+        </g>
+        <g class="result-face face-success" stroke="#39596d" stroke-linecap="round" stroke-width="2.8">
+          <path d="M79 81q6-10 12 0m18 0q6-10 12 0" fill="none"/>
+          <path d="M87 95q13 4 26 0c-2 17-24 17-26 0Z" fill="#58768a"/>
+          <path d="M91 97q9 2 18 0" fill="none" stroke="#fff"/>
+          <g fill="#e9a59f" stroke="none"><ellipse cx="77" cy="88" rx="5" ry="2.4"/><ellipse cx="123" cy="88" rx="5" ry="2.4"/></g>
+        </g>
+        <g class="play-face" fill="none" stroke="#39596d" stroke-width="2.8" stroke-linecap="round">
+          <path d="M109 80q6-7 12 0M88 96q12 16 25-2"/>
+          <path d="M119 86l3-2m1 5 3-2" stroke="#e49a99"/>
+        </g>
+        <g class="bubble-face">
+          <defs>
+            <radialGradient id="soap-film" cx=".34" cy=".25" r=".8">
+              <stop stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#a8edfc" stop-opacity=".4"/>
+              <stop offset=".82" stop-color="#82cedf" stop-opacity=".7"/><stop offset="1" stop-color="#dcb7ef"/>
+            </radialGradient>
+            <g id="soap-bubble">
+              <circle r="8" fill="url(#soap-film)" stroke="#639eb3" stroke-width=".8"/>
+              <path d="M-5-2q1-3 4-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+          </defs>
+          <g class="puffed-cheeks" fill="#c0e4ee" stroke="#98c7d6" stroke-width="1">
+            <ellipse cx="79" cy="95" rx="9" ry="7"/><ellipse cx="121" cy="95" rx="9" ry="7"/>
+          </g>
+          <ellipse cx="102" cy="99" rx="4" ry="5" fill="#39596d"/>
+          <g transform="translate(107 98)">
+            <use class="blown-bubble" href="#soap-bubble"/>
+            <use class="blown-bubble" href="#soap-bubble"/>
+            <use class="blown-bubble" href="#soap-bubble"/>
+          </g>
+        </g>
+        <g class="laugh-face" stroke="#39596d" stroke-width="2.6" stroke-linecap="round">
+          <path d="m80 75 9 5-9 3m40-8-9 5 9 3" fill="none"/>
+          <path d="M87 94q13 5 26 0c0 19-25 20-26 0Z" fill="#537287"/>
+          <path d="M95 105q5-5 11-1" fill="none" stroke="#ef9ba8"/>
+        </g>
         <g class="arms" clip-path="url(#armMask)">
           <g class="armL" visibility="hidden">
             <polygon fill="#DDF1FA" stroke="#3A5E77" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="121.3,98.4 111,59.7 149.8,49.3 169.8,85.4"/>
@@ -156,7 +213,14 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
           </g>
         </g>
       </svg>
-      </div>
+      </button>
+      <svg class="result-seal" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="currentColor" stroke="white" stroke-width="2"/>
+        <g fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="seal-check" pathLength="1" d="m11 20 6 6 12-13"/>
+          <path class="seal-cross" d="m14 14 12 12m0-12L14 26"/>
+        </g>
+      </svg>
       <span class="sr-only" id="mascot-status-text" role="status" aria-live="polite">Yeti Xintra preparado para ayudarte.</span>
     </div>
     <div class="yeti-copy"><span class="copy-kicker">TU NEGOCIO, EN MOVIMIENTO</span><h2>Hola, soy <span>Xintra.</span></h2><p>Ventas, clientes e inventario conectados para que cada día tu negocio llegue más lejos.</p></div>
@@ -166,7 +230,8 @@ $backgroundVideo = 'video' . random_int(1, 3) . '.mp4';
 <button type="button" id="login" hidden tabindex="-1" aria-hidden="true"></button>
 <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.3/TweenMax.min.js"></script>
-<script src="./assets/js/loginscript.js?v=4"></script>
-<script src="./assets/js/login-xintra.js?v=4" defer></script>
+<script src="./assets/js/loginscript.js?v=5"></script>
+<script src="./assets/js/login-xintra.js?v=11" defer></script>
+<?php if ($turnstileSiteKey !== ''): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script><?php endif; ?>
 </body>
 </html>

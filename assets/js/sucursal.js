@@ -25,6 +25,91 @@
     const reloadLabel = document.getElementById("textoRecargarSucursales");
     const cuotaForm = document.getElementById("form-cuota-sucursal");
     const cuotaModalTrigger = document.getElementById("abrir-modal-cuota");
+    const quotaTab = document.getElementById("cuota-tab");
+    const storageTab = document.getElementById("storage-tab");
+    const storagePanel = document.getElementById("storage-panel");
+    const storageStatus = document.getElementById("storage-status");
+    const storageSummary = document.getElementById("storage-summary");
+    const storageTables = document.getElementById("storage-tables");
+    let storageRequest;
+
+    function formatBytes(bytes) {
+      const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+      const unit = bytes ? Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024))) : 0;
+      return (bytes / 1024 ** unit).toLocaleString("es-PE", { maximumFractionDigits: 2 }) + " " + units[unit];
+    }
+
+    function storageBar(name, data, indexes, scale, summary = false) {
+      const row = document.createElement("div");
+      const heading = document.createElement("div");
+      heading.className = "storage-heading";
+      const icon = document.createElement("i");
+      icon.className = summary ? "ri-database-2-line" : "ri-table-line";
+      icon.setAttribute("aria-hidden", "true");
+      const label = document.createElement("strong");
+      label.textContent = name;
+      const amount = document.createElement("b");
+      amount.textContent = formatBytes(data + indexes);
+      heading.append(icon, label, amount);
+      const track = document.createElement("div");
+      track.className = "storage-bar";
+      track.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("div");
+      fill.className = "storage-fill";
+      fill.style.width = (scale ? (data + indexes) / scale * 100 : 0) + "%";
+      for (const bytes of [data, indexes]) {
+        const segment = document.createElement("span");
+        segment.style.flexGrow = String(bytes);
+        fill.append(segment);
+      }
+      track.append(fill);
+      const detail = document.createElement("small");
+      detail.className = "storage-legend";
+      for (const [text, bytes] of [["Datos", data], ["Índices", indexes]]) {
+        const key = document.createElement("span");
+        key.textContent = text + " " + formatBytes(bytes);
+        detail.append(key);
+      }
+      if (!summary) {
+        const share = document.createElement("b");
+        share.textContent = (scale ? (data + indexes) / scale : 0).toLocaleString("es-PE", { style: "percent", maximumFractionDigits: 1 }) + " del total";
+        detail.append(share);
+      }
+      row.append(heading, track, detail);
+      return row;
+    }
+
+    async function showStorage(active) {
+      storageRequest?.abort();
+      cuotaForm.hidden = active;
+      storagePanel.hidden = !active;
+      quotaTab.setAttribute("aria-pressed", String(!active));
+      storageTab.setAttribute("aria-pressed", String(active));
+      if (!active) return;
+      storageRequest = new AbortController();
+      storageStatus.textContent = "Consultando tamaños…";
+      storageSummary.replaceChildren();
+      storageTables.replaceChildren();
+      try {
+        const response = await fetch("controller/almacenamiento_sucursal.php", { signal: storageRequest.signal });
+        if (!response.ok) throw new Error();
+        const { tablas } = await response.json();
+        let data = 0, indexes = 0;
+        for (const table of tablas) {
+          data += Number(table.datos);
+          indexes += Number(table.indices);
+        }
+        storageSummary.append(storageBar("Base de datos", data, indexes, data + indexes, true));
+        for (const table of tablas) {
+          storageTables.append(storageBar(table.nombre, Number(table.datos), Number(table.indices), data + indexes));
+        }
+        storageStatus.textContent = tablas.length ? "Distribución por tabla (" + tablas.length + ")" : "No hay tablas para mostrar.";
+      } catch (error) {
+        if (error.name !== "AbortError") storageStatus.textContent = "No se pudo consultar el almacenamiento. Pulsa Almacenamiento para reintentar.";
+      }
+    }
+    quotaTab.addEventListener("click", () => showStorage(false));
+    storageTab.addEventListener("click", () => showStorage(true));
     const cuotaIncrementInput = document.getElementById("cuota-incremento");
     const cuotaNuevaInput = document.getElementById("cuota-nueva");
     const cuotaError = document.getElementById("cuota-form-error");
@@ -342,6 +427,7 @@
     window.sucursalCuota = {
       abrir(row) {
         cuotaForm.reset();
+        showStorage(false);
         cuotaError.textContent = "";
         cuotaError.classList.add("hidden");
         cuotaForm.dataset.idSucursal = String(row.id);

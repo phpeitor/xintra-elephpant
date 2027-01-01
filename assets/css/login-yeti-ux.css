@@ -4,7 +4,7 @@
 .password-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .password-toggle input{position:absolute!important;inset:0!important;z-index:2;width:100%!important;height:100%!important;margin:0!important;padding:0!important;opacity:0;cursor:pointer}
 .input-shell input.is-invalid,.input-shell input.is-invalid:focus{border:2px solid #dc3545!important;box-shadow:0 0 0 3px #dc354526!important}
-.yeti-badge{position:relative;z-index:2;width:min(200px,60vw);aspect-ratio:1;overflow:hidden;border:1px solid #b9d9e6;border-radius:50%;background:#a9ddf3;box-shadow:0 20px 50px #061a2d40;animation:yeti-float 4s ease-in-out infinite}
+.yeti-badge{position:relative;z-index:2;width:min(77%,320px);aspect-ratio:1;overflow:hidden;border:1px solid #b9d9e6;border-radius:50%;background:#a9ddf3;box-shadow:0 20px 50px #061a2d40;animation:yeti-float 4s ease-in-out infinite}
 .yeti-badge .yeti-svg{display:block;width:100%;height:100%;overflow:hidden;animation:none;filter:none;transform:none}
 .yeti-svg .armL,.yeti-svg .armR{transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .1s}
 #mascot-stage.is-verifying #yeti-mascot .armL,#mascot-stage.is-verifying #yeti-mascot .armR{visibility:hidden!important;transform:none!important}
@@ -18,3 +18,161 @@
 @media(prefers-reduced-motion:reduce){.verify-step.is-pressing .flow-path i{animation:none;opacity:1}}
 @media(max-width:520px){.brand-logo{width:clamp(125px,39vw,160px);height:30px}}
 @media(prefers-reduced-motion:reduce){.yeti-badge{animation:none}.yeti-svg .armL,.yeti-svg .armR{transition:none}}
+
+#mascot-stage .yeti-badge { justify-self: center; }
+#yeti-mascot :is(.armL,.armR) {
+  visibility: hidden;
+  transform: translate(-93px, 142px) rotate(var(--rest-angle));
+  transition: transform 440ms cubic-bezier(.32,.04,.24,1), visibility 0s 450ms;
+}
+#yeti-mascot .armL { --rest-angle: 38deg; transform-origin: top left; }
+#yeti-mascot .armR { --rest-angle: -38deg; transform-origin: top right; }
+.eyes-covered #yeti-mascot :is(.armL,.armR) {
+  visibility: visible;
+  transform: translate(-93px, 10px) rotate(0deg);
+  transition: transform 360ms cubic-bezier(.18,.8,.28,1), visibility 0s;
+}
+.eyes-covered #yeti-mascot .armR { transition-delay: 45ms, 0s; }
+.eyes-covered .yeti-badge { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  #mascot-stage #yeti-mascot :is(.armL,.armR) { transition: none; }
+}
+.mascot-stage .spark {
+  z-index: 3;
+  pointer-events: none;
+  line-height: 1;
+  color: #dbfff1;
+  text-shadow: 0 1px 5px #214e61;
+}
+.mascot-stage .spark-a { top: 15%; left: 12%; }
+.mascot-stage .spark-b { top: 29%; right: 5%; }
+.mascot-stage .spark-c { bottom: 17%; right: 13%; }
+
+#mascot-stage[data-login-result="failure"] .yeti-badge {
+  border-color: #e59b87;
+  animation: yeti-shake 480ms ease-in-out;
+}
+#mascot-stage[data-login-result="success"] .yeti-badge {
+  border-color: #85e0b3;
+  animation: yeti-hop 590ms ease-out;
+}
+[data-login-result="failure"] .status-light { background: #ffac95; }
+[data-login-result="success"] .status-light { background: #85e0b3; }
+@keyframes yeti-shake {
+  0%, 100% { transform: none; }
+  22% { transform: translateX(-5px) rotate(-3deg); }
+  48% { transform: translateX(4px) rotate(2deg); }
+  74% { transform: translateX(-2px) rotate(-1deg); }
+}
+@keyframes yeti-hop {
+  0%, 100% { transform: none; }
+  18% { transform: translateY(3px) scale(1.02,.98); }
+  54% { transform: translateY(-12px) rotate(3deg); }
+  82% { transform: translateY(1px) scale(1.01,.99); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mascot-stage[data-login-result] .yeti-badge { animation: none; }
+}
+
+.result-face, .result-seal, .seal-cross, .seal-check { display: none; }
+[data-login-result] #yeti-mascot :is(.eyeL,.eyeR,.mouth) { opacity: 0; }
+[data-login-result="failure"] { --result-color: #ff6c72; --seal-color: #ad3245; }
+[data-login-result="success"] { --result-color: #70f5ad; --seal-color: #087c50; }
+[data-login-result="failure"] :is(.face-failure,.seal-cross),
+[data-login-result="success"] :is(.face-success,.seal-check) { display: inline; }
+[data-login-result] .result-seal {
+  position: absolute;
+  z-index: 5;
+  right: 15%;
+  bottom: 16%;
+  display: block;
+  width: clamp(32px, 13%, 54px);
+  color: var(--seal-color);
+  filter: drop-shadow(0 3px 5px #17334455);
+  animation: seal-arrive 300ms ease-out both;
+}
+[data-login-result] .spark {
+  color: var(--result-color);
+  text-shadow: 0 0 10px currentColor;
+  animation: result-spark 480ms ease-out both;
+}
+[data-login-result] .spark-b { animation-delay: 40ms; }
+[data-login-result] .spark-c { animation-delay: 80ms; }
+[data-login-result] .stage-ring.ring-back {
+  border-color: var(--result-color);
+  animation: result-wave 560ms ease-out both;
+}
+[data-login-result="success"] .seal-check {
+  stroke-dasharray: 1;
+  animation: draw-confirmation 280ms 100ms ease-out both;
+}
+@keyframes draw-confirmation { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes seal-arrive { from { opacity: 0; transform: translateY(6px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes result-spark {
+  0% { opacity: .35; transform: scale(.55); }
+  55% { opacity: 1; transform: scale(1.48) rotate(18deg); }
+  100% { opacity: .9; transform: scale(1); }
+}
+@keyframes result-wave { from { opacity: .95; transform: scale(.92); } to { opacity: .22; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-login-result] :is(.result-seal,.spark,.stage-ring.ring-back,.seal-check) { animation: none; }
+}
+
+button.yeti-badge { display: block; padding: 0; cursor: pointer; }
+button.yeti-badge:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+button.yeti-badge:disabled { cursor: default; }
+.play-face, .bubble-face, .laugh-face { display: none; }
+[data-gesture="wink"] .play-face,
+[data-gesture="bubbles"] .bubble-face,
+[data-gesture="laugh"] .laugh-face { display: inline; }
+#mascot-stage.is-playing :is(.result-face,.result-seal) { display: none; }
+#mascot-stage.is-playing .eyeL { opacity: 1; }
+#mascot-stage.is-playing :is(.eyeR,.mouth) { opacity: 0; }
+#mascot-stage[data-gesture="bubbles"] .eyeR { opacity: 1; }
+#mascot-stage[data-gesture="laugh"] .eyeL { opacity: 0; }
+#mascot-stage[data-gesture="wink"] .yeti-badge { animation: yeti-wink 900ms ease-in-out; }
+#mascot-stage[data-gesture="laugh"] .yeti-badge { animation: yeti-chuckle 280ms ease-in-out 3; }
+.puffed-cheeks {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: puff-cheeks 720ms ease-in-out 2 alternate;
+}
+@keyframes puff-cheeks {
+  from { transform: scale(.86,.8); opacity: .4; }
+  to { transform: scale(1.08,1.12); opacity: 1; }
+}
+.blown-bubble {
+  --drift: 44px; --rise: -37px; --size: .85;
+  transform: translate(var(--drift),var(--rise)) scale(var(--size));
+  animation: bubble-flight 1050ms 150ms ease-out both;
+}
+.blown-bubble:nth-child(2) { --drift: 57px; --rise: -19px; --size: 1.18; animation-delay: 380ms; }
+.blown-bubble:nth-child(3) { --drift: 28px; --rise: -48px; --size: .66; animation-delay: 630ms; }
+@keyframes bubble-flight {
+  0% { opacity: 0; transform: scale(.12); }
+  16% { opacity: 1; transform: translate(7px,-1px) scale(.62); }
+  52% { transform: translate(calc(var(--drift) * .63),calc(var(--rise) * .3)) scale(var(--size)); }
+  88% { opacity: 1; transform: translate(var(--drift),var(--rise)) scale(var(--size)); }
+  100% { opacity: 0; transform: translate(var(--drift),var(--rise)) scale(calc(var(--size) * 1.32)); }
+}
+@keyframes yeti-chuckle {
+  50% { transform: translateY(-4px) scale(1.025,.975); }
+}
+#mascot-stage.is-playing .spark {
+  color: #ffe397;
+  animation: playful-spark 700ms ease-out both;
+}
+#mascot-stage.is-playing .spark-b { animation-delay: 80ms; }
+#mascot-stage.is-playing .spark-c { animation-delay: 160ms; }
+@keyframes yeti-wink {
+  24%, 56% { transform: translateY(-5px) rotate(-7deg); }
+  78% { transform: rotate(2deg); }
+}
+@keyframes playful-spark {
+  0% { opacity: .35; transform: scale(.65); }
+  50% { opacity: 1; transform: translateY(-7px) scale(1.5) rotate(22deg); }
+  100% { opacity: .8; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mascot-stage.is-playing :is(.yeti-badge,.spark,.blown-bubble,.puffed-cheeks) { animation: none; }
+}

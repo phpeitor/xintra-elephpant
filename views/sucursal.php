@@ -3,7 +3,7 @@ require_once __DIR__ . '/../config/bootstrap.php';
 require_once ROOT . '/controller/check_session.php';
 ?>
 <!doctype html>
-<html lang="en" dir="ltr" data-nav-layout="vertical" class="light" data-header-styles="light" data-menu-styles="dark" data-width="fullwidth" loader="disable" bg-img="bgimg5" data-vertical-style="overlay">
+<html lang="es" dir="ltr" data-nav-layout="vertical" class="light" data-header-styles="light" data-menu-styles="dark" data-width="fullwidth" loader="disable" bg-img="bgimg5" data-vertical-style="overlay">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@ require_once ROOT . '/controller/check_session.php';
   <title>Sucursales | Xintra Elephpant</title>
   <script src="./assets/js/main.js"></script>
   <link href="./assets/css/styles.css" rel="stylesheet">
-  <link href="./assets/css/sucursal.css?v=5" rel="stylesheet">
+  <link href="./assets/css/sucursal.css?v=10" rel="stylesheet">
   <link href="./assets/libs/node-waves/waves.min.css" rel="stylesheet">
   <link href="./assets/libs/simplebar/simplebar.min.css" rel="stylesheet">
   <link rel="stylesheet" href="./assets/libs/tabulator-tables/css/tabulator.min.css">
@@ -63,7 +63,7 @@ require_once ROOT . '/controller/check_session.php';
       </div>
     </main>
 
-    <div id="modal-sucursal" class="hs-overlay hidden fixed inset-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="modal-sucursal-titulo">
+    <div id="modal-sucursal" class="hs-overlay hidden fixed inset-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="modal-sucursal-titulo">
       <div class="sucursal-modal-dialog sucursal-modal-fall hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-xl sm:w-full m-3 sm:mx-auto">
         <div class="pointer-events-auto flex flex-col bg-white border border-defaultborder shadow-xl rounded-xl dark:bg-bodybg dark:border-white/10">
           <div class="flex justify-between items-center py-3 px-4 border-b border-defaultborder dark:border-white/10">
@@ -122,7 +122,7 @@ require_once ROOT . '/controller/check_session.php';
     </div>
     <button id="abrir-modal-sucursal" class="hidden" type="button" data-hs-overlay="#modal-sucursal" aria-hidden="true" tabindex="-1"></button>
 
-    <div id="modal-cuota-sucursal" class="hs-overlay hidden fixed inset-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="modal-cuota-titulo">
+    <div id="modal-cuota-sucursal" class="hs-overlay hidden fixed inset-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="modal-cuota-titulo">
       <div class="sucursal-modal-dialog sucursal-modal-fall hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-xl sm:w-full m-3 sm:mx-auto">
         <div class="pointer-events-auto flex flex-col bg-white border border-defaultborder shadow-xl rounded-xl dark:bg-bodybg dark:border-white/10">
           <div class="flex justify-between items-center py-3 px-4 border-b border-defaultborder dark:border-white/10">
@@ -134,6 +134,16 @@ require_once ROOT . '/controller/check_session.php';
               <i class="ri-close-line" aria-hidden="true"></i>
             </button>
           </div>
+          <div class="flex gap-2 px-4 pt-4" role="group" aria-label="Secciones de cuota">
+            <button type="button" id="cuota-tab" class="ti-btn" aria-pressed="true" aria-controls="form-cuota-sucursal">Cuota</button>
+            <button type="button" id="storage-tab" class="ti-btn" aria-pressed="false" aria-controls="storage-panel">Almacenamiento</button>
+          </div>
+          <section id="storage-panel" hidden class="p-4 space-y-4" aria-label="Almacenamiento">
+            <p class="text-xs text-textmuted">Tamaño estimado de la base de datos compartida por todas las sucursales.</p>
+            <div id="storage-summary"></div>
+            <p id="storage-status" role="status"></p>
+            <div id="storage-tables"></div>
+          </section>
           <form id="form-cuota-sucursal" class="p-4 space-y-4">
             <input type="hidden" id="cuota-sucursal-id" name="id_sucursal">
             <div class="grid grid-cols-2 gap-3">
@@ -177,7 +187,7 @@ require_once ROOT . '/controller/check_session.php';
     </div>
     <button id="abrir-modal-cuota" class="hidden" type="button" data-hs-overlay="#modal-cuota-sucursal" aria-hidden="true" tabindex="-1"></button>
 
-    <div id="modal-nubefact-sucursal" class="hs-overlay hidden fixed inset-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="modal-nubefact-titulo">
+    <div id="modal-nubefact-sucursal" class="hs-overlay hidden fixed inset-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="modal-nubefact-titulo">
       <div class="sucursal-modal-dialog sucursal-nubefact-dialog sucursal-modal-fall hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-2xl sm:w-full m-3 sm:mx-auto">
         <div class="pointer-events-auto flex flex-col bg-white border border-defaultborder shadow-xl rounded-xl dark:bg-bodybg dark:border-white/10">
           <div class="flex justify-between items-center py-3 px-4 border-b border-defaultborder dark:border-defaultborder/10">
@@ -295,6 +305,6 @@ require_once ROOT . '/controller/check_session.php';
   <script src="./assets/js/xintra-tooltip.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
   <script src="./assets/js/modal-validation.js?v=2"></script>
-  <script src="./assets/js/sucursal.js?v=9"></script>
+  <script src="./assets/js/sucursal.js?v=13"></script>
 </body>
 </html>

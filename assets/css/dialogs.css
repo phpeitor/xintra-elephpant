@@ -1,0 +1,55 @@
+.hs-overlay[role="dialog"] > div {
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 1rem;
+}
+.hs-overlay[role="dialog"] > div > .pointer-events-auto,
+.global-search-dialog,
+.alertify .ajs-dialog {
+  border-radius: 1rem;
+  box-shadow: 0 18px 52px -18px rgb(15 23 42 / 40%);
+}
+.hs-overlay[role="dialog"] > div > div > div:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: inherit;
+  border-radius: 1rem 1rem 0 0;
+  gap: .75rem;
+}
+.hs-overlay[role="dialog"] button[aria-label="Cerrar"],
+.global-search-close {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  flex-shrink: 0;
+}
+:is(.hs-overlay[role="dialog"], .global-search-dialog, .alertify) button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.alertify .ajs-dialog {
+  max-width: calc(100% - 1.5rem);
+  overflow-wrap: anywhere;
+}
+.alertify .ajs-dialog .ajs-header { border-radius: 1rem 1rem 0 0; }
+.alertify .ajs-dialog .ajs-footer { border-radius: 0 0 1rem 1rem; }
+.alertify .ajs-dialog .ajs-button { min-height: 2.5rem; border-radius: .5rem; }
+.dark .alertify .ajs-dialog,
+.dark .alertify .ajs-header,
+.dark .alertify .ajs-footer {
+  background-color: rgb(var(--body-bg));
+  color: inherit;
+}
+.dark .alertify .ajs-dialog .ajs-body .ajs-content,
+.dark .alertify .ajs-dialog .ajs-header { color: rgb(var(--default-text-color, 226 232 240)); }
+.global-search-backdrop { overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 639px) {
+  .hs-overlay[role="dialog"] > div { max-height: calc(100dvh - 2rem); }
+  .hs-overlay[role="dialog"] .justify-end { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-overlay[role="dialog"], .hs-overlay[role="dialog"] > div,
+  .global-search-backdrop, .global-search-dialog,
+  .alertify .ajs-dialog { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

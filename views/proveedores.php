@@ -51,7 +51,7 @@ require_once ROOT . '/controller/check_session.php';
       </div>
     </main>
 
-    <div id="modal-proveedor" class="hs-overlay hidden fixed inset-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="modal-proveedor-titulo">
+    <div id="modal-proveedor" class="hs-overlay hidden fixed inset-0 z-[80] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="modal-proveedor-titulo">
       <div class="proveedor-modal-dialog hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all sm:max-w-xl sm:w-full m-3 sm:mx-auto">
         <div class="pointer-events-auto flex flex-col bg-white border border-defaultborder shadow-xl rounded-xl dark:bg-bodybg dark:border-white/10">
           <div class="flex justify-between items-center py-3 px-4 border-b border-defaultborder dark:border-white/10">

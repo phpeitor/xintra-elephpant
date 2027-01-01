@@ -1,5 +1,5 @@
 /* Consistent 90% app scale requested for the whole workspace. */
-html{zoom:.9}
+html:not(.login-page){zoom:.9}
 
 /* Stable chart skeleton sizes without style attributes in the templates. */
 .chart-loading--sales{min-height:333px}
