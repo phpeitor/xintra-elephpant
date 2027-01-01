@@ -13,6 +13,14 @@ class Sucursal
             ->format('Y-m-d H:i:s');
     }
 
+    public function almacenamiento(): array
+    {
+        return $this->conn->query("SELECT TABLE_NAME AS nombre, COALESCE(DATA_LENGTH, 0) AS datos,
+            COALESCE(INDEX_LENGTH, 0) AS indices FROM information_schema.TABLES
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
+            ORDER BY datos + indices DESC, TABLE_NAME")->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function listar(): array
     {
         $stmt = $this->conn->query(

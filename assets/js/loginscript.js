@@ -429,9 +429,10 @@ function initLoginForm() {
 	showPasswordToggle.addEventListener('mousedown', onPasswordToggleMouseDown);
 	
 	// move arms to initial positions
-	var yetiScale = window.xintraLoginFlow && mySVG ? mySVG.getBoundingClientRect().width / 200 : 1;
-	TweenMax.set(armL, {x: -93 * yetiScale, y: 220 * yetiScale, rotation: 105, transformOrigin: "top left"});
-	TweenMax.set(armR, {x: -93 * yetiScale, y: 220 * yetiScale, rotation: -105, transformOrigin: "top right"});
+	if (!window.xintraLoginFlow) {
+		TweenMax.set(armL, {x: -93, y: 220, rotation: 105, transformOrigin: 'top left'});
+		TweenMax.set(armR, {x: -93, y: 220, rotation: -105, transformOrigin: 'top right'});
+	}
 	
 	// set initial mouth property (fixes positioning bug)
 	TweenMax.set(mouth, {transformOrigin: "center center"});

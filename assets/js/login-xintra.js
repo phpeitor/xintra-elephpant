@@ -21,8 +21,6 @@
   const errorBox = byId("login-error");
   const yetiEyeLeft = document.querySelector("#yeti-mascot .eyeL");
   const yetiEyeRight = document.querySelector("#yeti-mascot .eyeR");
-  const yetiArmLeft = document.querySelector("#yeti-mascot .armL");
-  const yetiArmRight = document.querySelector("#yeti-mascot .armR");
   const passwordToggle = byId("toggle-password");
   const passwordVisibilityCheck = byId("showPasswordCheck");
   const hasTurnstile = app.dataset.hasTurnstile === "1";
@@ -35,30 +33,27 @@
   let isVerified = false;
   let submitting = false;
   let gazeCanvas = null;
-  let hideArmsTimer = 0;
-
+  const playButton = byId("play-yeti");
+  const gestures = ["wink", "bubbles", "laugh"];
+  let nextGesture = 0;
+  let playTimer;
+  function stopPlaying() {
+    clearTimeout(playTimer);
+    mascotStage.classList.remove("is-playing");
+    delete mascotStage.dataset.gesture;
+  }
+  playButton.addEventListener("click", () => {
+    if (submitting || holdStarted || mascotStage.matches(".is-playing, .eyes-covered, .is-sale-success")) return;
+    mascotStage.dataset.gesture = gestures[nextGesture];
+    nextGesture = (nextGesture + 1) % gestures.length;
+    mascotStage.classList.add("is-playing");
+    playTimer = window.setTimeout(stopPlaying, mascotStage.dataset.gesture === "bubbles" ? 1800 : 950);
+  });
   window.xintraCoverYetiEyes = () => {
-    window.clearTimeout(hideArmsTimer);
-    [yetiArmLeft, yetiArmRight].forEach(arm => { arm.style.visibility = "visible"; });
-    yetiArmLeft.style.transformOrigin = "top left";
-    yetiArmRight.style.transformOrigin = "top right";
-    requestAnimationFrame(() => {
-      yetiArmLeft.style.transform = "translate(-93px, 10px) rotate(0deg)";
-      window.setTimeout(() => {
-        yetiArmRight.style.transform = "translate(-93px, 10px) rotate(0deg)";
-      }, 90);
-    });
+    stopPlaying();
+    mascotStage.classList.add("eyes-covered");
   };
-  window.xintraUncoverYetiEyes = () => {
-    window.clearTimeout(hideArmsTimer);
-    yetiArmLeft.style.transform = "translate(-93px, 220px) rotate(105deg)";
-    yetiArmRight.style.transform = "translate(-93px, 220px) rotate(-105deg)";
-    hideArmsTimer = window.setTimeout(() => {
-      yetiArmLeft.style.visibility = "hidden";
-      yetiArmRight.style.visibility = "hidden";
-    }, reduceMotion ? 0 : 500);
-  };
-  window.xintraUncoverYetiEyes();
+  window.xintraUncoverYetiEyes = () => mascotStage.classList.remove('eyes-covered');
 
   window.xintraTrackYetiCaret = () => {
     if (!yetiEyeLeft || !yetiEyeRight) return;
@@ -104,6 +99,8 @@
     box?.classList.add("is-verified");
     if (turnstileToken && !isVerified) {
       verifyButton.disabled = false;
+      verifyButton.removeAttribute("data-waiting");
+      verifyLabel.textContent = "Mantén presionado para verificar";
       verifyCopy.textContent = "Perfecto. Mantén presionado para preparar tu espacio de trabajo.";
       verifyHint.textContent = "Verificación de seguridad lista";
     }
@@ -113,7 +110,10 @@
     turnstileToken = "";
     document.querySelector(".turnstile-box")?.classList.remove("is-verified");
     if (!isVerified) {
+      stopHold();
       verifyButton.disabled = true;
+      verifyButton.setAttribute("data-waiting", "");
+      verifyLabel.textContent = "Verificación pendiente";
       verifyCopy.textContent = "Completa la verificación de seguridad para continuar.";
       verifyHint.textContent = "Vuelve a verificar para habilitar el siguiente paso";
     }
@@ -211,6 +211,7 @@
       try { verifyButton.setPointerCapture(capturedPointer); } catch (_) { /* Capture is optional. */ }
     }
     holdStarted = performance.now();
+    stopPlaying();
     verifyButton.classList.add("is-pressed");
     verifyStep.classList.add("is-pressing");
     mascotStage.classList.remove("is-sale-success");
@@ -270,6 +271,7 @@
   });
   window.addEventListener("resize", refreshOriginalYetiCoordinates);
   [userInput, passwordInput].forEach((input) => input.addEventListener("input", () => {
+    if (mascotStage.dataset.loginResult === "failure") delete mascotStage.dataset.loginResult;
     input.removeAttribute("aria-invalid");
     input.classList.remove("is-invalid");
     errorBox.textContent = "";
@@ -296,7 +298,9 @@
     byId("step-caption").textContent = "Verificación segura";
     verifyStep.classList.remove("is-complete");
     verifyButton.disabled = hasTurnstile && !turnstileToken;
-    verifyLabel.textContent = "Mantén presionado para verificar";
+    verifyButton.toggleAttribute("data-waiting", verifyButton.disabled);
+    verifyButton.classList.remove("is-pressed");
+    verifyLabel.textContent = verifyButton.disabled ? "Esperando a Cloudflare" : "Mantén presionado para verificar";
     verifyCopy.textContent = message;
     verifyHint.textContent = hasTurnstile && !turnstileToken ? "Completa el nuevo desafío de seguridad" : "Mantén presionado hasta completar la verificación";
     mascotStatus.textContent = "VERIFICACIÓN REQUERIDA";
@@ -331,6 +335,9 @@
     }
 
     submitting = true;
+    stopPlaying();
+    playButton.disabled = true;
+    delete mascotStage.dataset.loginResult;
     submitButton.disabled = true;
     submitLabel.textContent = "Ingresando…";
     if (window.uncoverEyes) window.uncoverEyes();
@@ -344,7 +351,7 @@
       const result = await response.json();
       if (result.ok) {
         try { localStorage.removeItem("loginAttempts"); } catch (_) { /* Storage is optional. */ }
-        celebrateYeti();
+        mascotStage.dataset.loginResult = "success";
         mascotStatus.textContent = "BIENVENIDO A XINTRA PHPEITOR";
         submitLabel.textContent = "Acceso correcto";
         window.setTimeout(() => window.location.assign("home.php"), reduceMotion ? 150 : 650);
@@ -352,6 +359,9 @@
       }
 
       submitting = false;
+      playButton.disabled = false;
+      mascotStage.dataset.loginResult = "failure";
+      mascotStatus.textContent = "ACCESO NO COMPLETADO";
       submitButton.disabled = false;
       submitLabel.textContent = "Ingresar";
 
@@ -374,6 +384,9 @@
       errorBox.classList.add("is-visible");
     } catch (error) {
       console.error("Error al iniciar sesión:", error);
+      playButton.disabled = false;
+      mascotStage.dataset.loginResult = "failure";
+      mascotStatus.textContent = "SIN CONEXIÓN";
       submitting = false;
       submitButton.disabled = false;
       submitLabel.textContent = "Ingresar";

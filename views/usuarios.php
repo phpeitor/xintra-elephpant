@@ -5,7 +5,7 @@ $permisosVista = new Permisos();
 $puedeGestionarSucursalCargo = $permisosVista->esAdminOCargoUno((int)($_SESSION['session_id'] ?? 0));
 ?>
 
-<html lang="en" dir="ltr" data-nav-layout="vertical" class="light" data-header-styles="light" data-menu-styles="dark" data-width="fullwidth" loader="disable" bg-img="bgimg5" data-vertical-style="overlay">
+<html lang="es" dir="ltr" data-nav-layout="vertical" class="light" data-header-styles="light" data-menu-styles="dark" data-width="fullwidth" loader="disable" bg-img="bgimg5" data-vertical-style="overlay">
    <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -83,7 +83,7 @@ $puedeGestionarSucursalCargo = $permisosVista->esAdminOCargoUno((int)($_SESSION[
          </div>
 
          <button id="abrir-modal-permisos-usuario" class="hidden" type="button" data-hs-overlay="#modal-permisos-usuario" aria-hidden="true" tabindex="-1"></button>
-         <div id="modal-permisos-usuario" class="hs-overlay hidden fixed inset-0 z-[110] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="modal-permisos-usuario-titulo">
+         <div id="modal-permisos-usuario" class="hs-overlay hidden fixed inset-0 z-[110] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="modal-permisos-usuario-titulo">
             <div class="assignment-modal-dialog hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-300 mt-0 opacity-0 ease-out transition-all sm:max-w-lg sm:w-full m-3 sm:mx-auto">
                <div class="pointer-events-auto flex flex-col bg-white border border-defaultborder shadow-xl rounded-xl dark:bg-bodybg dark:border-white/10">
                   <div class="flex justify-between items-center py-3 px-4 border-b border-defaultborder dark:border-defaultborder/10">
@@ -104,7 +104,7 @@ $puedeGestionarSucursalCargo = $permisosVista->esAdminOCargoUno((int)($_SESSION[
          </div>
 
          <button id="abrir-modal-asignacion-usuario" class="hidden" type="button" data-hs-overlay="#modal-asignacion-usuario" aria-hidden="true" tabindex="-1"></button>
-         <div id="modal-asignacion-usuario" class="hs-overlay hidden fixed inset-0 z-[110] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="modal-asignacion-usuario-titulo">
+         <div id="modal-asignacion-usuario" class="hs-overlay hidden fixed inset-0 z-[110] overflow-x-hidden overflow-y-auto pointer-events-none" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="modal-asignacion-usuario-titulo">
              <div class="assignment-modal-dialog hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-300 mt-0 opacity-0 ease-out transition-all sm:max-w-lg sm:w-full m-3 sm:mx-auto">
                <div class="pointer-events-auto flex flex-col bg-white border border-defaultborder shadow-xl rounded-xl dark:bg-bodybg dark:border-white/10">
                   <div class="flex justify-between items-center py-3 px-4 border-b border-defaultborder dark:border-defaultborder/10">

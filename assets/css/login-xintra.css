@@ -12,3 +12,93 @@
 @media(max-width:700px){.sales-float{padding:6px 7px;gap:5px}.sales-float-top{top:22%;left:-2%}.sales-float-bottom{right:-2%;bottom:20%}.sales-float b{font-size:8px}.sales-order{min-width:130px}.sales-card{width:110px}}
 @media(max-width:520px){.flow-graphic{inset:35px 12px 20px;gap:6px}.sales-card{width:94px;padding:7px}.sales-order{min-width:112px;padding-right:22px}.flow-path{min-width:12px}}
 .brand-logo{display:block;width:clamp(135px,17vw,170px);height:34px;max-width:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 3px 8px #244b7814)}.brand{flex:none}.verify-bubbles{position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none}.verify-bubbles i{position:absolute;bottom:-20px;left:8%;width:var(--bubble-size,12px);height:var(--bubble-size,12px);border:1px solid #fff;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,#ffffffc9 10%,#b9e9e371 44%,#7dc8c449 70%,#fff0 73%);box-shadow:inset -2px -3px 5px #5faeaa24,0 0 9px #a1ded04d;opacity:0;transform:translate3d(0,0,0) scale(.5)}.verify-bubbles i:nth-child(1){left:8%;--bubble-size:10px;--bubble-delay:0s;--bubble-drift:-13px}.verify-bubbles i:nth-child(2){left:17%;--bubble-size:17px;--bubble-delay:.25s;--bubble-drift:10px}.verify-bubbles i:nth-child(3){left:27%;--bubble-size:8px;--bubble-delay:.55s;--bubble-drift:-9px}.verify-bubbles i:nth-child(4){left:37%;--bubble-size:14px;--bubble-delay:.1s;--bubble-drift:12px}.verify-bubbles i:nth-child(5){left:47%;--bubble-size:9px;--bubble-delay:.7s;--bubble-drift:-10px}.verify-bubbles i:nth-child(6){left:56%;--bubble-size:19px;--bubble-delay:.35s;--bubble-drift:8px}.verify-bubbles i:nth-child(7){left:66%;--bubble-size:11px;--bubble-delay:.85s;--bubble-drift:-14px}.verify-bubbles i:nth-child(8){left:75%;--bubble-size:15px;--bubble-delay:.15s;--bubble-drift:9px}.verify-bubbles i:nth-child(9){left:84%;--bubble-size:8px;--bubble-delay:.6s;--bubble-drift:-8px}.verify-bubbles i:nth-child(10){left:93%;--bubble-size:12px;--bubble-delay:.4s;--bubble-drift:11px}.verify-bubbles i:nth-child(11){left:32%;--bubble-size:6px;--bubble-delay:.95s;--bubble-drift:7px}.verify-bubbles i:nth-child(12){left:71%;--bubble-size:7px;--bubble-delay:.5s;--bubble-drift:-6px}.verify-step.is-pressing .verify-bubbles i{animation:bubble-rise 1.65s cubic-bezier(.2,.55,.35,1) var(--bubble-delay,0s) infinite}.verify-step.is-pressing .security-visual{border-color:#9dcac6;box-shadow:0 0 0 3px #78bdb41d,0 10px 32px -22px #398d8790}.verify-step.is-pressing .visual-grid{opacity:.8;animation:grid-glow .8s ease-in-out infinite alternate}@keyframes bubble-rise{0%{opacity:0;transform:translate3d(0,0,0) scale(.4)}12%{opacity:.83}55%{opacity:.68;transform:translate3d(var(--bubble-drift),-82px,0) scale(1)}82%{opacity:.52;transform:translate3d(calc(var(--bubble-drift)*-1),-135px,0) scale(1.18)}100%{opacity:0;transform:translate3d(var(--bubble-drift),-178px,0) scale(.72)}}@keyframes grid-glow{to{opacity:.5;filter:brightness(1.3)}}.verify-step.is-pressing .verify-button{border-color:#87bcb2;background:#edf8f4;box-shadow:0 0 0 4px #61ac901c,0 7px 18px -12px #32876b}.verify-step.is-pressing .verify-label svg{animation:verify-bubble-icon .65s ease-in-out infinite alternate}@keyframes verify-bubble-icon{to{transform:translateY(-3px) scale(1.08)}}@media(max-width:520px){.brand-logo{width:clamp(125px,39vw,160px);height:30px}}
+
+/* Animate the sale from chart to receipt using the verification progress. */
+.security-visual .verify-bubbles,
+.security-visual .flow-path i { display: none; }
+
+.sales-trend {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin-top: auto;
+}
+.sales-trace {
+  clip-path: inset(0 calc(100% - var(--progress)) 0 0);
+}
+.verify-step.is-complete .order-check {
+  animation: receipt-stamp 420ms cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes receipt-stamp {
+  from { opacity: 0; transform: scale(1.7) rotate(-15deg); }
+  to { opacity: 1; transform: scale(1); }
+}
+.verify-step.is-pressing .sales-card,
+.verify-step.is-pressing .sales-order { animation: none; transform: rotate(0); }
+.security-visual .sales-card,
+.security-visual .sales-order { transition: transform 180ms ease-out; }
+
+.security-visual .flow-path::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: var(--progress);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #23795e;
+  box-shadow: 0 0 0 4px #469c7c30;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.verify-step.is-pressing .flow-path::before { opacity: 1; }
+.verify-step.is-complete .sales-order {
+  border-color: #75bc9d;
+  background: #effbf5;
+  animation: sales-receipt-confirm 460ms ease-out both;
+}
+@keyframes sales-receipt-confirm {
+  0% { transform: scale(.96); }
+  45% { transform: scale(1.04); box-shadow: 0 0 0 5px #55aa831f; }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verify-step.is-complete .order-check,
+  .verify-step.is-complete .sales-order { animation: none; }
+  .verify-step.is-pressing .flow-path::before { opacity: 0; }
+}
+
+.verify-button[data-waiting] {
+  background: #eef1f4;
+  border-color: #cdd5db;
+  color: #52616d;
+  cursor: wait;
+}
+.verify-button[data-waiting] .verify-label svg { display: none; }
+.verify-button[data-waiting] .verify-label::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid #bbc7cf;
+  border-top-color: #536c7c;
+  border-radius: 50%;
+  animation: verify-wait 1s linear infinite;
+}
+@keyframes verify-wait { to { transform: rotate(1turn); } }
+.verify-button:enabled {
+  background: #17664f;
+  border-color: #17664f;
+  color: #fff;
+}
+.verify-button:enabled .verify-fill { background: #114e3c; }
+@media (hover: hover) {
+  .verify-button:enabled:hover {
+    background: #10553f;
+    box-shadow: 0 3px 10px #17664f36;
+  }
+}
+.verify-step.is-pressing .verify-button:enabled { background: #17664f; }
+@media (prefers-reduced-motion: reduce) {
+  .verify-button[data-waiting] .verify-label::before { animation: none; }
+}
