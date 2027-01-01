@@ -29,7 +29,21 @@
   outline-offset: 2px;
 }
 .alertify .ajs-dialog {
-  max-width: calc(100% - 1.5rem);
+  width: min(27rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.alertify .ajs-modal .ajs-dialog {
+  width: min(27rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+}
+.alertify .ajs-dialog .ajs-body {
+  min-width: 0;
+}
+.alertify .ajs-dialog .ajs-content {
+  max-width: 100%;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 .alertify .ajs-dialog .ajs-header { border-radius: 1rem 1rem 0 0; }
